@@ -1,0 +1,25 @@
+{
+  "scope": "focused",
+  "coverage": {
+    "lines": 0,
+    "branches": 0,
+    "statements": 0,
+    "include": [
+      "layouts/**",
+      "keyboards/**",
+      "users/**"
+    ],
+    "exclude": [
+      "**/*.bak",
+      "**/autocorrect_data.h",
+      "**/secrets.h"
+    ],
+    "commands": []
+  },
+  "strong_areas": [
+    "keyboards/**/keymaps/** layout adapters: a wrong matrix position compiles cleanly but leaves a physical key dead"
+  ],
+  "required_jobs": [
+    "QMK Userspace Build"
+  ]
+}
