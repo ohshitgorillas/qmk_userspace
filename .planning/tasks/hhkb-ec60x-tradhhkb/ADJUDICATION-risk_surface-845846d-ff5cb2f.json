@@ -1,0 +1,21 @@
+{
+  "phase": "0",
+  "task": "hhkb-ec60x-tradhhkb",
+  "trigger": "risk_surface",
+  "discriminator": "845846d-ff5cb2f",
+  "round": 1,
+  "base": "845846d",
+  "head": "ff5cb2f",
+  "base_id": "845846da684a247163ee48c9a471e268bf4fd2fe",
+  "head_id": "ff5cb2fcb860a2b291d87bae957bcce57713cad6",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "sonnet"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": []
+}
