@@ -28,3 +28,4 @@ Make the shared `tradhhkb` keymap build for `cipulot/ec_60x` as well as
 - Verified: clean builds of `geonworks/frogmini/fmh:tradhhkb` and `cipulot/ec_60x:tradhhkb`. Decoding each ELF's `keymaps` table gave 0 mismatches against the expected keycode per matrix position (69 base and 29 Fn positions on the EC60X). Both images carry the 11,653-byte custom dictionary, and `via_ec.o` is linked into the EC60X build.
 - Deviation: the first Frog Mini build silently used QMK's default dictionary because of a stale object file (`__has_include` of a new header does not trigger a rebuild). A clean build (`-c`) fixed it.
 - Not done: `qmk.json` targets are left for roadmap phase 1, because CI has no `secrets.h`.
+- Follow-up `fe7fd2b`: LTO off for the EC60X build. The wiring was cross-checked against Cipulot's VIA definition (variant "EC60X | EC60X-SE", 6U HHKB bottom row).
