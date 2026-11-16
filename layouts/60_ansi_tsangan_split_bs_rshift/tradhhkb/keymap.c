@@ -1,14 +1,11 @@
 /*
- * OSG60 keymap
+ * Traditional HHKB keymap
  *
- * This is the keymap for my (ohshitgorillas) personal 60% keyboards,
- * the Tofu60 2.0 and the Luminkey LX60.
- *
- * Both use the same configuration:
- * - Split backspace
- * - Split right shift
- * - Tsangan bottom row/7U spacebar
- * - ANSI Enter
+ * Stock HHKB base and Fn layers, plus caps word, leader, compose and
+ * autocorrect. Shared by:
+ * - Geonworks Frog Mini FMH (builds straight from this layout)
+ * - HHKB Pro Classic Type-S on a Cipulot EC60X SE (builds through the adapter
+ *   in keyboards/cipulot/ec_60x/keymaps/tradhhkb)
 */
 
 #include "keycodes.h"
@@ -16,6 +13,17 @@
 #include "secrets.h"
 #include "xcase.h"
 #include "spongemock.h"
+
+
+// OS awareness
+// macOS/iOS keeps the stock HHKB mods:  Opt | Cmd | Space | Cmd | Opt
+// any other host swaps Alt and GUI:     Win | Alt | Space | Alt | Win
+bool process_detected_host_os_user(os_variant_t detected_os) {
+    bool apple = detected_os == OS_MACOS || detected_os == OS_IOS;
+    keymap_config.swap_lalt_lgui = !apple;
+    keymap_config.swap_ralt_rgui = !apple;
+    return true;
+}
 
 
 // keymap
@@ -31,11 +39,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [1] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // Traditional HHKB function layer with modifications
+        // - Bootloader at Fn+Esc (stock: Power)
         // - Compose at Fn+Q
         // - Leader at Fn+Z
-        XXXXXXX, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,   KC_F12,  KC_INS,  KC_DEL,
+        QK_BOOT, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,   KC_F12,  KC_INS,  KC_DEL,
         KC_CAPS, KC_NUBS, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_PSCR, KC_SCRL, KC_PAUS, KC_UP,    XXXXXXX, _______,
-        _______, KC_VOLU, KC_VOLD, KC_MUTE, KC_EJCT, XXXXXXX, KC_ASTR, KC_SLSH, KC_HOME, KC_PGUP, KC_LEFT, KC_RIGHT,          _______,
+        _______, KC_VOLD, KC_VOLU, KC_MUTE, KC_EJCT, XXXXXXX, KC_ASTR, KC_SLSH, KC_HOME, KC_PGUP, KC_LEFT, KC_RIGHT,          _______,
         _______, QK_LEAD, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_PLUS, KC_MINS, KC_END,  KC_PGDN, KC_DOWN,           _______, XXXXXXX,
         XXXXXXX, _______, _______,                                     _______,                            KC_STOP,  _______, XXXXXXX
     ),
