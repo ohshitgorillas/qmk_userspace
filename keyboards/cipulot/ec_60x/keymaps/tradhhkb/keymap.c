@@ -44,7 +44,8 @@
  * The stock HHKB lights a lamp behind the case's indicator window by - and =
  * while caps lock is on. The EC60X has no such lamp, but its RGBlight strip
  * shines through the same window. Here the strip stays dark, and caps lock
- * turns the LEDs under the window blue at full brightness.
+ * turns the LEDs under the window white at full brightness, the brightest
+ * color the strip makes (blue alone barely shows through).
  *
  * Built with CAPS_LED_PROBE, each caps lock press lights one LED instead,
  * stepping 0, 1, 2 ... along the strip, and prints its index to qmk console,
@@ -53,7 +54,7 @@
 
 #ifndef CAPS_LED_PROBE
 
-static const rgblight_segment_t PROGMEM caps_indicator[] = RGBLIGHT_LAYER_SEGMENTS({CAPS_LED_FIRST, CAPS_LED_COUNT, HSV_BLUE});
+static const rgblight_segment_t PROGMEM caps_indicator[] = RGBLIGHT_LAYER_SEGMENTS({CAPS_LED_FIRST, CAPS_LED_COUNT, HSV_WHITE});
 
 static const rgblight_segment_t *const PROGMEM caps_indicator_layers[] = RGBLIGHT_LAYERS_LIST(caps_indicator);
 
@@ -85,7 +86,7 @@ bool led_update_user(led_t led_state) {
     probe_caps = led_state.caps_lock;
     if (probe_caps) {
         probe_led = (probe_led + 1) % RGBLIGHT_LED_COUNT;
-        rgblight_sethsv_at(HSV_BLUE, probe_led);
+        rgblight_sethsv_at(HSV_WHITE, probe_led);
         uprintf("caps probe: LED %u of 0-%u\n", probe_led, RGBLIGHT_LED_COUNT - 1);
     } else {
         rgblight_setrgb_at(RGB_OFF, probe_led);
