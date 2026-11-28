@@ -37,3 +37,60 @@
 // clang-format on
 
 #include "../../../../../layouts/60_ansi_tsangan_split_bs_rshift/tradhhkb/keymap.c"
+
+/*
+ * Caps lock indicator
+ *
+ * The stock HHKB lights a lamp behind the case's indicator window by - and =
+ * while caps lock is on. The EC60X has no such lamp, but its RGBlight strip
+ * shines through the same window. Here the strip stays dark, and caps lock
+ * turns the LEDs under the window blue at full brightness.
+ *
+ * Built with CAPS_LED_PROBE, each caps lock press lights one LED instead,
+ * stepping 0, 1, 2 ... along the strip, and prints its index to qmk console,
+ * to find the CAPS_LED_FIRST and CAPS_LED_COUNT the window needs.
+ */
+
+#ifndef CAPS_LED_PROBE
+
+static const rgblight_segment_t PROGMEM caps_indicator[] = RGBLIGHT_LAYER_SEGMENTS({CAPS_LED_FIRST, CAPS_LED_COUNT, HSV_BLUE});
+
+static const rgblight_segment_t *const PROGMEM caps_indicator_layers[] = RGBLIGHT_LAYERS_LIST(caps_indicator);
+
+void keyboard_post_init_user(void) {
+    rgblight_layers = caps_indicator_layers;
+    rgblight_disable_noeeprom();
+}
+
+bool led_update_user(led_t led_state) {
+    rgblight_set_layer_state(0, led_state.caps_lock);
+    return true;
+}
+
+#else // CAPS_LED_PROBE
+
+static uint8_t probe_led  = RGBLIGHT_LED_COUNT - 1;
+static bool    probe_caps = false;
+
+void keyboard_post_init_user(void) {
+    rgblight_enable_noeeprom();
+    rgblight_mode_noeeprom(RGBLIGHT_MODE_STATIC_LIGHT);
+    rgblight_sethsv_noeeprom(HSV_OFF);
+}
+
+bool led_update_user(led_t led_state) {
+    if (led_state.caps_lock == probe_caps) {
+        return true;
+    }
+    probe_caps = led_state.caps_lock;
+    if (probe_caps) {
+        probe_led = (probe_led + 1) % RGBLIGHT_LED_COUNT;
+        rgblight_sethsv_at(HSV_BLUE, probe_led);
+        uprintf("caps probe: LED %u of 0-%u\n", probe_led, RGBLIGHT_LED_COUNT - 1);
+    } else {
+        rgblight_setrgb_at(RGB_OFF, probe_led);
+    }
+    return true;
+}
+
+#endif // CAPS_LED_PROBE
