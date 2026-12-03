@@ -6,6 +6,9 @@
  * - Geonworks Frog Mini FMH (builds straight from this layout)
  * - HHKB Pro Classic Type-S on a Cipulot EC60X SE (builds through the adapter
  *   in keyboards/cipulot/ec_60x/keymaps/tradhhkb)
+ * - Geonworks Frog Mini EC on a Cipulot EC60X SE (builds through
+ *   keyboards/cipulot/ec_60x/keymaps/tradhhkb_frogmini, the same adapter with
+ *   a 7u bottom row)
 */
 
 #include "keycodes.h"
