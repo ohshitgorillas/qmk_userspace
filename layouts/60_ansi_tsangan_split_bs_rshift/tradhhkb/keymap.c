@@ -30,6 +30,9 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 
 
 // keymap
+// A keymap that includes this file with TRADHHKB_NO_LAYERS set brings its own
+// layers and keeps everything else here (keyboards/cipulot/ec_60x/keymaps/frogec).
+#ifndef TRADHHKB_NO_LAYERS
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [0] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // Traditional HHKB layout
@@ -52,6 +55,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         XXXXXXX, _______, _______,                                     _______,                            KC_STOP,  _______, XXXXXXX
     ),
 };
+#endif // TRADHHKB_NO_LAYERS
 
 
 // Leader sequences
