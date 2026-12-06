@@ -9,7 +9,7 @@
  *   Fn+Esc                 Esc; tapped three times, bootloader
  *   Fn+X, Fn+C, Fn+V       Mute, Vol Down, Vol Up (stock: Fn+D, Fn+A, Fn+S)
  *   Fn+RShift+A, S, D      macOS: Cmd+Shift+3, 4, 5 (screenshot tools)
- *   Fn+G, then a letter    macOS: go to an app (see goto_chord below)
+ *   Fn+G, then a letter    macOS: go to an app (Hyper+letter)
  *
  * The wiring, OS detection, leader sequences and caps lock indicator come
  * from ../tradhhkb/keymap.c, which is built here without its own layers
@@ -110,34 +110,16 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 /*
  * macOS extras
  *
- * Go to app: Fn+G, then a letter. Each app has a chord that nothing else
- * types, and Karabiner-Elements on the Mac opens the app for it. The rules
- * are in karabiner_goto_app.json beside this file, and the two lists must
- * match. The letter is read from the base layer by key position, so it works
- * with Fn still held or already released.
+ * Go to app: Fn+G, then a letter, sends Hyper (Ctrl+Opt+Cmd+Shift) with that
+ * letter, and the Mac decides which app that is. The Karabiner-Elements rules
+ * are in the tradhhkb layout's karabiner_goto_app.json; a new app needs a
+ * rule there and no new firmware. The letter is read from the base layer by
+ * key position, so it works with Fn still held or already released.
  */
 
 static bool host_is_apple(void) {
     os_variant_t os = detected_host_os();
     return os == OS_MACOS || os == OS_IOS;
-}
-
-static uint16_t goto_chord(uint16_t letter) {
-    switch (letter) {
-        case KC_S: return G(KC_F23);   // Signal
-        case KC_D: return LCA(KC_F23); // Discord
-        case KC_W: return A(KC_F23);   // WhatsApp
-        case KC_A: return LCS(KC_F23); // Safari
-        case KC_E: return G(KC_F24);   // Outlook
-        case KC_T: return A(KC_F24);   // iTerm2
-        case KC_R: return LCA(KC_F24); // Roon
-        case KC_M: return LCS(KC_F24); // iMessage
-        case KC_V: return LCG(KC_F24); // VS Code
-        case KC_C: return LSA(KC_F24); // Calculator
-        case KC_L: return LAG(KC_F24); // Claude
-        case KC_B: return KC_F14;      // Firefox
-        default:   return KC_NO;
-    }
 }
 
 static bool     goto_armed = false;
@@ -162,10 +144,7 @@ bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
             uint16_t letter = keymap_key_to_keycode(0, record->event.key);
             if (letter >= KC_A && letter <= KC_Z) {
                 goto_armed = false;
-                uint16_t chord = goto_chord(letter);
-                if (chord != KC_NO) {
-                    tap_code16(chord);
-                }
+                tap_code16(HYPR(letter));
                 goto_letter_down = true;
                 goto_letter_key  = record->event.key;
                 return false;

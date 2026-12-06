@@ -117,20 +117,15 @@ void leader_end_user(void) {
     // meme features
     else if (leader_sequence_two_keys(KC_S, KC_M)) { toggle_spongemock(); }
 
-    // go-to app shortcuts (single key)
-    else if (leader_sequence_one_key(KC_Q)) { tap_code16(LCG(KC_F23)); }   // WeChat
-    else if (leader_sequence_one_key(KC_W)) { tap_code16(LALT(KC_F23)); }  // WhatsApp
-    else if (leader_sequence_one_key(KC_T)) { tap_code16(LSFT(KC_F23)); }  // Teams
-    else if (leader_sequence_one_key(KC_A)) { tap_code16(LCS(KC_F23)); }   // Safari (Android msgs)
-    else if (leader_sequence_one_key(KC_S)) { tap_code16(LGUI(KC_F23)); }  // Signal
-    else if (leader_sequence_one_key(KC_D)) { tap_code16(LCA(KC_F23)); }   // Discord
-    else if (leader_sequence_one_key(KC_F)) { tap_code(KC_F22); }          // Finder
-    else if (leader_sequence_one_key(KC_Z)) { tap_code16(LGUI(KC_F24)); }  // Outlook
-    else if (leader_sequence_one_key(KC_X)) { tap_code16(LSFT(KC_F24)); }  // Terminal
-    else if (leader_sequence_one_key(KC_C)) { tap_code16(LCTL(KC_F24)); }  // Cursor
-    else if (leader_sequence_one_key(KC_B)) { tap_code(KC_F14); }          // Browser
-    else if (leader_sequence_one_key(KC_N)) { tap_code(KC_F15); }          // Calculator
-    else if (leader_sequence_one_key(KC_M)) { tap_code(KC_F16); }          // Music
+    // go to app (any single letter): Hyper (Ctrl+Opt+Cmd+Shift) with that letter,
+    // and the Mac decides which app that is (karabiner_goto_app.json beside this
+    // file). Apple hosts only: on Windows those chords are the Office key's.
+    else if (leader_sequence[1] == KC_NO && leader_sequence[0] >= KC_A && leader_sequence[0] <= KC_Z) {
+        os_variant_t os = detected_host_os();
+        if (os == OS_MACOS || os == OS_IOS) {
+            tap_code16(HYPR(leader_sequence[0]));
+        }
+    }
 
     // xcase toggles
     else if (leader_sequence_two_keys(KC_S, KC_C)) { enable_xcase_with(KC_UNDS); }
