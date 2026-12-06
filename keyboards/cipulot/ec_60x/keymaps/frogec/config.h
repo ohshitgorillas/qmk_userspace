@@ -9,8 +9,5 @@
 // longest gap between presses, in ms, for the Fn double tap and the Esc triple tap
 #define FROGEC_TAP_WINDOW 250
 
-// how long Fn+G waits for its letter, in ms
-#define FROGEC_GOTO_TIMEOUT 2000
-
 // everything else as on the HHKB Pro Classic build
 #include "../tradhhkb/config.h"

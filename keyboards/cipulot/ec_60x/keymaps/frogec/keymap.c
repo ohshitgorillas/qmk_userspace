@@ -24,8 +24,10 @@ enum {
     SHOT_3 = SAFE_RANGE, // Cmd+Shift+3 with right Shift held, on macOS
     SHOT_4,
     SHOT_5,
-    GOTO_APP, // the next letter picks an app, on macOS
 };
+
+// go to app, on macOS: one-shot Hyper, so Fn+G then S sends Hyper+S
+#define GOTO_APP OSM(MOD_HYPR)
 
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -110,48 +112,16 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 /*
  * macOS extras
  *
- * Go to app: Fn+G, then a letter, sends Hyper (Ctrl+Opt+Cmd+Shift) with that
- * letter, and the Mac decides which app that is. The Karabiner-Elements rules
- * are in karabiner_goto_app.json beside this file; a new app needs a rule
- * there and no new firmware. The letter is read from the base layer by
- * key position, so it works with Fn still held or already released.
+ * Go to app: Fn+G is QMK's one-shot Hyper (Ctrl+Opt+Cmd+Shift), so Fn+G and
+ * then S sends Hyper+S, and the Mac decides which app that is. The
+ * Karabiner-Elements rules are in karabiner_goto_app.json beside this file; a
+ * new app needs a rule there and no new firmware. On any other host the key
+ * does nothing.
  */
 
 static bool host_is_apple(void) {
     os_variant_t os = detected_host_os();
     return os == OS_MACOS || os == OS_IOS;
-}
-
-static bool     goto_armed = false;
-static uint16_t goto_timer;
-static bool     goto_letter_down = false; // the letter that picked the app is still held
-static keypos_t goto_letter_key;
-
-// The letter after Fn+G is taken here, before any module or the Fn layer's own
-// keycode for that key (select word on W and E, say) gets to act on it.
-bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
-    if (!record->event.pressed) {
-        // drop the release of the letter whose press was taken below
-        if (goto_letter_down && record->event.key.row == goto_letter_key.row && record->event.key.col == goto_letter_key.col) {
-            goto_letter_down = false;
-            return false;
-        }
-    } else if (goto_armed && keycode != GOTO_APP) {
-        if (timer_elapsed(goto_timer) > FROGEC_GOTO_TIMEOUT) {
-            goto_armed = false;
-        } else {
-            // Only a letter ends the prefix. Fn, Shift and the rest pass through.
-            uint16_t letter = keymap_key_to_keycode(0, record->event.key);
-            if (letter >= KC_A && letter <= KC_Z) {
-                goto_armed = false;
-                tap_code16(HYPR(letter));
-                goto_letter_down = true;
-                goto_letter_key  = record->event.key;
-                return false;
-            }
-        }
-    }
-    return true;
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -162,11 +132,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             return false;
         case GOTO_APP:
-            if (record->event.pressed && host_is_apple()) {
-                goto_armed = true;
-                goto_timer = timer_read();
-            }
-            return false;
+            return host_is_apple();
     }
     return true;
 }
