@@ -145,7 +145,9 @@ static uint16_t goto_timer;
 static bool     goto_letter_down = false; // the letter that picked the app is still held
 static keypos_t goto_letter_key;
 
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+// The letter after Fn+G is taken here, before any module or the Fn layer's own
+// keycode for that key (select word on W and E, say) gets to act on it.
+bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (!record->event.pressed) {
         // drop the release of the letter whose press was taken below
         if (goto_letter_down && record->event.key.row == goto_letter_key.row && record->event.key.col == goto_letter_key.col) {
@@ -170,7 +172,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
         }
     }
+    return true;
+}
 
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case SHOT_3 ... SHOT_5:
             if (record->event.pressed && host_is_apple() && get_mods() == MOD_BIT(KC_RSFT)) {
