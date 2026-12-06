@@ -1,0 +1,264 @@
+{
+    "title": "FrogEC go to app (Fn+G, then a letter)",
+    "rules": [
+        {
+            "description": "FrogEC go to app: open the app for each chord the keyboard sends after Fn+G",
+            "manipulators": [
+                {
+                    "description": "Fn+G, S: Signal",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f23",
+                        "modifiers": {
+                            "mandatory": [
+                                "command"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "org.whispersystems.signal-desktop"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, D: Discord",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f23",
+                        "modifiers": {
+                            "mandatory": [
+                                "control",
+                                "option"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.hnc.Discord"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, W: WhatsApp",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f23",
+                        "modifiers": {
+                            "mandatory": [
+                                "option"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "net.whatsapp.WhatsApp"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, A: Safari",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f23",
+                        "modifiers": {
+                            "mandatory": [
+                                "control",
+                                "shift"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.apple.Safari"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, E: Outlook",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f24",
+                        "modifiers": {
+                            "mandatory": [
+                                "command"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.microsoft.Outlook"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, T: iTerm2",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f24",
+                        "modifiers": {
+                            "mandatory": [
+                                "option"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.googlecode.iterm2"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, R: Roon",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f24",
+                        "modifiers": {
+                            "mandatory": [
+                                "control",
+                                "option"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.roon.Roon"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, M: iMessage",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f24",
+                        "modifiers": {
+                            "mandatory": [
+                                "control",
+                                "shift"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.apple.MobileSMS"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, V: VS Code",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f24",
+                        "modifiers": {
+                            "mandatory": [
+                                "command",
+                                "control"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.microsoft.VSCode"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, C: Calculator",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f24",
+                        "modifiers": {
+                            "mandatory": [
+                                "shift",
+                                "option"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.apple.calculator"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, L: Claude",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f24",
+                        "modifiers": {
+                            "mandatory": [
+                                "command",
+                                "option"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "com.anthropic.claudefordesktop"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "description": "Fn+G, B: Firefox",
+                    "type": "basic",
+                    "from": {
+                        "key_code": "f14"
+                    },
+                    "to": [
+                        {
+                            "software_function": {
+                                "open_application": {
+                                    "bundle_identifier": "org.mozilla.firefox"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
