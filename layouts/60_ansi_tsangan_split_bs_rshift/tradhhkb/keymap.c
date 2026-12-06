@@ -30,9 +30,6 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 
 
 // keymap
-// A keymap that includes this file with TRADHHKB_NO_LAYERS set brings its own
-// layers and keeps everything else here (keyboards/cipulot/ec_60x/keymaps/frogec).
-#ifndef TRADHHKB_NO_LAYERS
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [0] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // Traditional HHKB layout
@@ -55,7 +52,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         XXXXXXX, _______, _______,                                     _______,                            KC_STOP,  _______, XXXXXXX
     ),
 };
-#endif // TRADHHKB_NO_LAYERS
 
 
 // Leader sequences
@@ -116,6 +112,21 @@ void leader_end_user(void) {
 
     // meme features
     else if (leader_sequence_two_keys(KC_S, KC_M)) { toggle_spongemock(); }
+
+    // go-to app shortcuts (single key)
+    else if (leader_sequence_one_key(KC_Q)) { tap_code16(LCG(KC_F23)); }   // WeChat
+    else if (leader_sequence_one_key(KC_W)) { tap_code16(LALT(KC_F23)); }  // WhatsApp
+    else if (leader_sequence_one_key(KC_T)) { tap_code16(LSFT(KC_F23)); }  // Teams
+    else if (leader_sequence_one_key(KC_A)) { tap_code16(LCS(KC_F23)); }   // Safari (Android msgs)
+    else if (leader_sequence_one_key(KC_S)) { tap_code16(LGUI(KC_F23)); }  // Signal
+    else if (leader_sequence_one_key(KC_D)) { tap_code16(LCA(KC_F23)); }   // Discord
+    else if (leader_sequence_one_key(KC_F)) { tap_code(KC_F22); }          // Finder
+    else if (leader_sequence_one_key(KC_Z)) { tap_code16(LGUI(KC_F24)); }  // Outlook
+    else if (leader_sequence_one_key(KC_X)) { tap_code16(LSFT(KC_F24)); }  // Terminal
+    else if (leader_sequence_one_key(KC_C)) { tap_code16(LCTL(KC_F24)); }  // Cursor
+    else if (leader_sequence_one_key(KC_B)) { tap_code(KC_F14); }          // Browser
+    else if (leader_sequence_one_key(KC_N)) { tap_code(KC_F15); }          // Calculator
+    else if (leader_sequence_one_key(KC_M)) { tap_code(KC_F16); }          // Music
 
     // xcase toggles
     else if (leader_sequence_two_keys(KC_S, KC_C)) { enable_xcase_with(KC_UNDS); }
