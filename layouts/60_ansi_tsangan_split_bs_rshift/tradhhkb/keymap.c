@@ -117,16 +117,6 @@ void leader_end_user(void) {
     // meme features
     else if (leader_sequence_two_keys(KC_S, KC_M)) { toggle_spongemock(); }
 
-    // go to app (any single letter): Hyper (Ctrl+Opt+Cmd+Shift) with that letter,
-    // and the Mac decides which app that is (karabiner_goto_app.json beside this
-    // file). Apple hosts only: on Windows those chords are the Office key's.
-    else if (leader_sequence[1] == KC_NO && leader_sequence[0] >= KC_A && leader_sequence[0] <= KC_Z) {
-        os_variant_t os = detected_host_os();
-        if (os == OS_MACOS || os == OS_IOS) {
-            tap_code16(HYPR(leader_sequence[0]));
-        }
-    }
-
     // xcase toggles
     else if (leader_sequence_two_keys(KC_S, KC_C)) { enable_xcase_with(KC_UNDS); }
     else if (leader_sequence_two_keys(KC_K, KC_C)) { enable_xcase_with(KC_MINS); }

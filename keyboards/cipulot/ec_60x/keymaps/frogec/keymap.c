@@ -112,8 +112,8 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
  *
  * Go to app: Fn+G, then a letter, sends Hyper (Ctrl+Opt+Cmd+Shift) with that
  * letter, and the Mac decides which app that is. The Karabiner-Elements rules
- * are in the tradhhkb layout's karabiner_goto_app.json; a new app needs a
- * rule there and no new firmware. The letter is read from the base layer by
+ * are in karabiner_goto_app.json beside this file; a new app needs a rule
+ * there and no new firmware. The letter is read from the base layer by
  * key position, so it works with Fn still held or already released.
  */
 

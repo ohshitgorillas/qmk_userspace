@@ -1,5 +1,5 @@
 {
-    "title": "Go to app on Hyper+letter (FrogEC Fn+G, tradhhkb Leader)",
+    "title": "Go to app on Hyper+letter (FrogEC Fn+G, then a letter)",
     "rules": [
         {
             "description": "Go to app: Hyper (Ctrl+Opt+Cmd+Shift) + letter opens an app",
