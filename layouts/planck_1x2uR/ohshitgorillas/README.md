@@ -57,23 +57,6 @@ The layout addresses this by replacing the bottom-right Cmd key with Ctrl when s
 
 Other differences between OSes are in the Raise layer.
 
-### Leader Sequences: Go to...
-The following leader key sequences open or bring focus to the following apps:
-
-- Q: WeChat
-- W: WhatsApp
-- T: Microsoft Teams
-- A: Safari (for Android messaging over the web)
-- S: Signal
-- D: Discord
-- F: Finder
-- Z: Outlook
-- X: Terminal
-- C: Cursor
-- B: Browser
-- N: Calculator
-- M: HQPlayer Client (music)
-
 ### Leader Sequences: Personal Information
 The following leader key sequences print my personal information:
 
@@ -82,7 +65,6 @@ The following leader key sequences print my personal information:
 - W, E, M: work email
 - W, P, H: work phone number
 - A, D, D, R: my street address
-- O, S, G: my DDNS address
 
 ### Leader Sequences: xcase
 The following leader sequences activate [xcase](../../../modules/ohshitgorillas/xcase), which replaces spaces with a given delimiter.
