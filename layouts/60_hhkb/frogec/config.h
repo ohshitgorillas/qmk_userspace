@@ -26,6 +26,11 @@
 #undef LOCKING_RESYNC_ENABLE
 #define NO_MUSIC_MODE
 
+// caps lock indicator on the RGBlight strip (see keymap.c): a lighting layer
+// draws over the strip even while RGBlight itself is switched off
+#define RGBLIGHT_LAYERS
+#define RGBLIGHT_LAYERS_OVERRIDE_RGB_OFF
+
 // RGB lighting
 #undef RGBLIGHT_ANIMATIONS
 #undef RGBLIGHT_EFFECT_BREATHING

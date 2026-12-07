@@ -83,3 +83,20 @@ tap_dance_action_t tap_dance_actions[] = {
     [TD_FN] = ACTION_TAP_DANCE_FN_ADVANCED_WITH_RELEASE(NULL, fn_released, fn_finished, fn_reset),
     [TD_BOOT] = ACTION_TAP_DANCE_FN(boot_finished),
 };
+
+
+// Lighting: no underglow. The strip stays dark, and caps lock turns it white
+// at full brightness so it shows through the case's indicator window.
+static const rgblight_segment_t PROGMEM caps_indicator[] = RGBLIGHT_LAYER_SEGMENTS({0, RGBLIGHT_LED_COUNT, HSV_WHITE});
+
+static const rgblight_segment_t *const PROGMEM caps_indicator_layers[] = RGBLIGHT_LAYERS_LIST(caps_indicator);
+
+void keyboard_post_init_user(void) {
+    rgblight_layers = caps_indicator_layers;
+    rgblight_disable_noeeprom();
+}
+
+bool led_update_user(led_t led_state) {
+    rgblight_set_layer_state(0, led_state.caps_lock);
+    return true;
+}
