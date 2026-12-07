@@ -5,6 +5,8 @@ This README provides a deep dive into my custom 60% layout, covering the hardwar
 It's used for two of my four keyboards:
 - Luminkey LX60
 - Alchemy Al.6
+- Qwertykeys Neo60 Cu
+- Bowl Keyboards Vella60 Performance Edition
 
 LX60 photo by Discord user SolidBrain.
 
@@ -21,9 +23,9 @@ This is my main keyboard which sees 90% of my use time.
 - **Artisan**: Gary Green Jasper by KeycapQuarry
 - **Switches**: Invokeys Matcha Reserve
 - **Spacebar Switch**: Gateron Slate w/ Matcha Reserve spring
-- **Plate**: Copper (Geon Venom 60HE)
+- **Plate**: Copper (custom)
 - **Mounting**: 45A GraveShift O-ring
-- **Stabilizers**: WS OA Mint Green (Enter, left Shift) and Typeplus x YiKB (spacebar)
+- **Stabilizers**: WS OA Mint Green (Enter, left Shift) and WS Stupid Clip-ins (spacebar)
 - **PCB**: wired hotswap
 - **Foams**: None
 - **Mods**: 
@@ -42,7 +44,7 @@ This is my primary tactile board.
 - **Spacebar Switch**: Wuque Studio Heavy Tactile
 - **Plate**: Alu
 - **Mounting**: Gasket
-- **Stabilizers**: TypePlus x YiKB
+- **Stabilizers**: Durock v3
 - **PCB**: wired solder
 - **Foams**: None
 
@@ -227,23 +229,6 @@ That's it! Now your Caps Lock key functions perfectly both on tap and extremely 
 ## Leader Sequences
 I use the following Leader sequences on my keyboard:
 
-### Leader: Go to...
-The following leader key sequences open or bring focus to the following apps:
-
-- `Q`: WeChat
-- `W`: WhatsApp
-- `T`: Microsoft Teams
-- `A`: Safari (for Android messaging over the web)
-- `S`: Signal
-- `D`: Discord
-- `F`: Finder
-- `Z`: Outlook
-- `X`: Terminal
-- `C`: Cursor
-- `B`: Browser
-- `N`: Calculator
-- `M`: HQPlayer Client (music)
-
 ### Leader: Personal Information
 The following leader key sequences print my personal information:
 
@@ -252,7 +237,6 @@ The following leader key sequences print my personal information:
 - `W`, `E`, `M`: work email
 - `W`, `P`, `H`: work phone number
 - `A`, `D`, `D`, `R`: my street address
-- `O`, `S`, `G`: my DDNS address
 
 ### Leader: xcase
 The following leader sequences activate xcase, which replaces spaces with a given delimiter (see https://github.com/ohshitgorillas/qmk-xcase).
