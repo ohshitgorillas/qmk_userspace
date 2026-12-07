@@ -44,6 +44,9 @@ modules in the keymap's `keymap.json`.
 - `secrets.h` - personal strings for the Leader macros; ignored by git, so it
   exists only on my machine. It defines `IP_SUBNET`, `PERSONAL_EMAIL`,
   `WORK_EMAIL`, `PERSONAL_PHONE`, `WORK_PHONE` and `PERSONAL_ADDRESS`.
+- `autocorrect_data.h` - the one autocorrect dictionary, for every keymap built
+  with autocorrect. Regenerate it with
+  `qmk generate-autocorrect-data autocorrect.txt -o users/ohshitgorillas/autocorrect_data.h`
 - `rules.mk` - adds `ohshitgorillas.c` to the build
 
 ## License
