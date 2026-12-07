@@ -7,16 +7,18 @@ Welcome to my personal userspace for [QMK Firmware](https://qmk.fm/), where I cu
 
 I use a shared layout for my 60% WK boards. You can find detailed information about the layout [here](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/).
 
-| Luminkey LX60 Copper Edition | Alchemy CNC Al.6 | Qwertykeys Neo60 Cu |
-| :---: | :---: | :---: |
-| <img src="layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/lx60.png" alt="Luminkey LX60 Copper Edition" width="290"> | <img src="layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/al6-top.jpg" alt="Alchemy CNC Al.6" width="290"> | <img src="layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/neo60cu.png" alt="Qwertykeys Neo60 Cu" width="290"> |
-| Green anodized w/ copper accent | Black, battle hardened | Purple w/ copper weight |
-| British Racing Green (Cherry)<br>KeycapQuarry Gary Green Jasper | CXA WoB | CXA Sugarplum keycaps<br>KeycapQuarry charoite |
-| Invokeys Matcha Reserve switches<br>Spacebar: Gateron Milky Yellow Pro | Gateron x Sillyworks "SLAY" Type S switches<br>Spacebar: diamond-polished Cherry Black MX1A | BSUN Hutt switches<br>Spacebar: WS Heavy Tactile |
-| Hotswap PCB | CannonKeys Bastion60 solder PCB | Solder PCB |
-| PP | Copper (Geon Venom60 HE) | alu |
-| 45A O-ring mounted | 50A O-ring mounted | Gasket mounted |
-| Foamless | Foamless | Foamless |
+| | Luminkey LX60 Copper Edition | Alchemy CNC Al.6 | Qwertykeys Neo60 Cu |
+| :--- | :---: | :---: | :---: |
+| | <img src="layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/lx60.png" alt="Luminkey LX60 Copper Edition" width="240"> | <img src="layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/al6-top.jpg" alt="Alchemy CNC Al.6" width="240"> | <img src="layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/neo60cu.png" alt="Qwertykeys Neo60 Cu" width="240"> |
+| **Case** | Green anodized, copper accent | Black, battle-hardened | Purple, copper weight |
+| **Keycaps** | British Racing Green (Cherry) | CXA WoB | CXA Sugarplum |
+| **Artisan** | KeycapQuarry Gary Green Jasper | — | KeycapQuarry charoite |
+| **Switches** | Invokeys Matcha Reserve | Gateron x Sillyworks "SLAY" Type S | BSUN Hutt |
+| **Spacebar switch** | Gateron Milky Yellow Pro | Diamond-polished Cherry Black MX1A | WS Heavy Tactile |
+| **PCB** | Hotswap | CannonKeys Bastion60, solder | Solder |
+| **Plate** | PP | Copper (Geon Venom60 HE) | Aluminum |
+| **Mounting** | 45A O-ring | 50A O-ring | Gasket |
+| **Foam** | None | None | None |
 
 LX60 photo by Discord user SolidBrain.
 
