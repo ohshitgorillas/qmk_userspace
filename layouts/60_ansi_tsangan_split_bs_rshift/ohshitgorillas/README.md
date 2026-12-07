@@ -2,7 +2,7 @@
 
 This README provides a deep dive into my custom 60% layout, covering the hardware, design philosophy, and advanced QMK features.
 
-It's used for two of my four keyboards:
+It's used for three of my keyboards:
 - Luminkey LX60
 - Alchemy Al.6
 - Qwertykeys Neo60 Cu
@@ -37,7 +37,7 @@ This is my primary tactile board.
 ![Qwertykeys Neo60 Cu](neo60cu.png)
 
 - **Color**: Purple (aluminum anodized)
-- **Keycaps**: Custom one-of-a-kind "Mineralogy" set from Yuzu, dye-sub PBT
+- **Keycaps**: CXA Sugarplum
 - **Artisan**: Charoite from KeycapQuarry
 - **Switches**: BSUN Hutt
 - **Spacebar Switch**: Wuque Studio Heavy Tactile
@@ -50,31 +50,16 @@ This is my primary tactile board.
 ### Alchemy CNC Al.6
 This is my backup board.
 
-![Alchemy Al.6](al6.jpg)
-
 - **Color**: Anodized black, battle-hardened weight
+- **Keycaps**: CannonKeys CXA White-on-Black
+- **Switches**: Gateron x Sillyworks SLAY Type S
+- **Spacebar Switch**: Diamond-polished Cherry Black MX1A
+- **Plate**: Copper (Geonworks Venom60 HE)
+- **Mounting**: Black O-ring
+- **PCB**: CannonKeys Bastion60 solder
 - **Foams**: None
 - **Mods**: 
     - **Feet**: Herbie's Grungebuster dots w/ adhesive
-
-The Al.6 has two configurations:
-
-**Al.6 Configuration 1: Tactile**
-- **Keycaps**: Drop MT3 White-on-Black
-- **Switches**: Invokeys Hojicha Reserve
-- **Spacebar Switch**: BSUN Hutt w/ Hojicha Reserve spring
-- **Plate**: FR4
-- **Mounting**: 65A GraveShift O-ring
-- **Stabilizers**: WS Stupid clip-ins
-- **PCB**: Bastion60 solder
-
-**Al.6 Configuration 2: Tactile 2**
-- **Keycaps**: PBTfans White-on-Black
-- **Switches**: Gateron x Sillyworks SLAY Type S
-- **Plate**: Alu
-- **Mounting**: 60A GraveShift O-ring
-- **Stabilizers**: TX AP clip-ins
-- **PCB**: Bastion60 hotswap
 
 
 ## Base Layer

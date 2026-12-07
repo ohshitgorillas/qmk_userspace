@@ -1,0 +1,36 @@
+{
+  "phase": "0",
+  "task": "fix-planck-build",
+  "trigger": "risk_surface",
+  "discriminator": "07a2452-464731b",
+  "round": 1,
+  "base": "07a2452",
+  "head": "464731b",
+  "base_id": "07a2452acb2b9918e8f08e996bf31951efe092d9",
+  "head_id": "464731bd11ec64e41f8c0b78bed7ea87fe4f9911",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus",
+      "file": "keyboards/planck/rev7/keymaps/ohshitgorillas/README.md",
+      "line": 70,
+      "severity": "low",
+      "claim": "The keymap moved from three levels deep (layouts/planck_1x2uR/ohshitgorillas) to five levels deep (keyboards/planck/rev7/keymaps/ohshitgorillas), but the moved files kept their `../../../` relative links. Those links now resolve under keyboards/planck/ and point at nothing. The affected links are README.md:70 (xcase), README.md:83 (autocorrect) and review.md:196 (60% layout README).",
+      "failure_scenario": "A reader on GitHub or in a local checkout opens the Planck README or review.md and clicks the xcase, autocorrect or 60% layout link. The link resolves to keyboards/planck/modules/..., keyboards/planck/autocorrect or keyboards/planck/layouts/..., which do not exist (checked with ls from the new folder), so the reader gets a 404 or a missing file. The correct prefix is `../../../../../`. This affects documentation only: the build and the keymap's behavior are unaffected, and no risk surface is involved.",
+      "ruling": "survived",
+      "convergent": false,
+      "fix_commit": "2fc3f29",
+      "base_id": "07a2452acb2b9918e8f08e996bf31951efe092d9",
+      "head_id": "464731bd11ec64e41f8c0b78bed7ea87fe4f9911"
+    }
+  ]
+}
