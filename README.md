@@ -9,7 +9,7 @@ I use a shared layout for my 60% WK boards. You can find detailed information ab
 
 | Luminkey LX60 Copper Edition | Alchemy CNC Al.6 | Qwertykeys Neo60 Cu |
 | :---: | :---: | :---: |
-| ![Luminkey LX60 Copper Edition](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/lx60.png) | *Photo coming soon* | ![Qwertykeys Neo60 Cu](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/neo60cu.png) |
+| ![Luminkey LX60 Copper Edition](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/lx60.png) | ![Alchemy CNC Al.6](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/al6-top.jpg) | ![Qwertykeys Neo60 Cu](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/neo60cu.png) |
 | Green anodized w/ copper accent | Black, battle hardened | Purple w/ copper weight |
 | British Racing Green (Cherry)<br>KeycapQuarry Gary Green Jasper | CXA WoB | CXA Sugarplum keycaps<br>KeycapQuarry charoite |
 | Invokeys Matcha Reserve switches<br>Spacebar: Gateron Milky Yellow Pro | Gateron x Sillyworks "SLAY" Type S switches<br>Spacebar: diamond-polished Cherry Black MX1A | BSUN Hutt switches<br>Spacebar: WS Heavy Tactile |

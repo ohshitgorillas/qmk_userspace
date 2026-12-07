@@ -50,6 +50,8 @@ This is my primary tactile board.
 ### Alchemy CNC Al.6
 This is my backup board.
 
+![Alchemy CNC Al.6](al6-top.jpg)
+
 - **Color**: Anodized black, battle-hardened weight
 - **Keycaps**: CannonKeys CXA White-on-Black
 - **Switches**: Gateron x Sillyworks SLAY Type S
