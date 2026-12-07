@@ -33,9 +33,9 @@ For a deep dive into the implementation and philosophy, see the [60% Layout READ
 
 I also have a Planck for a 40% ortholinear typing experience.
 
-![Planck rev7](layouts/planck_1x2uR/ohshitgorillas/planck.jpg)
+![Planck rev7](keyboards/planck/rev7/keymaps/ohshitgorillas/planck.jpg)
 
-You can find the layout for it [here](layouts/planck_1x2uR/ohshitgorillas/) and a review [here](layouts/planck_1x2uR/ohshitgorillas/review.md).
+You can find the layout for it [here](keyboards/planck/rev7/keymaps/ohshitgorillas/) and a review [here](keyboards/planck/rev7/keymaps/ohshitgorillas/review.md).
 
 ## QMK Community Modules
 
