@@ -1,0 +1,21 @@
+{
+  "phase": "0",
+  "task": "userspace-shared-hooks",
+  "trigger": "risk_surface",
+  "discriminator": "1917743-efa679a",
+  "round": 1,
+  "base": "1917743",
+  "head": "efa679a",
+  "base_id": "19177435eb64dafff0fe4e98c2a807487dd18bdf",
+  "head_id": "efa679af86444f048d485611d3bc3cf0bbc0036b",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": []
+}
