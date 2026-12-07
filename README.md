@@ -7,15 +7,15 @@ Welcome to my personal userspace for [QMK Firmware](https://qmk.fm/), where I cu
 
 I use a shared layout for my 60% boards. You can find detailed information about the layout [here](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/).
 
-| Luminkey LX60 Copper Edition | Qwertykeys Neo60 Cu | Bowl Keyboards Vella60 Performance Edition | Alchemy CNC Al.6 |
-| :---: | :---: | :---: | :---: |
-| ![Luminkey LX60 Copper Edition](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/lx60.png) | ![Qwertykeys Neo60 Cu](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/neo60cu.png) | | ![Alchemy Al.6](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/al6.jpg) |
-| Anodized green w/ copper accent bar | Purple (aluminum anodized) | Black aluminum anodized w/ black carbon fiber accents | Anodized black, battle-hardened weight |
-| CannonKeys British Racing Green Keycaps | Custom one-of-a-kind "Mineralogy" set from Yuzu, dye-sub PBT | PBTfans Lyla (blanks) | Drop MT3 White-on-Black<br>or PBTfans White-on-Black |
-| Invokeys Matcha Reserve Switches<br>Spacebar: Gateron Slate w/ Matcha Reserve spring | BSUN Hutt Switches<br>Spacebar: Wuque Studio Heavy Tactile | BSUN Ocean Switches<br>Spacebar: BSUN Hutt | Invokeys Hojicha Reserve Switches<br>Spacebar: BSUN Hutt w/ Hojicha Reserve spring<br>or Gateron x Sillyworks SLAY Type S |
-| Copper Plate (custom) | Alu Plate | Carbon Fiber Plate | FR4 or Alu Plate |
-| 45A GraveShift O-ring Mounted | Gasket Mounted | 40A GraveShift O-ring Mounted | 65A or 60A GraveShift O-ring Mounted |
-| Foamless | Foamless | Foamless | Foamless |
+| Luminkey LX60 Copper Edition | Qwertykeys Neo60 Cu | Alchemy CNC Al.6 |
+| :---: | :---: | :---: |
+| ![Luminkey LX60 Copper Edition](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/lx60.png) | ![Qwertykeys Neo60 Cu](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/neo60cu.png) | ![Alchemy Al.6](layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas/al6.jpg) |
+| Anodized green w/ copper accent bar | Purple (aluminum anodized) | Anodized black, battle-hardened weight |
+| CannonKeys British Racing Green Keycaps | Custom one-of-a-kind "Mineralogy" set from Yuzu, dye-sub PBT | Drop MT3 White-on-Black<br>or PBTfans White-on-Black |
+| Invokeys Matcha Reserve Switches<br>Spacebar: Gateron Slate w/ Matcha Reserve spring | BSUN Hutt Switches<br>Spacebar: Wuque Studio Heavy Tactile | Invokeys Hojicha Reserve Switches<br>Spacebar: BSUN Hutt w/ Hojicha Reserve spring<br>or Gateron x Sillyworks SLAY Type S |
+| Copper Plate (custom) | Alu Plate | FR4 or Alu Plate |
+| 45A GraveShift O-ring Mounted | Gasket Mounted | 65A or 60A GraveShift O-ring Mounted |
+| Foamless | Foamless | Foamless |
 
 LX60 photo by Discord user SolidBrain.
 

@@ -6,7 +6,6 @@ It's used for two of my four keyboards:
 - Luminkey LX60
 - Alchemy Al.6
 - Qwertykeys Neo60 Cu
-- Bowl Keyboards Vella60 Performance Edition
 
 LX60 photo by Discord user SolidBrain.
 
@@ -47,20 +46,6 @@ This is my primary tactile board.
 - **Stabilizers**: Durock v3
 - **PCB**: wired solder
 - **Foams**: None
-
-### Bowl Keyboards Vella60 Performance Edition
-This is my backup tactile board.
-
-- **Color**: Black aluminum anodized w/ black carbon fiber accents
-- **Keycaps**: PBTfans Lyla (blanks)
-- **Switches**: BSUN Ocean
-- **Spacebar Switch**: BSUN Hutt
-- **Plate**: Carbon fiber
-- **Mounting**: 40A GraveShift O-ring
-- **Stabilizers**: Durock v3
-- **PCB**: wired solder Zed60
-- **Foams**: None
-- **Mods**: Feet replaced w/ Herbie's Grungebuster dots w/ adhesive
 
 ### Alchemy CNC Al.6
 This is my backup board.
