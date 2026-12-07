@@ -1,24 +1,34 @@
 #include "ohshitgorillas.h"
+
+// OS awareness
+// A keymap picks one of two behaviors in its config.h:
+//   default                 macOS/iOS uses layer 0, everything else layer 1
+//   OSG_OS_SWAP_ALT_GUI     one base layer written with macOS mods (Opt | Cmd);
+//                           any other host swaps Alt and GUI (Win | Alt)
+#ifdef OS_DETECTION_ENABLE
+bool process_detected_host_os_user(os_variant_t detected_os) {
+    bool apple = detected_os == OS_MACOS || detected_os == OS_IOS;
+#    ifdef OSG_OS_SWAP_ALT_GUI
+    keymap_config.swap_lalt_lgui = !apple;
+    keymap_config.swap_ralt_rgui = !apple;
+#    else
+    set_single_persistent_default_layer(apple ? 0 : 1);
+#    endif
+    return true;
+}
+#endif
+
+
+#ifdef LEADER_ENABLE
 #include "secrets.h"
 #include "xcase.h"
 #include "spongemock.h"
-#include "memes.h"
-
-// OS Awareness
-// macOS/iOS uses layer 0, everything else uses layer 1
-bool process_detected_host_os_user(os_variant_t detected_os) {
-    if (detected_os == OS_MACOS || detected_os == OS_IOS) {
-        set_single_persistent_default_layer(0);
-    } else {
-        set_single_persistent_default_layer(1);
-    }
-    return true;
-}
-
 
 // Leader sequences
 extern uint16_t leader_sequence[];
 void leader_end_user(void) {
+    // Dynamic xcase function:
+    // Allows any character, including double-modified macOS keys, to be a delimiter
     if (leader_sequence[0] == KC_X && leader_sequence[1] == KC_C) {
 
         // Check for Leader + x + c
@@ -69,32 +79,19 @@ void leader_end_user(void) {
     else if (leader_sequence_three_keys(KC_W, KC_E, KC_M)) { SEND_STRING(WORK_EMAIL); }
     else if (leader_sequence_three_keys(KC_P, KC_P, KC_H)) { SEND_STRING(PERSONAL_PHONE); }
     else if (leader_sequence_three_keys(KC_W, KC_P, KC_H)) { SEND_STRING(WORK_PHONE); }
-    else if (leader_sequence_three_keys(KC_O, KC_S, KC_G)) { SEND_STRING(PERSONAL_DOMAIN); }
     else if (leader_sequence_four_keys(KC_A, KC_D, KC_D, KC_R)) { SEND_STRING(PERSONAL_ADDRESS); }
 
     // meme features
     else if (leader_sequence_two_keys(KC_S, KC_M)) { toggle_spongemock(); }
-
-    // go-to app shortcuts (single key)
-    else if (leader_sequence_one_key(KC_Q)) { tap_code16(LCG(KC_F23)); }   // WeChat
-    else if (leader_sequence_one_key(KC_W)) { tap_code16(LALT(KC_F23)); }  // WhatsApp
-    else if (leader_sequence_one_key(KC_T)) { tap_code16(LSFT(KC_F23)); }  // Teams
-    else if (leader_sequence_one_key(KC_A)) { tap_code16(LCS(KC_F23)); }   // Safari (Android msgs)
-    else if (leader_sequence_one_key(KC_S)) { tap_code16(LGUI(KC_F23)); }  // Signal
-    else if (leader_sequence_one_key(KC_D)) { tap_code16(LCA(KC_F23)); }   // Discord
-    else if (leader_sequence_one_key(KC_F)) { tap_code(KC_F22); }          // Finder
-    else if (leader_sequence_one_key(KC_Z)) { tap_code16(LGUI(KC_F24)); }  // Outlook
-    else if (leader_sequence_one_key(KC_X)) { tap_code16(LSFT(KC_F24)); }  // Terminal
-    else if (leader_sequence_one_key(KC_C)) { tap_code16(LCTL(KC_F24)); }  // Cursor
-    else if (leader_sequence_one_key(KC_B)) { tap_code(KC_F14); }          // Browser
-    else if (leader_sequence_one_key(KC_N)) { tap_code(KC_F15); }          // Calculator
-    else if (leader_sequence_one_key(KC_M)) { tap_code(KC_F16); }          // Music
 
     // xcase toggles
     else if (leader_sequence_two_keys(KC_S, KC_C)) { enable_xcase_with(KC_UNDS); }
     else if (leader_sequence_two_keys(KC_K, KC_C)) { enable_xcase_with(KC_MINS); }
     else if (leader_sequence_two_keys(KC_C, KC_C)) { enable_xcase_with(KC_LSFT); }
 
+#ifdef AUTOCORRECT_ENABLE
     // autocorrect toggle
     else if (leader_sequence_two_keys(KC_A, KC_C)) { autocorrect_toggle(); }
+#endif
 }
+#endif

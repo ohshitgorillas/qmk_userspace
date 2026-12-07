@@ -1,26 +1,50 @@
 # ohshitgorillas's QMK Shared Code
 
-Shared code across my QMK keyboards:
-- Luminkey LX60
-- KBDfans Tofu60 2.0
-- Drop x OLKB Planck rev7
+Code shared by every one of my keymaps that has a Leader key or OS detection.
+
+A keymap named `ohshitgorillas` gets this directory automatically. Any other
+keymap (`frogec`, `osg_h60`, `tradansi`) joins with one line in its `rules.mk`:
+
+```make
+USER_NAME := ohshitgorillas
+```
 
 ## Features
 
-### Universal (All Keyboards)
-- **OS Detection**: Automatically switches to layer 0 for macOS/iOS, layer 1 for Windows/Linux
-- **Leader Key Sequences**: Shared leader key functionality (to be implemented)
+### OS detection
 
-### 60% Specific (LX60 & Tofu60)
-- Shared timing configurations (to be implemented)
-- Identical keymap layouts (to be implemented)
+`process_detected_host_os_user` runs once the host OS is known. A keymap picks
+one of two behaviors in its `config.h`:
+
+- **default**: macOS/iOS uses layer 0 as the base layer, everything else layer 1.
+  For keymaps with a base layer per OS (the 60% layout, the Planck).
+- **`#define OSG_OS_SWAP_ALT_GUI`**: one base layer written with macOS mods;
+  any other host swaps Alt and GUI. For the traditional layouts (`frogec`,
+  `tradansi`).
+
+### Leader sequences
+
+`leader_end_user`, the same set on every board:
+
+| Sequence | Does |
+|----------|------|
+| `x c` + delimiter | xcase with any delimiter, Shift and/or Opt held or one-shot before it |
+| `s c`, `k c`, `c c` | snake_case, kebab-case, camelCase |
+| `s m` | toggle spongemock |
+| `a c` | toggle autocorrect (only where autocorrect is built in) |
+| `m e`, `i p`, `p e m`, `w e m`, `p p h`, `w p h`, `a d d r` | personal info from `secrets.h` |
+
+The sequences need the `ohshitgorillas/xcase` and `ohshitgorillas/spongemock`
+modules in the keymap's `keymap.json`.
 
 ## Structure
 
-- `ohshitgorillas.c` - Main implementation
-- `ohshitgorillas.h` - Header file with function declarations
-- `config.h` - Shared configuration options
-- `rules.mk` - Build rules for source files
+- `ohshitgorillas.c` - both hooks
+- `ohshitgorillas.h` - header for keymaps to include
+- `secrets.h` - personal strings for the Leader macros; ignored by git, so it
+  exists only on my machine. It defines `IP_SUBNET`, `PERSONAL_EMAIL`,
+  `WORK_EMAIL`, `PERSONAL_PHONE`, `WORK_PHONE` and `PERSONAL_ADDRESS`.
+- `rules.mk` - adds `ohshitgorillas.c` to the build
 
 ## License
 
