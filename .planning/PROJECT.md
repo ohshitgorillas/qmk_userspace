@@ -39,7 +39,7 @@ Milestone v0.1.0.
 
 - C firmware on QMK. Builds with `qmk compile -kb <board> -km <keymap>` from the userspace, or `qmk userspace-compile` for every `qmk.json` target. Local QMK home is `~/qmk`.
 - Community layouts under `layouts/` are found only for boards that declare that layout. A board without one needs a keyboard-specific keymap under `keyboards/<board>/keymaps/`, as `mechlovin/zed60` has.
-- Secrets used by leader macros live in an ignored `secrets.h` per keymap. CI builds without them, so CI cannot build a keymap that includes one.
+- Secrets used by leader macros live in one ignored file, `users/ohshitgorillas/secrets.h`. CI builds without it, so CI cannot build a keymap that has the Leader sequences.
 - Built firmware images sit at the repo root and are ignored.
 - There is no host-side test harness. A clean compile of each target is the only automated check, and it cannot catch a key mapped to the wrong matrix position.
 
