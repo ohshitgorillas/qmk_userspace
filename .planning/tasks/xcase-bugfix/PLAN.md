@@ -46,3 +46,5 @@ Deviation: `qmk compile -kb planck/rev7 -km ohshitgorillas` fails before and apa
 Also beyond the plan's list: a shifted delimiter typed by hand (Shift held plus its base key) now keeps the mode on. Nothing was flashed or typed on a board.
 
 Follow-up at the owner's request: `148b33a` moves the two long key lists out of `xcase.c` into a private header, `xcase_keys.h`. No behavior change: `is_xcase_exclusion_keycode` and `enable_xcase_with` answer the same as `8229db6` for all 65536 keycodes, the harness still passes 32 of 32, and `dztech/tofu60` `ohshitgorillas` builds.
+
+Second follow-up at the owner's request: `bcda93c` adds a weak `xcase_set_user(bool)` callback, `XCASE_IDLE_TIMEOUT` (default off, adds the `housekeeping_task` hook) and `XCASE_MAX_EXCLUSION_KEYCODES` (default 16). The harness passes with defaults (38 checks), with the timeout on (42), with a 32-entry list (38) and with the timeout on and no one-shot mods (37). `dztech/tofu60` `ohshitgorillas` builds with defaults and with both options set through `EXTRAFLAGS`. Not tested on a keyboard.
