@@ -19,7 +19,7 @@ expect, with no key dead or misplaced.
 - ✓ Shared 60% layout (`layouts/60_ansi_tsangan_split_bs_rshift/ohshitgorillas`) with home-row mods, a Caps Lock function layer, leader sequences and OS-detected macOS / Windows-Linux base layers - pre-Cadence
 - ✓ Board-specific ports of that layout for the Mechlovin ZED60 and Neo60 - pre-Cadence
 - ✓ Traditional HHKB layout (`tradhhkb`) with caps word, leader, compose and autocorrect, built for the Geonworks Frog Mini FMH and 4pplet Waffling60 - pre-Cadence
-- ✓ Planck rev7 keymap (`layouts/planck_1x2uR/ohshitgorillas`) - pre-Cadence
+- ✓ Planck rev7 keymap (`keyboards/planck/rev7/keymaps/ohshitgorillas`) - pre-Cadence
 - ✓ Community modules `xcase` and `spongemock` (submodule `modules/ohshitgorillas`) used by the keymaps - pre-Cadence
 - ✓ Custom autocorrect dictionary focused on mechanical typing errors (`autocorrect/`, `autocorrect.txt`) - pre-Cadence
 - ✓ CI firmware build of every `qmk.json` target (`.github/workflows/build_binaries.yaml`) - pre-Cadence
