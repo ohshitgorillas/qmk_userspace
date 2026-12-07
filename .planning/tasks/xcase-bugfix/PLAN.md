@@ -40,7 +40,7 @@ compile` of the same target still exits 0 with the edited `qmk_module.json`.
 
 ## Outcome
 
-Shipped on the local `xcase-bugfix` branch of the xcase repository, not pushed: `ba783a0` (a comment typo that was already uncommitted in the working tree), `9199ff1` (task 1), `2693822` (task 2). The parent's submodule pointers are unmoved.
-The harness (29 checks) showed 17 failures on `b58bc6b` and 0 after the fix; the 9 unchanged-behavior checks pass on both. The readme's first dynamic-delimiter example compiles.
+Shipped on the local `xcase-bugfix` branch of the xcase repository, not pushed: `ba783a0` (a comment typo that was already uncommitted in the working tree), `9199ff1` (task 1), `2693822` (task 2), `8229db6` (two defects in `9199ff1` found on review: modified international keys such as `S(KC_INT1)` were refused as delimiters, and a `NO_ACTION_ONESHOT` build still called `get_oneshot_mods()`). The parent's submodule pointers are unmoved.
+The harness (32 checks) shows 17 failures on `b58bc6b` and 0 at `8229db6`; the 12 unchanged-behavior checks pass on both, and it links and passes with `NO_ACTION_ONESHOT` defined (28 checks, the camelCase ones compiled out). The readme's first dynamic-delimiter example compiles.
 Deviation: `qmk compile -kb planck/rev7 -km ohshitgorillas` fails before and apart from this task, because `layouts/planck_1x2uR/ohshitgorillas/rules.mk` names an `osgplanck.c` that does not exist (`xcase.c` itself compiled in that build). `qmk compile -kb dztech/tofu60 -km ohshitgorillas`, which also lists the module, exits 0 and stood in. Builds run from `~/qmk`, single job.
 Also beyond the plan's list: a shifted delimiter typed by hand (Shift held plus its base key) now keeps the mode on. Nothing was flashed or typed on a board.
