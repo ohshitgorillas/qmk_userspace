@@ -67,7 +67,7 @@ The following leader key sequences print my personal information:
 - A, D, D, R: my street address
 
 ### Leader Sequences: xcase
-The following leader sequences activate [xcase](../../../modules/ohshitgorillas/xcase), which replaces spaces with a given delimiter.
+The following leader sequences activate [xcase](../../../../../modules/ohshitgorillas/xcase), which replaces spaces with a given delimiter.
 
 - C, C: camelCase
 - S, C: snake_case
@@ -80,7 +80,7 @@ The keyboard contains a QMK module called SpongeMock, which randOMlY CaPitaliZEs
 ### Autocorrect Mode
 The keyboard contains a custom autocorrect dictionary and mode which can be toggled via the leader sequence A, C.
 
-I use this feature heavily with a custom library that I fill out as I make typos. This library can be found [here](../../../autocorrect).
+I use this feature heavily with a custom library that I fill out as I make typos. This library can be found [here](../../../../../autocorrect).
 
 While there are several exiting libraries out there for this kind of thing, most of them are focused on misspellings. I know how to spell, I just want to have my keyboard autocorrect *typos*.
 
