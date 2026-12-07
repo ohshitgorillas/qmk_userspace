@@ -1,3 +1,6 @@
+# shared Leader sequences and OS detection
+USER_NAME := ohshitgorillas
+
 OS_DETECTION_ENABLE = yes
 LEADER_ENABLE = yes
 LTO_ENABLE = yes

@@ -8,15 +8,10 @@
 #include QMK_KEYBOARD_H
 
 
-// OS awareness
+// OS awareness and the Leader sequences live in users/ohshitgorillas
+// (rules.mk: USER_NAME, config.h: OSG_OS_SWAP_ALT_GUI)
 // macOS/iOS:        Ctrl | Opt | Cmd | Space | Cmd | Opt | Fn | Ctrl
 // any other host:   Ctrl | Win | Alt | Space | Alt | Win | Fn | Ctrl
-bool process_detected_host_os_user(os_variant_t detected_os) {
-    bool apple = detected_os == OS_MACOS || detected_os == OS_IOS;
-    keymap_config.swap_lalt_lgui = !apple;
-    keymap_config.swap_ralt_rgui = !apple;
-    return true;
-}
 
 
 // keymap

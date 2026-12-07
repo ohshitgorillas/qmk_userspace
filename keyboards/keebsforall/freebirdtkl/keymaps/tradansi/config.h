@@ -1,6 +1,10 @@
 #pragma once
 
-// leader: waits for the first key, no sequences defined yet
+// OS awareness: one base layer, Alt and GUI swapped off macOS/iOS
+// (see users/ohshitgorillas/ohshitgorillas.c)
+#define OSG_OS_SWAP_ALT_GUI
+
+// leader: waits for the first key; the sequences are the userspace's
 #define LEADER_NO_TIMEOUT
 #define LEADER_TIMEOUT 400
 

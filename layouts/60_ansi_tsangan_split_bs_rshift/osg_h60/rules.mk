@@ -1,0 +1,14 @@
+# shared Leader sequences and OS detection
+USER_NAME := ohshitgorillas
+
+CAPS_WORD_ENABLE = yes
+OS_DETECTION_ENABLE = yes
+AUTOCORRECT_ENABLE = no
+LEADER_ENABLE = yes
+LTO_ENABLE = yes
+TAP_DANCE_ENABLE = yes
+SPACE_CADET_ENABLE = no
+GRAVE_ESC_ENABLE = no
+AVR_USE_MINIMAL_PRINTF = yes
+MUSIC_ENABLE = no
+MOUSEKEY_ENABLE = no
