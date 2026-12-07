@@ -26,7 +26,45 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 
 // Leader sequences
 extern uint16_t leader_sequence[];
+extern uint8_t  leader_sequence_size;
+
+// Is this a key that only switches layers?
+static bool is_layer_key(uint16_t keycode) {
+    return IS_QK_TAP_DANCE(keycode) ||
+           IS_QK_MOMENTARY(keycode) ||
+           IS_QK_TOGGLE_LAYER(keycode) ||
+           IS_QK_ONE_SHOT_LAYER(keycode) ||
+           IS_QK_LAYER_MOD(keycode) ||
+           IS_QK_LAYER_TAP_TOGGLE(keycode) ||
+           IS_QK_TO(keycode) ||
+           IS_QK_DEF_LAYER(keycode) ||
+           IS_QK_PERSISTENT_DEF_LAYER(keycode)
+#ifdef TRI_LAYER_ENABLE
+           || keycode == QK_TRI_LAYER_LOWER || keycode == QK_TRI_LAYER_UPPER
+#endif
+           ;
+}
+
+// The leader records every key pressed, Fn included: process_tap_dance runs
+// before process_leader and lets the press through. Leader, x, c, Fn+Tab is
+// stored as X, C, TD(TD_FN), KC_CAPS. Drop the layer keys so a sequence
+// holds only the keys the layers produced.
+static void strip_layer_keys(void) {
+    uint8_t kept = 0;
+    for (uint8_t i = 0; i < leader_sequence_size; i++) {
+        if (!is_layer_key(leader_sequence[i])) {
+            leader_sequence[kept++] = leader_sequence[i];
+        }
+    }
+    for (uint8_t i = kept; i < leader_sequence_size; i++) {
+        leader_sequence[i] = KC_NO;
+    }
+    leader_sequence_size = kept;
+}
+
 void leader_end_user(void) {
+    strip_layer_keys();
+
     // Dynamic xcase function:
     // Allows any character, including double-modified macOS keys, to be a delimiter
     if (leader_sequence[0] == KC_X && leader_sequence[1] == KC_C) {
