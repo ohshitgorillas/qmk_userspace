@@ -1,0 +1,21 @@
+{
+  "phase": "0",
+  "task": "lx60-cleanup",
+  "trigger": "risk_surface",
+  "discriminator": "eba243e-fc6671e",
+  "round": 1,
+  "base": "eba243e",
+  "head": "fc6671e",
+  "base_id": "eba243e496a8fc50c8bafc906a2a742d88722bc6",
+  "head_id": "fc6671e9a9b6f8f6590af12a806f13fe7d40b6e3",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": []
+}
