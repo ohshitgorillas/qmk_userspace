@@ -45,7 +45,7 @@ I also own two HHKB-layout 60% keyboards, an HHKB Professional Classic Type-S an
 | FKcaps URSA R2 | GMK MTNU WoB |
 | Topre Type-S (stock)<br>Hand-lubed stabilizers | Hand-lubed Dynacap green housings and ember sliders<br>0.5 mm silicone silencing rings<br>Medium-weight domes |
 | Cipulot EC60X SE PCB w/ Pro 3 daughterboard kit | Cipulot EC60X SE PCB |
-| Integrated | Custom alu plate (Hype Keyboards) |
+| Integrated ABS | Alu plate (custom, Hype Keyboards) |
 
 The base layer is stock HHKB, except that double-tapping Fn types the Compose key. The Fn layer is a modified version of the stock HHKB Fn layer:
 
