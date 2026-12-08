@@ -1,8 +1,8 @@
 /*
  * OSG60 keymap
  *
- * This is the keymap for my (ohshitgorillas) personal 60% keyboards,
- * the Tofu60 2.0 and the Luminkey LX60.
+ * This is the keymap for my (ohshitgorillas) 60% WK keyboards, the
+ * Luminkey LX60 and the Alchemy CNC Al.6 (CannonKeys Bastion60 PCB).
  *
  * Both use the same configuration:
  * - Split backspace
@@ -12,6 +12,11 @@
 */
 
 #include QMK_KEYBOARD_H
+
+
+// layers: OS detection (users/ohshitgorillas) makes MAC_BASE or WIN_BASE the
+// default layer, so those two must stay 0 and 1
+enum layers { MAC_BASE, WIN_BASE, MAC_CAPS, WIN_CAPS, FN };
 
 
 // tap dance functions
@@ -46,61 +51,45 @@ tap_dance_action_t tap_dance_actions[] = {
 
 
 // Timing functions
-bool get_hold_on_other_key_press_per_key(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case LT(2,KC_CAPS):
-        case LT(3,KC_CAPS):
-            return true;
-        default:              // Home Row Mods
-            return false;
-    }
+// Caps Lock is a very fast layer-tap; everything else is a home row mod
+static bool is_caps_layer_tap(uint16_t keycode) {
+    return keycode == LT(MAC_CAPS, KC_CAPS) || keycode == LT(WIN_CAPS, KC_CAPS);
 }
 
-
+bool get_hold_on_other_key_press_per_key(uint16_t keycode, keyrecord_t *record) {
+    return is_caps_layer_tap(keycode);
+}
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case LT(2,KC_CAPS):
-        case LT(3,KC_CAPS):
-            return 50;
-        default:              // Home Row Mods
-            return 250;
-    }
+    return is_caps_layer_tap(keycode) ? 50 : 250;
 }
 
-
 bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case LT(2,KC_CAPS):
-        case LT(3,KC_CAPS):
-            return true;
-        default:              // Home Row Mods
-            return false;
-    }
+    return is_caps_layer_tap(keycode);
 }
 
 
 // keymap
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [0] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
+    [MAC_BASE] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // macOS main layer
-        KC_ESC,        KC_1,         KC_2,         KC_3,         KC_4,         KC_5,   KC_6,   KC_7,         KC_8,         KC_9,         KC_0,            KC_MINS, KC_EQL,  KC_BSLS, KC_GRAVE,
-        KC_TAB,        KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,   KC_Y,   KC_U,         KC_I,         KC_O,         KC_P,            KC_LBRC, KC_RBRC, KC_BSPC,
-        LT(2,KC_CAPS), LCTL_T(KC_A), LALT_T(KC_S), LCMD_T(KC_D), LSFT_T(KC_F), KC_G,   KC_H,   RSFT_T(KC_J), RCMD_T(KC_K), ROPT_T(KC_L), RCTL_T(KC_SCLN), KC_QUOT,          KC_ENT,
-        KC_LSFT,       KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,   KC_N,   KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,                  KC_RSFT, MO(4),
-        KC_LCTL,       KC_LOPT,      KC_LCMD,                                                  KC_SPC,                                                    KC_RCMD, KC_ROPT, KC_RCTL
+        KC_ESC,               KC_1,         KC_2,         KC_3,         KC_4,         KC_5,   KC_6,   KC_7,         KC_8,         KC_9,         KC_0,            KC_MINS, KC_EQL,  KC_BSLS, KC_GRAVE,
+        KC_TAB,               KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,   KC_Y,   KC_U,         KC_I,         KC_O,         KC_P,            KC_LBRC, KC_RBRC, KC_BSPC,
+        LT(MAC_CAPS,KC_CAPS), LCTL_T(KC_A), LALT_T(KC_S), LCMD_T(KC_D), LSFT_T(KC_F), KC_G,   KC_H,   RSFT_T(KC_J), RCMD_T(KC_K), ROPT_T(KC_L), RCTL_T(KC_SCLN), KC_QUOT,          KC_ENT,
+        KC_LSFT,              KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,   KC_N,   KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,                  KC_RSFT, MO(FN),
+        KC_LCTL,              KC_LOPT,      KC_LCMD,                                                  KC_SPC,                                                    KC_RCMD, KC_ROPT, KC_RCTL
     ),
 
-    [1] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
+    [WIN_BASE] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // Windows/Linux main layer
-        KC_ESC,        KC_1,         KC_2,         KC_3,         KC_4,         KC_5,   KC_6,   KC_7,         KC_8,         KC_9,         KC_0,            KC_MINS, KC_EQL,  KC_BSLS, KC_GRAVE,
-        KC_TAB,        KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,   KC_Y,   KC_U,         KC_I,         KC_O,         KC_P,            KC_LBRC, KC_RBRC, KC_BSPC,
-        LT(3,KC_CAPS), LCTL_T(KC_A), LALT_T(KC_S), LWIN_T(KC_D), LSFT_T(KC_F), KC_G,   KC_H,   RSFT_T(KC_J), RWIN_T(KC_K), RALT_T(KC_L), RCTL_T(KC_SCLN), KC_QUOT,          KC_ENT,
-        KC_LSFT,       KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,   KC_N,   KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,                  KC_RSFT, MO(4),
-        KC_LCTL,       KC_LWIN,      KC_LALT,                                                  KC_SPC,                                                    KC_RALT, KC_RWIN, KC_RCTL
+        KC_ESC,               KC_1,         KC_2,         KC_3,         KC_4,         KC_5,   KC_6,   KC_7,         KC_8,         KC_9,         KC_0,            KC_MINS, KC_EQL,  KC_BSLS, KC_GRAVE,
+        KC_TAB,               KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,   KC_Y,   KC_U,         KC_I,         KC_O,         KC_P,            KC_LBRC, KC_RBRC, KC_BSPC,
+        LT(WIN_CAPS,KC_CAPS), LCTL_T(KC_A), LALT_T(KC_S), LWIN_T(KC_D), LSFT_T(KC_F), KC_G,   KC_H,   RSFT_T(KC_J), RWIN_T(KC_K), RALT_T(KC_L), RCTL_T(KC_SCLN), KC_QUOT,          KC_ENT,
+        KC_LSFT,              KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,   KC_N,   KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,                  KC_RSFT, MO(FN),
+        KC_LCTL,              KC_LWIN,      KC_LALT,                                                  KC_SPC,                                                    KC_RALT, KC_RWIN, KC_RCTL
     ),
 
-    [2] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
+    [MAC_CAPS] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // macOS caps layer
         XXXXXXX,  KC_F1,   KC_F2,   KC_F3,       KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,     KC_F9,     KC_F10,    KC_F11,    KC_F12,  _______, _______,
         XXXXXXX,  KC_NUBS, KC_LCTL, TD(TD_SELW), KC_ENT,  XXXXXXX, KC_PGUP, KC_HOME, KC_UP,     KC_END,    KC_PSCR,   XXXXXXX,   XXXXXXX, _______,
@@ -109,7 +98,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,  _______, _______,                                         _______,                                  _______,   _______, _______
     ),
 
-     [3] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
+    [WIN_CAPS] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // Windows/Linux caps layer
         XXXXXXX,  KC_F1,   KC_F2,   KC_F3,       KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,     KC_F10,    KC_F11,    KC_F12,  _______, _______,
         XXXXXXX,  KC_NUBS, KC_LWIN, TD(TD_SELW), KC_ENT,  XXXXXXX, KC_PGUP, KC_HOME, KC_UP,   KC_END,    KC_PSCR,   XXXXXXX,   XXXXXXX, _______,
@@ -118,7 +107,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,  _______, _______,                                         _______,                                _______,   _______, _______
     ),
 
-    [4] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
+    [FN] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // universal navigation layer (HHKB style w/ slight modifications)
         XXXXXXX,   KC_F1,  KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,    KC_F10,    KC_F11,        KC_F12,      KC_INS,        KC_DEL,
         QK_LEAD,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_PSCR, KC_SCRL,  KC_PAUS,   KC_UP,         XXXXXXX,     _______,
