@@ -113,7 +113,7 @@ Note that `TD:Shift/SelWd` is a Tap Dance key which uses [Pascal Getreuer's Sele
 - Acts as Shift otherwise.
 
 ## HHKB-style Layer
-![HHKB-Style Layer](tofu60-2fn.png)
+![HHKB-Style Layer](osg60fn.png)
 
 This layer is a modified version of the traditional HHKB function layer. While the right-hand features and top row remain identical to the original HHKB layout, the left-hand side has been customized:
 - Volume controls have been relocated from ASD (their position in the standard HHKB layout) to XCV for better mnemonics.
