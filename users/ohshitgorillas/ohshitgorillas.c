@@ -62,6 +62,74 @@ static void strip_layer_keys(void) {
     leader_sequence_size = kept;
 }
 
+// The Shift or Alt/Opt a dynamic xcase delimiter is typed with, as keycode
+// mod bits; 0 for any other key
+static uint16_t delimiter_mod(uint16_t keycode) {
+    switch (keycode) {
+        case KC_LSFT:
+        case KC_RSFT:
+        case OS_LSFT:
+        case OS_RSFT:
+            return QK_LSFT;
+        case KC_LALT:
+        case KC_RALT:
+        case OS_LALT:
+        case OS_RALT:
+            return QK_LALT;
+    }
+    return 0;
+}
+
+// How many keys the sequence holds, layer keys left out, if it starts with
+// x, c (the dynamic xcase sequence); 0 if it does not
+static uint8_t xcase_sequence_keys(void) {
+    uint8_t keys = 0;
+    for (uint8_t i = 0; i < leader_sequence_size; i++) {
+        uint16_t keycode = leader_sequence[i];
+        if (is_layer_key(keycode)) {
+            continue;
+        }
+        if ((keys == 0 && keycode != KC_X) || (keys == 1 && keycode != KC_C)) {
+            return 0;
+        }
+        keys++;
+    }
+    return keys >= 2 ? keys : 0;
+}
+
+// Leader, x, c ends the moment the delimiter's key is pressed: the first key
+// after x, c that is not Shift, Alt/Opt or a layer key
+bool leader_add_user(uint16_t keycode) {
+    return xcase_sequence_keys() > 2 && !is_layer_key(keycode) && !delimiter_mod(keycode);
+}
+
+// Leader, x, c has no timeout: it waits for the delimiter however long it takes
+void housekeeping_task_user(void) {
+    if (leader_sequence_active() && xcase_sequence_keys()) {
+        leader_reset_timer();
+    }
+}
+
+// A home-row Shift or Opt held for the delimiter: the leader would store its
+// letter (KC_F for LSFT_T(KC_F)), so store the modifier instead
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+#ifndef NO_ACTION_TAPPING
+    if (record->event.pressed && leader_sequence_active() && xcase_sequence_keys() &&
+        IS_QK_MOD_TAP(keycode) && record->tap.count == 0) {
+        uint8_t  mods    = QK_MOD_TAP_GET_MODS(keycode);
+        uint16_t mod_key = (mods & MOD_LSFT) ? KC_LSFT : (mods & MOD_LALT) ? KC_LALT : KC_NO;
+        if (mod_key != KC_NO) {
+            if (!leader_sequence_add(mod_key)) {
+                leader_end();  // sequence full: end it, as the leader does
+                return true;
+            }
+            return false;
+        }
+    }
+#endif
+    return true;
+}
+
 void leader_end_user(void) {
     strip_layer_keys();
 
@@ -76,27 +144,12 @@ void leader_end_user(void) {
         // Loop to consume up to 2 modifiers (Shift and/or Alt/Opt)
         // We limit to 2 iterations to prevent running off the end of the buffer
         for (uint8_t i = 0; i < 2; i++) {
-            uint16_t key = leader_sequence[index];
-
-            switch (key) {
-                case KC_LSFT:
-                case KC_RSFT:
-                case OS_LSFT:
-                case OS_RSFT:
-                    mods |= QK_LSFT;
-                    index++;
-                    break;
-                case KC_LALT:
-                case KC_RALT:
-                case OS_LALT:
-                case OS_RALT:
-                    mods |= QK_LALT;
-                    index++;
-                    break;
-                default:
-                    // Found a non-modifier key, stop looking
-                    break;
+            uint16_t mod = delimiter_mod(leader_sequence[index]);
+            if (!mod) {
+                break;  // Found a non-modifier key, stop looking
             }
+            mods |= mod;
+            index++;
         }
 
         // The key at the current index is our base delimiter (e.g., KC_K)
