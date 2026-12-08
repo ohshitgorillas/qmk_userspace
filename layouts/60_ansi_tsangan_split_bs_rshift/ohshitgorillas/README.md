@@ -119,6 +119,7 @@ This layer is a modified version of the traditional HHKB function layer. While t
 - Volume controls have been relocated from ASD (their position in the standard HHKB layout) to XCV for better mnemonics.
 - One-shot modifiers have been placed along the left-hand home row to facilitate easier chording with navigation keys.
 - The 'Leader' key has been assigned to the Tab position.
+- Tapping Esc exactly three times puts the keyboard into its bootloader for flashing; one or two taps do nothing.
 
 In practice, this layer sees far less use than the Caps Lock Layer. The CLL above proves far more ergonomic and accessible for most tasks. However, this layer remains valuable for single-handed navigation scenarios, right-handed access to Delete, and provides easier access to lower (left-handed) F-keys compared to using Caps Lock as the modifier.
 
