@@ -32,7 +32,7 @@ Milestone v0.1.0.
 
 ### Out of Scope
 
-- Keymaps for other people's boards beyond `gtofu` - this is a personal userspace
+- Keymaps for other people's boards - this is a personal userspace
 - Edits to the `qmk_firmware` checkout itself - nothing there is tracked here; board support gaps are bridged in this repo
 
 ## Context
