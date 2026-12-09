@@ -43,7 +43,7 @@ I also own two HHKB-layout 60% keyboards, an HHKB Professional Classic Type-S an
 | ![HHKB Professional Classic Type-S](layouts/60_hhkb/frogec/hhkb.jpg) | ![Geonworks Frog Mini](layouts/60_hhkb/frogec/frogmini.jpg) |
 | Charcoal | Black |
 | FKcaps URSA R2 | GMK MTNU WoB |
-| Topre Type-S (stock)<br>Hand-lubed stabilizers | Hand-lubed Dynacap green housings and ember sliders<br>0.5 mm silicone silencing rings<br>Medium-weight domes |
+| Topre Type-S (stock)<br>Hand-lubed stabilizers | Dynacap black housings and sliders<br>0.5 mm silicone silencing rings<br>Medium-weight domes |
 | Cipulot EC60X SE PCB w/ Pro 3 daughterboard kit | Cipulot EC60X SE PCB |
 | Integrated ABS | Alu plate (custom, Hype Keyboards) |
 
