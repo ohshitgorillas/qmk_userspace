@@ -11,6 +11,10 @@
 #define LEADER_NO_TIMEOUT
 #define LEADER_TIMEOUT 400
 
+// VIA opens on this board's layout options (Cipulot's VIA definition, last option
+// in the low bits): bottom row 6.25U (5); F13, unified backspace and shifts, ANSI (0)
+#define VIA_EEPROM_LAYOUT_OPTIONS_DEFAULT 0x05
+
 // two layers
 #define LAYER_STATE_8BIT
 
