@@ -17,6 +17,12 @@
 // macOS/iOS:        Ctrl | Opt | Cmd | Space | Cmd | Opt | Fn | Ctrl
 // any other host:   Ctrl | Win | Alt | Space | Alt | Win | Fn | Ctrl
 
+// Caps Word: double tap Left Shift (config.h)
+
+
+// tap dances
+enum { TD_BOOT };
+
 
 // keymap
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -30,12 +36,25 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [1] = LAYOUT_tkl_f13_ansi(
-        // Fn+Esc bootloader, Fn+` leader, HHKB-style media on Fn+A/S/D/F
-        QK_BOOT, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______,
+        // Fn+Esc x3 bootloader, Fn+` and Fn+Q leader, Fn+W/E select word/line,
+        // Fn+A/S/D macOS screenshots, Fn+F one-shot Hyper, HHKB-style media on Fn+Z/X/C/V
+        TD(TD_BOOT), _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______,
         QK_LEAD, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______,
-        _______, KC_VOLD, KC_VOLU, KC_MUTE, KC_EJCT, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,             _______,
+        _______, QK_LEAD, SELWORD, SELLINE, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______,
+        _______, LSG(KC_3), LSG(KC_4), LSG(KC_5), OS_HYPR, _______, _______, _______, _______, _______, _______, _______,      _______,
+        _______,          KC_EJCT, KC_MUTE, KC_VOLD, KC_VOLU, _______, _______, _______, _______, _______, _______,          _______,             _______,
         _______, _______, _______,                            _______,                            _______, _______, _______, _______,    _______, _______, _______
     ),
+};
+
+
+// Fn+Esc tap dance: exactly three taps for the bootloader, anything else does nothing
+void boot_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 3) {
+        reset_keyboard();
+    }
+}
+
+tap_dance_action_t tap_dance_actions[] = {
+    [TD_BOOT] = ACTION_TAP_DANCE_FN(boot_finished),
 };
