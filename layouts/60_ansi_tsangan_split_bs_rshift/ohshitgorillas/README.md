@@ -117,7 +117,7 @@ Note that `TD:Shift/SelWd` is a Tap Dance key which uses [Pascal Getreuer's Sele
 
 This layer is a modified version of the traditional HHKB function layer. While the right-hand features and top row remain identical to the original HHKB layout, the left-hand side has been customized:
 - Volume controls have been relocated from ASD (their position in the standard HHKB layout) to XCV for better mnemonics.
-- One-shot modifiers have been placed along the left-hand home row to facilitate easier chording with navigation keys.
+- The macOS screenshot shortcuts (Cmd+Shift+3, 4 and 5) sit on A, S and D, as on my HHKB layouts.
 - The 'Leader' key has been assigned to the Tab position.
 - Double-tapping Fn itself types the Compose key, as on my HHKB layouts. Holding it is unchanged.
 - Tapping Esc exactly three times puts the keyboard into its bootloader for flashing; one or two taps do nothing.
