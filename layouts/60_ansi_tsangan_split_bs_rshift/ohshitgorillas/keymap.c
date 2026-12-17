@@ -23,6 +23,7 @@ enum layers { MAC_BASE, WIN_BASE, MAC_CAPS, WIN_CAPS, FN };
 enum {
     TD_SELW,  // 2 taps: word, 3 taps: line, shift otherwise
     TD_BOOT,  // exactly 3 taps: bootloader, anything else does nothing
+    TD_FN,    // hold: Fn layer, 2 taps: Compose
 };
 
 // On each release - unregister shift if it was being held
@@ -54,10 +55,32 @@ void boot_finished(tap_dance_state_t *state, void *user_data) {
     }
 }
 
+// Fn: hold for the Fn layer, double tap for Compose
+// The dance ends when another key is pressed or the tapping term runs out.
+// Held at that point, Fn turns the Fn layer on until it is released.
+void fn_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->pressed) {
+        layer_on(FN);
+    }
+}
+
+// Compose on the release of the second tap, if the dance is still open:
+// no other key came in between, and both taps were inside the tapping term
+void fn_released(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 2 && !state->finished) {
+        tap_code(KC_NUBS);
+    }
+}
+
+void fn_reset(tap_dance_state_t *state, void *user_data) {
+    layer_off(FN);
+}
+
 
 tap_dance_action_t tap_dance_actions[] = {
     [TD_SELW] = ACTION_TAP_DANCE_FN_ADVANCED_WITH_RELEASE(NULL, td_selw_select_release, sel_word_tap_dance, NULL),
     [TD_BOOT] = ACTION_TAP_DANCE_FN(boot_finished),
+    [TD_FN]   = ACTION_TAP_DANCE_FN_ADVANCED_WITH_RELEASE(NULL, fn_released, fn_finished, fn_reset),
 };
 
 
@@ -87,7 +110,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,               KC_1,         KC_2,         KC_3,         KC_4,         KC_5,   KC_6,   KC_7,         KC_8,         KC_9,         KC_0,            KC_MINS, KC_EQL,  KC_BSLS, KC_GRAVE,
         KC_TAB,               KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,   KC_Y,   KC_U,         KC_I,         KC_O,         KC_P,            KC_LBRC, KC_RBRC, KC_BSPC,
         LT(MAC_CAPS,KC_CAPS), LCTL_T(KC_A), LALT_T(KC_S), LCMD_T(KC_D), LSFT_T(KC_F), KC_G,   KC_H,   RSFT_T(KC_J), RCMD_T(KC_K), ROPT_T(KC_L), RCTL_T(KC_SCLN), KC_QUOT,          KC_ENT,
-        KC_LSFT,              KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,   KC_N,   KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,                  KC_RSFT, MO(FN),
+        KC_LSFT,              KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,   KC_N,   KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,                  KC_RSFT, TD(TD_FN),
         KC_LCTL,              KC_LOPT,      KC_LCMD,                                                  KC_SPC,                                                    KC_RCMD, KC_ROPT, KC_RCTL
     ),
 
@@ -96,7 +119,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,               KC_1,         KC_2,         KC_3,         KC_4,         KC_5,   KC_6,   KC_7,         KC_8,         KC_9,         KC_0,            KC_MINS, KC_EQL,  KC_BSLS, KC_GRAVE,
         KC_TAB,               KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,   KC_Y,   KC_U,         KC_I,         KC_O,         KC_P,            KC_LBRC, KC_RBRC, KC_BSPC,
         LT(WIN_CAPS,KC_CAPS), LCTL_T(KC_A), LALT_T(KC_S), LWIN_T(KC_D), LSFT_T(KC_F), KC_G,   KC_H,   RSFT_T(KC_J), RWIN_T(KC_K), RALT_T(KC_L), RCTL_T(KC_SCLN), KC_QUOT,          KC_ENT,
-        KC_LSFT,              KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,   KC_N,   KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,                  KC_RSFT, MO(FN),
+        KC_LSFT,              KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,   KC_N,   KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,                  KC_RSFT, TD(TD_FN),
         KC_LCTL,              KC_LWIN,      KC_LALT,                                                  KC_SPC,                                                    KC_RALT, KC_RWIN, KC_RCTL
     ),
 
