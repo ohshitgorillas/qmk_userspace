@@ -3,6 +3,8 @@
  *
  * Stock ANSI TKL with F13, 6.25U spacebar, Fn second from the right.
  * F13 is Compose, and so is a double tap of Fn (as on the HHKB).
+ * On macOS/iOS, Print Screen, Scroll Lock and Pause take the screenshots
+ * (Cmd+Shift+3, 4 and 5); any other host gets the keys themselves.
  *
  * The tkl_f13_ansi community layout. LAYOUT_tkl_f13_ansi on ec_tkl_x lives in
  * the owner's QMK fork, wired from Cipulot's VIA definition (F13, unified
@@ -16,6 +18,10 @@
 // (rules.mk: USER_NAME, config.h: OSG_OS_SWAP_ALT_GUI)
 // macOS/iOS:        Ctrl | Opt | Cmd | Space | Cmd | Opt | Fn | Ctrl
 // any other host:   Ctrl | Win | Alt | Space | Alt | Win | Fn | Ctrl
+
+// Print Screen, Scroll Lock and Pause stay KC_PSCR, KC_SCRL and KC_PAUS in the
+// keymap; the userspace turns them into the macOS screenshots on a macOS/iOS
+// host (config.h: OSG_MAC_SCREENSHOT_KEYS)
 
 // Caps Word: double tap Left Shift (config.h)
 
@@ -41,13 +47,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [1] = LAYOUT_tkl_f13_ansi(
         // Fn+Esc x3 bootloader, Fn+Q leader, Fn+W/E select word/line,
-        // Fn+A/S/D macOS screenshots, Fn+F one-shot Hyper, HHKB-style media on Fn+Z/X/C/V
+        // Fn+F one-shot Hyper, media on Fn+arrows: Left/Right volume down/up, Up eject, Down mute
         TD(TD_BOOT), _______,   _______,   _______,   _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______,
         _______,     _______,   _______,   _______,   _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______,
         _______,     QK_LEAD,   SELWORD,   SELLINE,   _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______,
-        _______,     LSG(KC_3), LSG(KC_4), LSG(KC_5), OS_HYPR, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______,                KC_EJCT,   KC_MUTE,   KC_VOLD, KC_VOLU, _______, _______, _______, _______, _______, _______,          _______,             _______,
-        _______,     _______,   _______,                                _______,                            _______, _______, _______, _______,    _______, _______, _______
+        _______,     _______,   _______,   _______,   OS_HYPR, _______, _______, _______, _______, _______, _______, _______,          _______,
+        _______,                _______,   _______,   _______, _______, _______, _______, _______, _______, _______, _______,          _______,             KC_EJCT,
+        _______,     _______,   _______,                                _______,                            _______, _______, _______, _______,    KC_VOLD, KC_MUTE, KC_VOLU
     ),
 };
 

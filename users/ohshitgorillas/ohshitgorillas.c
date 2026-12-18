@@ -16,6 +16,35 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 #    endif
     return true;
 }
+
+// OSG_MAC_SCREENSHOT_KEYS (a keymap's config.h): on a macOS/iOS host, Print
+// Screen, Scroll Lock and Pause send the screenshot shortcuts Cmd+Shift+3, 4
+// and 5. macOS reads the keys themselves as F13, F14 and F15, which do nothing
+// there. Any other host, or one not yet detected, gets the keys as they are.
+// Returns false when it has handled the key.
+#    ifdef OSG_MAC_SCREENSHOT_KEYS
+static bool process_mac_screenshot_key(uint16_t keycode, keyrecord_t *record) {
+    uint16_t shortcut;
+    switch (keycode) {
+        case KC_PSCR: shortcut = LSG(KC_3); break;  // whole screen
+        case KC_SCRL: shortcut = LSG(KC_4); break;  // selection
+        case KC_PAUS: shortcut = LSG(KC_5); break;  // screenshot toolbar
+        default: return true;
+    }
+    os_variant_t os = detected_host_os();
+    if (os != OS_MACOS && os != OS_IOS) {
+        return true;
+    }
+    if (record->event.pressed) {
+        tap_code16(shortcut);
+    }
+    return false;
+}
+#    endif
+#endif
+
+#if defined(OS_DETECTION_ENABLE) && defined(OSG_MAC_SCREENSHOT_KEYS)
+#    define OSG_SCREENSHOT_KEYS_ACTIVE
 #endif
 
 
@@ -112,7 +141,7 @@ void housekeeping_task_user(void) {
 
 // A home-row Shift or Opt held for the delimiter: the leader would store its
 // letter (KC_F for LSFT_T(KC_F)), so store the modifier instead
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+static bool process_leader_mod_tap(uint16_t keycode, keyrecord_t *record) {
 #ifndef NO_ACTION_TAPPING
     if (record->event.pressed && leader_sequence_active() && xcase_sequence_keys() &&
         IS_QK_MOD_TAP(keycode) && record->tap.count == 0) {
@@ -184,5 +213,22 @@ void leader_end_user(void) {
     // autocorrect toggle
     else if (leader_sequence_two_keys(KC_A, KC_C)) { autocorrect_toggle(); }
 #endif
+}
+#endif
+
+
+#if defined(LEADER_ENABLE) || defined(OSG_SCREENSHOT_KEYS_ACTIVE)
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+#    ifdef OSG_SCREENSHOT_KEYS_ACTIVE
+    if (!process_mac_screenshot_key(keycode, record)) {
+        return false;
+    }
+#    endif
+#    ifdef LEADER_ENABLE
+    if (!process_leader_mod_tap(keycode, record)) {
+        return false;
+    }
+#    endif
+    return true;
 }
 #endif

@@ -4,6 +4,9 @@
 // (see users/ohshitgorillas/ohshitgorillas.c)
 #define OSG_OS_SWAP_ALT_GUI
 
+// on macOS/iOS, Print Screen, Scroll Lock and Pause send Cmd+Shift+3, 4 and 5
+#define OSG_MAC_SCREENSHOT_KEYS
+
 // caps word: double tap Left Shift
 #define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD
 
