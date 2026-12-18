@@ -238,3 +238,33 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     return true;
 }
 #endif
+
+
+// Caps Word
+// QMK's default shifts `-` to `_` and carries on, the only symbol it treats
+// that way. Here a plain `-` types itself and ends Caps Word like any other
+// symbol; `_` typed with Shift held still continues the word.
+#ifdef CAPS_WORD_ENABLE
+bool caps_word_press_user(uint16_t keycode) {
+    switch (keycode) {
+        // Keycodes that continue Caps Word, with shift applied.
+        case KC_A ... KC_Z:
+            add_weak_mods(MOD_BIT(KC_LSFT));
+            return true;
+
+        // Keycodes that continue Caps Word, without shifting.
+        case KC_1 ... KC_0:
+        case KC_BSPC:
+        case KC_DEL:
+        case KC_UNDS:
+            return true;
+
+        // Shift + `-` is `_`, which continues; a bare `-` ends Caps Word.
+        case KC_MINS:
+            return (get_mods() & MOD_MASK_SHIFT) != 0;
+
+        default:
+            return false;
+    }
+}
+#endif
