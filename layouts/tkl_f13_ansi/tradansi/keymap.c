@@ -2,7 +2,7 @@
  * Traditional ANSI keymap for the KeebsForAll Freebird TKL on a Cipulot EC TKL X PCB
  *
  * Stock ANSI TKL with F13, 6.25U spacebar, Fn second from the right.
- * F13 is Compose, and so is a double tap of Fn (as on the HHKB).
+ * F13 is Compose.
  * On macOS/iOS, Print Screen, Scroll Lock and Pause take the screenshots
  * (Cmd+Shift+3, 4 and 5); any other host gets the keys themselves, and so
  * does a Mac with Fn held.
@@ -29,10 +29,7 @@
 
 // tap dances
 // TD_BOOT stays 0: a keymap VIA has stored holds Fn+Esc as TD(0)
-enum { TD_BOOT, TD_FN };
-
-// Fn: hold for the Fn layer, double tap for Compose
-#define FN_KEY TD(TD_FN)
+enum { TD_BOOT };
 
 
 // keymap
@@ -43,7 +40,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_TAB,  KC_Q,    KC_W,    KC_E,  KC_R,  KC_T,  KC_Y,   KC_U,  KC_I,  KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSLS,    KC_DEL,  KC_END,  KC_PGDN,
         KC_CAPS, KC_A,    KC_S,    KC_D,  KC_F,  KC_G,  KC_H,   KC_J,  KC_K,  KC_L,    KC_SCLN, KC_QUOT,          KC_ENT,
         KC_LSFT,          KC_Z,    KC_X,  KC_C,  KC_V,  KC_B,   KC_N,  KC_M,  KC_COMM, KC_DOT,  KC_SLSH,          KC_RSFT,             KC_UP,
-        KC_LCTL, KC_LALT, KC_LGUI,                      KC_SPC,                        KC_RGUI, KC_RALT, FN_KEY,  KC_RCTL,    KC_LEFT, KC_DOWN, KC_RGHT
+        KC_LCTL, KC_LALT, KC_LGUI,                      KC_SPC,                        KC_RGUI, KC_RALT, MO(1),   KC_RCTL,    KC_LEFT, KC_DOWN, KC_RGHT
     ),
 
     [1] = LAYOUT_tkl_f13_ansi(
@@ -59,27 +56,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 
-// Fn tap dance: hold for the Fn layer, double tap for Compose
-// The dance ends when another key is pressed or the tapping term runs out.
-// Held at that point, Fn turns the Fn layer on until it is released.
-void fn_finished(tap_dance_state_t *state, void *user_data) {
-    if (state->pressed) {
-        layer_on(1);
-    }
-}
-
-// Compose on the release of the second tap, if the dance is still open:
-// no other key came in between, and both taps were inside the tapping term
-void fn_released(tap_dance_state_t *state, void *user_data) {
-    if (state->count == 2 && !state->finished) {
-        tap_code(KC_NUBS);
-    }
-}
-
-void fn_reset(tap_dance_state_t *state, void *user_data) {
-    layer_off(1);
-}
-
 // Fn+Esc tap dance: exactly three taps for the bootloader, anything else does nothing
 void boot_finished(tap_dance_state_t *state, void *user_data) {
     if (state->count == 3) {
@@ -89,5 +65,4 @@ void boot_finished(tap_dance_state_t *state, void *user_data) {
 
 tap_dance_action_t tap_dance_actions[] = {
     [TD_BOOT] = ACTION_TAP_DANCE_FN(boot_finished),
-    [TD_FN]   = ACTION_TAP_DANCE_FN_ADVANCED_WITH_RELEASE(NULL, fn_released, fn_finished, fn_reset),
 };
