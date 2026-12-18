@@ -20,7 +20,12 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 // OSG_MAC_SCREENSHOT_KEYS (a keymap's config.h): on a macOS/iOS host, Print
 // Screen, Scroll Lock and Pause send the screenshot shortcuts Cmd+Shift+3, 4
 // and 5 (macOS reads the keys themselves as F13, F14 and F15). Any other host,
-// or one not yet detected, gets the keys as they are.
+// or one not yet detected, gets the keys as they are. So does a macOS/iOS host
+// while a layer above the base is on: Fn+Print Screen is Print Screen, for a
+// VM or a remote session.
+// Only the press is taken. The release always goes through: releasing a key
+// the host never saw pressed does nothing, and a key pressed under Fn is still
+// released if Fn comes up first.
 // Returns false when it has handled the key.
 #    ifdef OSG_MAC_SCREENSHOT_KEYS
 static bool process_mac_screenshot_key(uint16_t keycode, keyrecord_t *record) {
@@ -35,9 +40,10 @@ static bool process_mac_screenshot_key(uint16_t keycode, keyrecord_t *record) {
     if (os != OS_MACOS && os != OS_IOS) {
         return true;
     }
-    if (record->event.pressed) {
-        tap_code16(shortcut);
+    if (!record->event.pressed || (layer_state & ~default_layer_state & ~(layer_state_t)1)) {
+        return true;
     }
+    tap_code16(shortcut);
     return false;
 }
 #    endif

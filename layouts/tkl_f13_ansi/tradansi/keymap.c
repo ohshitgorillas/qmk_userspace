@@ -4,7 +4,8 @@
  * Stock ANSI TKL with F13, 6.25U spacebar, Fn second from the right.
  * F13 is Compose, and so is a double tap of Fn (as on the HHKB).
  * On macOS/iOS, Print Screen, Scroll Lock and Pause take the screenshots
- * (Cmd+Shift+3, 4 and 5); any other host gets the keys themselves.
+ * (Cmd+Shift+3, 4 and 5); any other host gets the keys themselves, and so
+ * does a Mac with Fn held.
  *
  * The tkl_f13_ansi community layout. LAYOUT_tkl_f13_ansi on ec_tkl_x lives in
  * the owner's QMK fork, wired from Cipulot's VIA definition (F13, unified
@@ -21,7 +22,7 @@
 
 // Print Screen, Scroll Lock and Pause stay KC_PSCR, KC_SCRL and KC_PAUS in the
 // keymap; the userspace turns them into the macOS screenshots on a macOS/iOS
-// host (config.h: OSG_MAC_SCREENSHOT_KEYS)
+// host (config.h: OSG_MAC_SCREENSHOT_KEYS), unless Fn is held
 
 // Caps Word: double tap Left Shift (config.h)
 
