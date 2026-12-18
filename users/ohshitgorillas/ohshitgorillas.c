@@ -19,8 +19,8 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 
 // OSG_MAC_SCREENSHOT_KEYS (a keymap's config.h): on a macOS/iOS host, Print
 // Screen, Scroll Lock and Pause send the screenshot shortcuts Cmd+Shift+3, 4
-// and 5. macOS reads the keys themselves as F13, F14 and F15, which do nothing
-// there. Any other host, or one not yet detected, gets the keys as they are.
+// and 5 (macOS reads the keys themselves as F13, F14 and F15). Any other host,
+// or one not yet detected, gets the keys as they are.
 // Returns false when it has handled the key.
 #    ifdef OSG_MAC_SCREENSHOT_KEYS
 static bool process_mac_screenshot_key(uint16_t keycode, keyrecord_t *record) {
