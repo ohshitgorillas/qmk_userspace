@@ -14,7 +14,7 @@ Build it from the QMK checkout:
     Shift G   X   J   K   -_  ?!  R   M   F   P   Shift
     Ctrl  Opt Tab Lwr Bsp Ent Space   Rse Fn  §   Leader
 
-- Home row mods: Ctrl, Opt, Cmd, Shift on C I E A, mirrored on H T S N.
+- Home row mods: Ctrl, Cmd, Opt, Shift on C I E A, mirrored on H T S N.
 - The six keys in the middle carry Engram's Shift pairs, not the US ones.
   With Ctrl, Opt or Cmd also held, a key goes out as it is, for shortcuts.
 - Double tap left Shift for Caps Word.
@@ -22,27 +22,28 @@ Build it from the QMK checkout:
 
 ## Lower
 
-         \   /   {   }   ~   `   7   8   9   =   @
-         #   $   [   ]   ^       4   5   6   +   |
-         &   %   <   >           1   2   3   *
+         \   /   {   }   ~   `   7   8   9   =   |
+         #   $   [   ]           4   5   6   +   @
+         &   %   <   >       ^   1   2   3   *
                                      0
 
-`.` `-` and `?` come through from the base layer. 0 is on the Raise key.
+`,` `.` and `-` come through from the base layer. 0 is on the Raise key.
 
 ## Raise
 
-             SS3 SS4 SS5         Home Up  End  PgUp
-         Ctl Opt Cmd Sft         Left Dn  Rght PgDn
-         Mute V- V+
-                 Caps    Del
+             PrtSc ScrLk Pause       Home Up  End  PgUp
+         Ctl Cmd   Opt   Sft         Left Dn  Rght PgDn
+         Mute V-   V+
+                   Caps        Del
 
-SS3, SS4 and SS5 are the macOS screenshot shortcuts Cmd+Shift+3, 4 and 5;
-they do nothing on any other host. Caps Lock is on Tab, Delete on Backspace.
+On macOS, Print Screen, Scroll Lock and Pause send the screenshot shortcuts
+Cmd+Shift+3, 4 and 5. Any other host gets the keys themselves. Caps Lock is on
+Tab, Delete on Backspace.
 
 ## Fn
 
-             PrtSc ScrLk Pause       F1  F2  F3  F4
-         Ctl Opt   Cmd   Sft         F5  F6  F7  F8
+                                     F1  F2  F3  F4
+         Ctl Cmd Opt Sft             F5  F6  F7  F8
                                      F9  F10 F11 F12
 
 Fn+Backspace deletes the word before the cursor and Fn+Raise+Backspace the

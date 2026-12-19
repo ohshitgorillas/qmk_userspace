@@ -35,33 +35,34 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         ones: '( ") ,; .: -_ ?! (see engram_shifted)
         */
         KC_ESC,  KC_B,         KC_Y,         KC_O,         KC_U,         KC_QUOT, KC_DQUO, KC_L,         KC_D,         KC_W,         KC_V,         KC_Z,
-        KC_LCMD, LCTL_T(KC_C), LOPT_T(KC_I), LCMD_T(KC_E), LSFT_T(KC_A), KC_COMM, KC_DOT,  RSFT_T(KC_H), RCMD_T(KC_T), ROPT_T(KC_S), RCTL_T(KC_N), KC_Q,
+        KC_LCMD, LCTL_T(KC_C), LCMD_T(KC_I), LOPT_T(KC_E), LSFT_T(KC_A), KC_COMM, KC_DOT,  RSFT_T(KC_H), ROPT_T(KC_T), RCMD_T(KC_S), RCTL_T(KC_N), KC_Q,
         KC_LSFT, KC_G,         KC_X,         KC_J,         KC_K,         KC_MINS, KC_QUES, KC_R,         KC_M,         KC_F,         KC_P,         KC_RSFT,
         KC_LCTL, KC_LOPT,      KC_TAB,       MO(LOWER),    KC_BSPC,      KC_ENT,  KC_SPC,                MO(RAISE),    MO(FN),       KC_NUBS,      QK_LEAD
     ),
 
     [LOWER] = LAYOUT_ortho_4x12_2u_right(
-        // numbers and symbols; . - and ? come through from the base layer
-        _______, KC_BSLS, KC_SLSH, KC_LCBR, KC_RCBR, KC_TILD, KC_GRV,  KC_7,    KC_8,    KC_9,    KC_EQL,  KC_AT,
-        _______, KC_HASH, KC_DLR,  KC_LBRC, KC_RBRC, KC_CIRC, _______, KC_4,    KC_5,    KC_6,    KC_PLUS, KC_PIPE,
-        _______, KC_AMPR, KC_PERC, KC_LT,   KC_GT,   _______, _______, KC_1,    KC_2,    KC_3,    KC_ASTR, _______,
+        // numbers and symbols; , . and - come through from the base layer
+        _______, KC_BSLS, KC_SLSH, KC_LCBR, KC_RCBR, KC_TILD, KC_GRV,  KC_7,    KC_8,    KC_9,    KC_EQL,  KC_PIPE,
+        _______, KC_HASH, KC_DLR,  KC_LBRC, KC_RBRC, _______, _______, KC_4,    KC_5,    KC_6,    KC_PLUS, KC_AT,
+        _______, KC_AMPR, KC_PERC, KC_LT,   KC_GT,   _______, KC_CIRC, KC_1,    KC_2,    KC_3,    KC_ASTR, _______,
         _______, _______, _______, _______, _______, _______, _______,          KC_0,    _______, _______, _______
     ),
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
-        /* navigation, plain mods on the left home row, volume, and the macOS
-        screenshot shortcuts on Y O U (nothing on any other host)
+        /* navigation, plain mods on the left home row, volume, and Print
+        Screen, Scroll Lock and Pause on Y O U, which on macOS are the
+        screenshot shortcuts (see process_record_keymap)
         */
-        _______, XXXXXXX, LSG(KC_3), LSG(KC_4), LSG(KC_5), XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
-        _______, KC_LCTL, KC_LOPT,   KC_LCMD,   KC_LSFT,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
-        _______, KC_MUTE, KC_VOLD,   KC_VOLU,   XXXXXXX,   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
-        _______, _______, KC_CAPS,   _______,   KC_DEL,    _______, _______,          _______, _______, _______, _______
+        _______, XXXXXXX, KC_PSCR, KC_SCRL, KC_PAUS, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
+        _______, KC_LCTL, KC_LCMD, KC_LOPT, KC_LSFT, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
+        _______, KC_MUTE, KC_VOLD, KC_VOLU, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
+        _______, _______, KC_CAPS, _______, KC_DEL,  _______, _______,          _______, _______, _______, _______
     ),
 
     [FN] = LAYOUT_ortho_4x12_2u_right(
-        // function keys, Print Screen, Scroll Lock and Pause, plain mods
-        _______, XXXXXXX, KC_PSCR, KC_SCRL, KC_PAUS, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
-        _______, KC_LCTL, KC_LOPT, KC_LCMD, KC_LSFT, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
+        // function keys, plain mods on the left home row
+        _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
+        _______, KC_LCTL, KC_LCMD, KC_LOPT, KC_LSFT, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
         _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______,
         _______, _______, _______, _______, WORD_BS, _______, _______,          _______, _______, _______, _______
     ),
@@ -124,11 +125,18 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
             }
             return false;
 
-        // The screenshot shortcuts mean nothing off macOS
-        case LSG(KC_3):
-        case LSG(KC_4):
-        case LSG(KC_5):
-            return host_is_apple();
+        // On macOS these are the screenshot shortcuts Cmd+Shift+3, 4 and 5:
+        // whole screen, selection, toolbar. Any other host gets the keys.
+        case KC_PSCR:
+        case KC_SCRL:
+        case KC_PAUS:
+            if (!host_is_apple()) {
+                return true;
+            }
+            if (record->event.pressed) {
+                tap_code16(keycode == KC_PSCR ? LSG(KC_3) : keycode == KC_SCRL ? LSG(KC_4) : LSG(KC_5));
+            }
+            return false;
     }
 
     // Engram's Shift pairs. Only with Shift alone: with Ctrl, Opt or Cmd held
@@ -170,19 +178,4 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
     }
     shifted_held = shifted;
     return false;
-}
-
-
-// set badkeys function: the dedicated mods beep, to train the home row mods
-void set_badkeys(void) {
-    enable_badkeys();
-    add_badkey_by_position(3, 0);  // ctrl
-    add_badkey_by_position(3, 1);  // opt
-    add_badkey_by_position(1, 0);  // cmd
-}
-
-
-// post init user function
-void keyboard_post_init_user(void) {
-    set_badkeys();
 }
