@@ -3,7 +3,7 @@
 Code shared by every one of my keymaps that has a Leader key or OS detection.
 
 A keymap named `ohshitgorillas` gets this directory automatically. Any other
-keymap (`frogec`, `osg_h60`, `tradansi`) joins with one line in its `rules.mk`:
+keymap (`qwerty`, `engram`, `hhkb`, `osg_h60`) joins with one line in its `rules.mk`:
 
 ```make
 USER_NAME := ohshitgorillas
@@ -19,8 +19,8 @@ one of two behaviors in its `config.h`:
 - **default**: macOS/iOS uses layer 0 as the base layer, everything else layer 1.
   For keymaps with a base layer per OS (the 60% layout, the Planck).
 - **`#define OSG_OS_SWAP_ALT_GUI`**: one base layer written with macOS mods;
-  any other host swaps Alt and GUI. For the traditional layouts (`frogec`,
-  `tradansi`).
+  any other host swaps Alt and GUI. For the traditional layouts (`ohshitgorillas` on
+  `60_hhkb` and `tkl_f13_ansi`, and `hhkb`).
 
 ### Leader sequences
 

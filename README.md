@@ -36,11 +36,11 @@ For a deep dive into the implementation and philosophy, see the [60% Layout READ
 
 ## 60% HHKB Keyboards
 
-I also own two HHKB-layout 60% keyboards, an HHKB Professional Classic Type-S and a Geonworks Frog Mini. Both run on Cipulot EC60X SE PCBs and share one keymap, [FrogEC](layouts/60_hhkb/frogec/).
+I also own two HHKB-layout 60% keyboards, an HHKB Professional Classic Type-S and a Geonworks Frog Mini. Both run on Cipulot EC60X SE PCBs and share one keymap, [ohshitgorillas](layouts/60_hhkb/ohshitgorillas/).
 
 | HHKB Professional Classic Type-S | Geonworks Frog Mini |
 | :---: | :---: |
-| ![HHKB Professional Classic Type-S](layouts/60_hhkb/frogec/hhkb.jpg) | ![Geonworks Frog Mini](layouts/60_hhkb/frogec/frogmini.jpg) |
+| ![HHKB Professional Classic Type-S](layouts/60_hhkb/ohshitgorillas/hhkb.jpg) | ![Geonworks Frog Mini](layouts/60_hhkb/ohshitgorillas/frogmini.jpg) |
 | Charcoal | Black |
 | FKcaps URSA R2 | GMK MTNU WoB |
 | Topre Type-S (stock)<br>Hand-lubed stabilizers | Dynacap black housings and sliders<br>0.5 mm silicone silencing rings<br>Medium-weight domes |
@@ -49,15 +49,15 @@ I also own two HHKB-layout 60% keyboards, an HHKB Professional Classic Type-S an
 
 The base layer is stock HHKB, except that double-tapping Fn types the Compose key. The Fn layer is a modified version of the stock HHKB Fn layer:
 
-![HHKB Fn layer](layouts/60_hhkb/frogec/hhkb%20fn.png)
+![HHKB Fn layer](layouts/60_hhkb/ohshitgorillas/hhkb%20fn.png)
 
 ## Planck rev7 40%
 
 I also have a Planck for a 40% ortholinear typing experience.
 
-![Planck rev7](layouts/ortho_4x12_2u_right/ohshitgorillas/planck.jpg)
+![Planck rev7](layouts/ortho_4x12_2u_right/qwerty/planck.jpg)
 
-You can find the layout for it [here](layouts/ortho_4x12_2u_right/ohshitgorillas/) and a review [here](layouts/ortho_4x12_2u_right/ohshitgorillas/review.md). There is also an [Engram 2.0 keymap](layouts/ortho_4x12_2u_right/engram/) for it.
+You can find the layout for it [here](layouts/ortho_4x12_2u_right/qwerty/) and a review [here](layouts/ortho_4x12_2u_right/qwerty/review.md). There is also an [Engram 2.0 keymap](layouts/ortho_4x12_2u_right/engram/) for it.
 
 ## QMK Community Modules
 

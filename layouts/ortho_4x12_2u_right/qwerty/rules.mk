@@ -1,3 +1,6 @@
+# shared Leader sequences, Caps Word rules and OS detection
+USER_NAME := ohshitgorillas
+
 CAPS_WORD_ENABLE = yes
 OS_DETECTION_ENABLE = yes
 AUTOCORRECT_ENABLE = yes
