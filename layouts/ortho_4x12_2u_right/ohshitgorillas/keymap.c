@@ -13,7 +13,7 @@
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [0] = LAYOUT_planck_1x2uR(
+    [0] = LAYOUT_ortho_4x12_2u_right(
         /* macOS main layer
         accesses:
           - layer 2: lower / numbers and symbols
@@ -26,7 +26,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LCTL, KC_LOPT,      KC_LCMD,      MO(2),        KC_BSPC,      KC_DEL, KC_SPC,               MO(3),        MO(5),        QK_LEAD,         KC_RCMD
     ),
 
-    [1] = LAYOUT_planck_1x2uR(
+    [1] = LAYOUT_ortho_4x12_2u_right(
         /* Windows main layer
         accesses:
           - layer 2: lower / numbers and symbols
@@ -39,7 +39,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LCTL, KC_LALT,      KC_LWIN,      MO(2),        KC_BSPC,      KC_DEL, KC_SPC,               MO(4),        MO(5),        QK_LEAD,         KC_RCTL
     ),
 
-    [2] = LAYOUT_planck_1x2uR(
+    [2] = LAYOUT_ortho_4x12_2u_right(
         // lower: numbers and symbols
         _______, KC_EXLM, KC_AT,   KC_LBRC, KC_RBRC, KC_CIRC, KC_HASH, KC_7,    KC_8, KC_9,    KC_PLUS, KC_BSLS,
         KC_CAPS, KC_UNDS, KC_EQL,  KC_LPRN, KC_RPRN, KC_COLN, KC_DLR,  KC_4,    KC_5, KC_6,    KC_MINS, _______,
@@ -47,7 +47,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, _______, _______, _______, _______,          KC_0, KC_PDOT, KC_SLSH, _______
     ),
 
-    [3] = LAYOUT_planck_1x2uR(
+    [3] = LAYOUT_ortho_4x12_2u_right(
         /* macOS raise: navigation
         accesses:
           - layer 6: lighting and misc
@@ -59,7 +59,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, MO(6),   LOPT(KC_BSPC), LOPT(KC_DEL), _______,              _______,       _______,       _______,      _______
     ),
 
-    [4] = LAYOUT_planck_1x2uR(
+    [4] = LAYOUT_ortho_4x12_2u_right(
         /* Windows raise: navigation
         accesses:
           - layer 6: lighting and misc
@@ -70,7 +70,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, MO(6),   LCTL(KC_BSPC), LCTL(KC_DEL), _______,          _______,       _______,       _______, _______
     ),
 
-    [5] = LAYOUT_planck_1x2uR(
+    [5] = LAYOUT_ortho_4x12_2u_right(
         // function key layer
         _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
         XXXXXXX, OS_LCTL, OS_LALT, OS_LGUI, OS_LSFT, XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
@@ -78,7 +78,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, _______, _______, _______, _______,        _______, _______, _______, _______
     ),
 
-    [6] = LAYOUT_planck_1x2uR(
+    [6] = LAYOUT_ortho_4x12_2u_right(
         // lighting and misc
         XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
         XXXXXXX, UG_TOGG, UG_NEXT, UG_PREV, UG_HUEU, UG_HUED, UG_SATU, UG_SATD, UG_VALU, UG_VALD, UG_SPDU, UG_SPDD,
