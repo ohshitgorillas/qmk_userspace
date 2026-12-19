@@ -1,16 +1,21 @@
 #include "ohshitgorillas.h"
 
 // OS awareness
-// A keymap picks one of two behaviors in its config.h:
+// A keymap picks one of three behaviors in its config.h:
 //   default                 macOS/iOS uses layer 0, everything else layer 1
 //   OSG_OS_SWAP_ALT_GUI     one base layer written with macOS mods (Opt | Cmd);
 //                           any other host swaps Alt and GUI (Win | Alt)
+//   OSG_OS_SWAP_CTL_GUI     one base layer written with macOS mods; any other
+//                           host swaps Ctrl and GUI (Cmd is Ctrl, Ctrl is Win)
 #ifdef OS_DETECTION_ENABLE
 bool process_detected_host_os_user(os_variant_t detected_os) {
     bool apple = detected_os == OS_MACOS || detected_os == OS_IOS;
 #    ifdef OSG_OS_SWAP_ALT_GUI
     keymap_config.swap_lalt_lgui = !apple;
     keymap_config.swap_ralt_rgui = !apple;
+#    elif defined(OSG_OS_SWAP_CTL_GUI)
+    keymap_config.swap_lctl_lgui = !apple;
+    keymap_config.swap_rctl_rgui = !apple;
 #    else
     set_single_persistent_default_layer(apple ? 0 : 1);
 #    endif
@@ -223,8 +228,16 @@ void leader_end_user(void) {
 #endif
 
 
-#if defined(LEADER_ENABLE) || defined(OSG_SCREENSHOT_KEYS_ACTIVE)
+// A keymap's own key handling: it runs first, and returning false ends the
+// key's processing
+__attribute__((weak)) bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
+    return true;
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (!process_record_keymap(keycode, record)) {
+        return false;
+    }
 #    ifdef OSG_SCREENSHOT_KEYS_ACTIVE
     if (!process_mac_screenshot_key(keycode, record)) {
         return false;
@@ -237,7 +250,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 #    endif
     return true;
 }
-#endif
 
 
 // Caps Word

@@ -57,7 +57,7 @@ I also have a Planck for a 40% ortholinear typing experience.
 
 ![Planck rev7](layouts/ortho_4x12_2u_right/ohshitgorillas/planck.jpg)
 
-You can find the layout for it [here](layouts/ortho_4x12_2u_right/ohshitgorillas/) and a review [here](layouts/ortho_4x12_2u_right/ohshitgorillas/review.md).
+You can find the layout for it [here](layouts/ortho_4x12_2u_right/ohshitgorillas/) and a review [here](layouts/ortho_4x12_2u_right/ohshitgorillas/review.md). There is also an [Engram 2.0 keymap](layouts/ortho_4x12_2u_right/engram/) for it.
 
 ## QMK Community Modules
 
