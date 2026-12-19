@@ -54,15 +54,11 @@
 // (see users/ohshitgorillas/ohshitgorillas.c)
 #define OSG_OS_SWAP_CTL_GUI
 
+// Engram's Shift pairs apply with Shift alone, not in a shortcut
+#define CUSTOM_SHIFT_KEYS_NEGMODS (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI)
+
 // caps word
 #define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD
-
-// tapping terms
-#define FLOW_TAP_TERM 150
-#define CHORDAL_HOLD
-#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
-#define TAPPING_TERM_PER_KEY
-#define RETRO_TAPPING_PER_KEY
 
 // leader
 #define LEADER_TIMEOUT 350
