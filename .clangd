@@ -9,3 +9,11 @@ CompileFlags:
     - -I/Users/atom/qmk/platforms
   Remove: [-W*, -mmcu=*, -mcpu=*, -mfpu=*, -mfloat-abi=*, -mno-unaligned-access, -mno-thumb-interwork, -mcall-prologues, -D__has_include*]
   Compiler: clang
+---
+# keymap.c is never compiled on its own: quantum/keymap_introspection.c includes
+# it after the generated community-modules header. Give clangd the same header,
+# so module types (custom_shift_key_t and the like) resolve.
+If:
+  PathMatch: .*/keymap\.c
+CompileFlags:
+  Add: [-include, community_modules_introspection.h]
