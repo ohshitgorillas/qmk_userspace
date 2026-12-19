@@ -1,6 +1,6 @@
 # OSGPlanck Engram
 
-An [Engram 2.0](https://engram.dev) keymap for my Planck rev7, on the same
+An [Engram 2.0](https://github.com/binarybottle/engram) keymap for my Planck rev7, on the same
 `ortho_4x12_2u_right` layout as the [QWERTY keymap](../ohshitgorillas/).
 
 Build it from the QMK checkout:
