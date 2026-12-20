@@ -62,12 +62,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
-        /* function keys, the one-shot mods as on Raise, volume, Backspace
-        deletes a word, and Print Screen, Scroll Lock and Pause on Y O U, which
+        /* function keys, the one-shot mods as on Raise and a one-shot Hyper on
+        A, volume, Backspace deletes a word, and Print Screen, Scroll Lock and Pause on Y O U, which
         on macOS are the screenshot shortcuts (see process_record_keymap)
         */
         _______, XXXXXXX, KC_PSCR, KC_SCRL, KC_PAUS,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  XXXXXXX,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
+        CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  CM_HYPR,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
         _______, XXXXXXX, KC_MUTE, KC_VOLD, KC_VOLU,       XXXXXXX, XXXXXXX, KC_F9, KC_F10,  KC_F11,  KC_F12,  _______,
         _______, _______, _______, _______, LOPT(KC_BSPC), _______, _______,            _______, _______, _______, _______
     ),
@@ -76,7 +76,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // Extend and Raise together, in either order: Backspace changes, and
         // Y O U are the real Print Screen, Scroll Lock and Pause on macOS
         _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, CM_HYPR,      _______, _______, _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
         _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
         _______, _______, _______, _______, LOPT(KC_DEL), _______, _______,              _______, _______, _______, _______
     ),
@@ -148,7 +148,11 @@ uint8_t get_callum_mods(uint16_t keycode) {
     return mods;
 }
 
-
+// The following function handles OS awareness.
+// - Extend+Bksp and Extend+Raise+Bksp use Opt on macOS and Ctrl otherwise
+// - QMK's built in undo, cut, copy, and paste keycodes don't work on macOS
+//   and need to be converted to Cmd+Z,X,C,V respectively
+// - PrtSc, ScrLk, and Pause convert to macOS screenshot functions
 bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         // Extend+Backspace and Extend+Raise+Backspace delete a word. The
@@ -202,9 +206,8 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
 }
 
 
-// No lighting, except as the Caps Lock indicator: the underglow is off at
-// every start and shows full white while Caps Lock is on. The LEDs hold their
-// last color until they are told otherwise, so they are switched off here.
+// Lighting off except to indicate Caps Lock
+// Caps lock engages RBG to white at full brightness
 void keyboard_post_init_user(void) {
 #ifdef RGBLIGHT_ENABLE
     if (rgblight_is_enabled()) {

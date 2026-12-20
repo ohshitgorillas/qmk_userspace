@@ -59,11 +59,12 @@ This layer holds the F-keys, plus volume and the Print Screen functions.
 
 - Print Screen, Scroll Lock, and Pause/Break (Y, O, U) map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
 - X, J, K map to mute, volume down, and volume up, respectively.
+- The one-shot modifiers sit on the home row as on Raise, plus a one-shot Hyper on A.
 
 Extend+Backspace also deletes the word before the cursor and Extend+Raise+Backspace the word after it: Opt+Backspace and Opt+Delete on macOS, Ctrl+ on any other host.
 
 Extend+Raise with either Print Screen, Scroll Lock, or Pause/Break bypasses the macOS screenshot functions and sends the original keycode.
 
-Holding Extend and Raise together also puts a one-shot Hyper on A:
+Holding Extend and Raise together keeps the one-shot Hyper on A:
 
 ![Engram Extend+Raise layer](engram-extend-raise.png)
