@@ -99,10 +99,9 @@
     "Raise",
     "Extend",
     {
-      "a": 7,
-      "f": 2
+      "a": 7
     },
-    "Compose",
+    "Comp-<br>ose",
     {
       "a": 5,
       "fa": [
@@ -113,8 +112,7 @@
         3,
         3,
         2
-      ],
-      "f": 3
+      ]
     },
     "Caps\nLock×2\n\n\n\n\nWord"
   ]
