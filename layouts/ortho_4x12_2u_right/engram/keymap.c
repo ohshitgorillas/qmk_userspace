@@ -157,6 +157,21 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
             }
             return false;
 
+        // Cut, Copy and Paste: hosts ignore the HID keys, so send the
+        // shortcuts, Cmd+X C V on macOS and Ctrl+X C V on any other host
+        case KC_CUT:
+        case KC_COPY:
+        case KC_PSTE: {
+            uint16_t shortcut = keycode == KC_CUT ? KC_X : keycode == KC_COPY ? KC_C : KC_V;
+            shortcut = host_is_apple() ? LCMD(shortcut) : LCTL(shortcut);
+            if (record->event.pressed) {
+                register_code16(shortcut);
+            } else {
+                unregister_code16(shortcut);
+            }
+            return false;
+        }
+
         // On macOS these are the screenshot shortcuts Cmd+Shift+3, 4 and 5:
         // whole screen, selection, toolbar. Any other host gets the keys, and
         // so does macOS while Extend is held with Raise, for a VM or a remote
