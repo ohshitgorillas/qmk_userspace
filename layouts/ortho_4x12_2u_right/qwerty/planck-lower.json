@@ -20,7 +20,7 @@
     {
       "a": 5
     },
-    "\nLock\n\n\n\n\nCaps",
+    "Caps\n\n\n\n\n\nLock",
     {
       "a": 7
     },
@@ -57,7 +57,7 @@
     {
       "c": "#e03636"
     },
-    "",
+    "Lower",
     {
       "c": "#cccccc"
     },

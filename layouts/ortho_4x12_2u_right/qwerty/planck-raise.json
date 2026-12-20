@@ -13,26 +13,48 @@
     "Home",
     "↑",
     "End",
-    {
-      "a": 5
-    },
-    "Print\n\n\n\n\n\nScrn",
-    {
-      "a": 7
-    },
+    "PrtSc",
     "|"
   ],
   [
     "",
     {
-      "a": 5
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
     },
-    "OS\n\n\n\n\n\nLCtrl",
-    "OS\nLAlt\n\n\n\n\nLOpt",
-    "OS\nLWin\n\n\n\n\nLCmd",
-    "OS\n\n\n\n\n\nLShift",
+    "Ctrl\n\n\n\n1-shot",
     {
-      "a": 7
+      "a": 5,
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3
+      ]
+    },
+    "Opt\nAlt\n\n\n1-shot\n\n-",
+    "Cmd\nWin\n\n\n1-shot\n\n-",
+    {
+      "a": 7,
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    "Shift\n\n\n\n1-shot",
+    {
+      "f": 3
     },
     "",
     "PgDn",
@@ -40,37 +62,55 @@
     "↓",
     "→",
     {
-      "a": 5
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
     },
-    "Em-\n\n\n\n\n\nDash",
-    "En-\n\n\n\n\n\nDash"
+    "Em —\n\n\n\nmacOS",
+    "En –\n\n\n\nmacOS"
   ],
   [
     {
-      "a": 7
+      "f": 3
     },
     "",
     {
-      "a": 5
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
     },
-    "Com-\n\n\n\n\n\npose",
-    "Toggle\n\n\n\n\n\nMute",
+    "§\n\n\n\nmacOS",
     {
-      "a": 7
+      "f": 3
     },
+    "Mute",
     "Vol-",
     "Vol+",
     {
-      "a": 5
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
     },
-    "Cmd+\n3\n\n\n\n\nShift+",
-    "Cmd+\n4\n\n\n\n\nShift+",
-    "Cmd+\n5\n\n\n\n\nShift+",
-    "Cmd\n[\n\n\n\n\n|Ctrl+",
-    "Cmd\n]\n\n\n\n\n|Ctrl+",
+    "⇧⌘3\n\n\n\nmacOS",
+    "⇧⌘4\n\n\n\nmacOS",
+    "⇧⌘5\n\n\n\nmacOS",
     {
-      "a": 7
+      "f": 3
     },
+    "Outdent",
+    "Indent",
     "",
     ""
   ],
@@ -78,12 +118,12 @@
     "",
     "",
     "",
+    "Lights",
     {
       "a": 5
     },
-    "Open\n6\n\n\n\n\nLayer",
-    "Delete\nword\n\n\n\n\nprev",
-    "Delete\nword\n\n\n\n\nnext",
+    "Del ←\n\n\n\n\n\nword",
+    "Del →\n\n\n\n\n\nword",
     {
       "a": 7,
       "w": 2
@@ -92,7 +132,7 @@
     {
       "c": "#e03636"
     },
-    "",
+    "Raise",
     {
       "c": "#cccccc"
     },

@@ -12,7 +12,7 @@ A green Planck rev7 keyboard from Drop using:
 ## Base Layer
 ![Planck Base Layout](planck-base.png)
 
-**Legend**: A short dash '-' indicates OS-specific differences (see [OS Awareness](#os-awareness)). A long em-dash '—' indicates tap-hold keys where the top legend is hold and bottom is tap.
+**Legend**: A short dash '-' indicates OS-specific differences (see [OS Awareness](#os-awareness)). A long em-dash '—' indicates tap-hold keys where the top legend is tap and bottom is hold.
 
 The base layer uses an OS-aware standard QWERTY layout with Home Row Mods (HRMs), with the 2U spacebar shifted to the right to account for the fact that I hit space with my right thumb exclusively.
 

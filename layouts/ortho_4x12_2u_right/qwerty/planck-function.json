@@ -19,14 +19,42 @@
   [
     "",
     {
-      "a": 5
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
     },
-    "OS\n\n\n\n\n\nLCtrl",
-    "OS\nLAlt\n\n\n\n\nLOpt",
-    "OS\nLWin\n\n\n\n\nLCmd",
-    "OS\n\n\n\n\n\nLShift",
+    "Ctrl\n\n\n\n1-shot",
     {
-      "a": 7
+      "a": 5,
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3
+      ]
+    },
+    "Opt\nAlt\n\n\n1-shot\n\n-",
+    "Cmd\nWin\n\n\n1-shot\n\n-",
+    {
+      "a": 7,
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    "Shift\n\n\n\n1-shot",
+    {
+      "f": 3
     },
     "",
     "",
@@ -65,7 +93,7 @@
     {
       "c": "#e03636"
     },
-    "",
+    "Fn",
     {
       "c": "#cccccc"
     },
