@@ -57,9 +57,6 @@
 // Engram's Shift pairs apply with Shift alone, not in a shortcut
 #define CUSTOM_SHIFT_KEYS_NEGMODS (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI)
 
-// caps word
-#define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD
-
 // leader
 #define LEADER_TIMEOUT 350
 #define LEADER_NO_TIMEOUT

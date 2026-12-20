@@ -18,8 +18,9 @@ This particular variant is optimized for use with macOS, however, it's also OS a
 
 The base layer uses Engram's layout to distribute the alphas and punctuation, with the latter found in the center columns. The modifier layout is mostly my own:
 - One Command key, on the leftmost home-row position. This is inspired by the HHKB placement of Ctrl here.
-- Ctrl and Opt are found in both bottom-row corners.
-- Right Shift is also Compose on a double tap (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Leader on a triple tap. Shift itself goes down at once, with no wait.
+- Ctrl and Opt are found in the bottom-left corner only; on the right, modifiers come from the one-shot keys on Raise and Extend.
+- Both Shifts are plain Shift.
+- The bottom-right corner holds Compose (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Caps: one tap toggles Caps Word, two taps Caps Lock, which also lights the LEDs white. While Caps Lock is on, one tap turns it off.
 
 The thumbs take on several critical features: the left thumb is responsible for Tab, Backspace, Enter, and triggering the Lower layer; the right thumb has the Spacebar plus the Raise and Extend layer keys.
 
@@ -36,17 +37,17 @@ This is the number and symbols layer. The Engram layout, as written, is silent o
 
 - Numbers are arranged numpad-style under the right hand, using Raise as 0.
 - `,`, `.`, and `-` come through from the Base layer.
+- Compose becomes Leader.
 - Under the left hand's middle and index fingers are the bracket pairs `[]`, `{}`, and `<>`.
 
 ## Raise
 
-This is the navigation layer; it also holds the one-shot modifiers, editing keys, and Caps Lock.
+This is the navigation layer; it also holds the one-shot modifiers and editing keys.
 
 ![Engram Raise layer](engram-raise.png)
 
 - Most navigation can be done with the right hand only.
 - Backspace maps to Delete.
-- Tab maps to Caps Lock, which also engages the LEDs to white.
 - B, Y, O, U map to Undo, Cut, Copy, and Paste, the same order as Z, X, C, V on QWERTY. Shift+Undo is Redo (Cmd+Shift+Z on macOS, Ctrl+Shift+Z elsewhere).
 - J and K select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
 

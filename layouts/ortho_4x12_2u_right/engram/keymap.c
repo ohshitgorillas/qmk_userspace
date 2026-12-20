@@ -26,7 +26,7 @@ enum layers {
 };
 
 enum tap_dances {
-    TD_RSFT,  // hold: Shift, 2 taps: Compose, 3 taps: Leader
+    TD_CAPS,  // 1 tap: Caps Word, 2 taps: Caps Lock
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -37,16 +37,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         */
         KC_ESC,  KC_B,    KC_Y,   KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L, KC_D,      KC_W,       KC_V,    KC_Z,
         KC_LCMD, KC_C,    KC_I,   KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H, KC_T,      KC_S,       KC_N,    KC_Q,
-        KC_LSFT, KC_G,    KC_X,   KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R, KC_M,      KC_F,       KC_P,    TD(TD_RSFT),
-        KC_LCTL, KC_LOPT, KC_TAB, MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,            MO(RAISE), MO(EXTEND), KC_ROPT, KC_RCTL
+        KC_LSFT, KC_G,    KC_X,   KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R, KC_M,      KC_F,       KC_P,    KC_RSFT,
+        KC_LCTL, KC_LOPT, KC_TAB, MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,            MO(RAISE), MO(EXTEND), KC_NUBS, TD(TD_CAPS)
     ),
 
     [LOWER] = LAYOUT_ortho_4x12_2u_right(
-        // numbers and symbols; , . and - come through from the base layer
+        // numbers and symbols; , . and - come through from the base layer, and
+        // Compose is Leader
         _______, KC_AMPR, KC_DLR,  KC_LCBR, KC_RCBR, KC_CIRC, KC_GRV,  KC_7, KC_8, KC_9,    KC_BSLS, KC_PIPE,
         _______, KC_EQL,  KC_ASTR, KC_LBRC, KC_RBRC, _______, _______, KC_4, KC_5, KC_6,    KC_SLSH, KC_TILD,
         _______, KC_AT,   KC_HASH, KC_LT,   KC_GT,   _______, KC_PLUS, KC_1, KC_2, KC_3,    KC_PERC, _______,
-        _______, _______, _______, _______, _______, _______, _______,           KC_0, _______, _______, _______
+        _______, _______, _______, _______, _______, _______, _______,           KC_0, _______, QK_LEAD, _______
     ),
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
@@ -57,7 +58,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
         CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
         _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
-        _______, _______, KC_CAPS, _______, KC_DEL,  _______, _______,              _______, _______, _______, _______
+        _______, _______, _______, _______, KC_DEL,  _______, _______,              _______, _______, _______, _______
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
@@ -90,34 +91,36 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 }
 
 
-// Right Shift: Shift goes down on every press and up on every release, so it
-// never waits. When the dance ends with the key up, 2 taps send KC_NUBS (§,
-// Compose via Karabiner-Elements) and 3 taps start Leader.
-void rsft_press(tap_dance_state_t *state, void *user_data) {
-    register_code(KC_RSFT);
-}
+// The bottom-right corner: one tap toggles Caps Word, two taps Caps Lock.
+// While Caps Lock is on, one tap turns it off. The dance ends at once when
+// another key goes down, so the letter after a single tap is already
+// capitalized.
+//
+// Caps Word ends on the press of any key it does not know, this one included,
+// before the dance has finished. So whether it was on is taken here, ahead of
+// Caps Word: pre_process_record_user runs before the rest of QMK.
+static bool caps_word_was_on = false;
 
-void rsft_release(tap_dance_state_t *state, void *user_data) {
-    unregister_code(KC_RSFT);
-}
-
-void rsft_finished(tap_dance_state_t *state, void *user_data) {
-    if (state->pressed) {
-        return;
+bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (keycode == TD(TD_CAPS) && record->event.pressed) {
+        caps_word_was_on = is_caps_word_on();
     }
-    if (state->count == 2) {
-        tap_code(KC_NUBS);
-    } else if (state->count == 3) {
-        leader_start();
-    }
+    return true;
 }
 
-void rsft_reset(tap_dance_state_t *state, void *user_data) {
-    unregister_code(KC_RSFT);
+void caps_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count >= 2 || host_keyboard_led_state().caps_lock) {
+        caps_word_off();
+        tap_code(KC_CAPS);
+    } else if (caps_word_was_on) {
+        caps_word_off();
+    } else {
+        caps_word_on();
+    }
 }
 
 tap_dance_action_t tap_dance_actions[] = {
-    [TD_RSFT] = ACTION_TAP_DANCE_FN_ADVANCED_WITH_RELEASE(rsft_press, rsft_release, rsft_finished, rsft_reset),
+    [TD_CAPS] = ACTION_TAP_DANCE_FN(caps_finished),
 };
 
 
