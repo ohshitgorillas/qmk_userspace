@@ -133,16 +133,16 @@ const custom_shift_key_t custom_shift_keys[] = {
 };
 
 
-// The one-shot Cmd and Ctrl swap on a host that is not macOS, as the plain
-// modifier keys do (OSG_OS_SWAP_CTL_GUI, config.h)
+// The one-shot mods swap Ctrl and GUI on a host that is not macOS, as the
+// plain modifier keys do (OSG_OS_SWAP_CTL_GUI, config.h)
 uint8_t get_callum_mods(uint16_t keycode) {
+    uint8_t mods = callum_mods_default(keycode);
     if (keymap_config.swap_lctl_lgui) {
-        switch (keycode) {
-            case CM_CMD: return MOD_BIT(KC_LCTL);
-            case CM_CTL: return MOD_BIT(KC_LGUI);
-        }
+        const uint8_t ctl = mods & MOD_BIT(KC_LCTL) ? MOD_BIT(KC_LGUI) : 0;
+        const uint8_t gui = mods & MOD_BIT(KC_LGUI) ? MOD_BIT(KC_LCTL) : 0;
+        mods = (mods & ~(MOD_BIT(KC_LCTL) | MOD_BIT(KC_LGUI))) | ctl | gui;
     }
-    return callum_mods_default(keycode);
+    return mods;
 }
 
 
