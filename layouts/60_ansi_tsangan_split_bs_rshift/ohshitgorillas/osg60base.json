@@ -54,10 +54,24 @@
       "a": 5,
       "w": 1.75
     },
-    "Caps Lock\nFn\n\n\n\n\n—",
+    "Caps Lock\nCaps Layer\n\n\n\n\n—",
     "A\nCtrl\n\n\n\n\n—",
-    "S\nOpt\n\n\n\n\n—",
-    "D\nCmd\n\n\n\n\n—",
+    "S\nOpt/Alt\n\n\n\n\n—",
+    {
+      "fa": [
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "D\nCmd/Win\n\n\n\n\n—",
+    {
+      "f": 3
+    },
     "F\nShift\n\n\n\n\n—",
     {
       "a": 7
@@ -68,8 +82,22 @@
       "a": 5
     },
     "J\nShift\n\n\n\n\n—",
-    "K\nCmd\n\n\n\n\n—",
-    "L\nOpt\n\n\n\n\n—",
+    {
+      "fa": [
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "K\nCmd/Win\n\n\n\n\n—",
+    {
+      "f": 3
+    },
+    "L\nOpt/Alt\n\n\n\n\n—",
     ": ;\nCtrl\n\n\n\n\n—",
     "\"\n'",
     {
@@ -83,7 +111,7 @@
       "a": 5,
       "w": 2.25
     },
-    "\nCaps Word\n\n\n\n\nShift",
+    "Shift\nCaps Word ×2",
     {
       "a": 7
     },
@@ -105,10 +133,14 @@
       "w": 1.75
     },
     "Shift",
-    "Fn2"
+    {
+      "a": 5
+    },
+    "Fn\n§ ×2"
   ],
   [
     {
+      "a": 7,
       "w": 1.5
     },
     "Ctrl",

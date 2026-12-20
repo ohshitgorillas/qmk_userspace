@@ -24,34 +24,34 @@
       "w": 1.5
     },
     "",
+    "§",
     {
       "a": 5
     },
-    "Com-\n\n\n\n\n\npose",
     "Ctrl\nWin\n\n\n\n\n-",
-    "TD:\nSelWd\n\n\n\n\nShift/",
     {
-      "a": 7
+      "fa": [
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    "Shift\nLine ×3\n\n\n\n\nWord ×2",
+    {
+      "a": 7,
+      "f": 3
     },
     "Enter",
     "",
-    {
-      "a": 5
-    },
-    "Page\n\n\n\n\n\nUp",
-    {
-      "a": 7
-    },
+    "PgUp",
     "Home",
     "↑",
     "End",
-    {
-      "a": 5
-    },
-    "Print\n\n\n\n\n\nScrn",
-    {
-      "a": 7
-    },
+    "PrtSc",
     "",
     "",
     {
@@ -61,13 +61,13 @@
   ],
   [
     {
-      "c": "#d10404",
+      "c": "#e03636",
       "w": 1.75
     },
-    "",
+    "Caps Lock",
     {
-      "c": "#cccccc",
-      "a": 5
+      "a": 5,
+      "c": "#cccccc"
     },
     "Opt\nCtrl\n\n\n\n\n-",
     "Cmd\nAlt\n\n\n\n\n-",
@@ -75,18 +75,9 @@
       "a": 7
     },
     "Bksp",
-    {
-      "n": true
-    },
     "Del",
     "",
-    {
-      "a": 5
-    },
-    "Page\n\n\n\n\n\nDown",
-    {
-      "a": 7
-    },
+    "PgDn",
     "←",
     "↓",
     "→",
@@ -110,13 +101,19 @@
     "",
     "",
     {
-      "a": 5
+      "fa": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
     },
-    "Mac\n1\n\n\n\n\nscrsht",
-    "Mac\n2\n\n\n\n\nscrsht",
-    "Mac\n3\n\n\n\n\nscrsht",
+    "⇧⌘3\n\n\n\nmacOS",
+    "⇧⌘4\n\n\n\nmacOS",
+    "⇧⌘5\n\n\n\nmacOS",
     {
-      "a": 7,
+      "f": 3,
       "w": 1.75
     },
     "",
