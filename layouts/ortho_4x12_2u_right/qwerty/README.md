@@ -12,7 +12,7 @@ A green Planck rev7 keyboard from Drop using:
 ## Base Layer
 ![Planck Base Layout](planck-base.png)
 
-**Legend**: A short dash '-' indicates OS-specific differences (see [OS Awareness](#os-awareness)). A long em-dash '—' indicates tap-hold keys where the top legend is tap and bottom is hold.
+**Legend**: A short dash '-' indicates OS-specific differences (see [OS Awareness](#os-awareness)). A long em-dash '—' indicates tap-hold keys where the top legend is tap and bottom is hold. Front labels say when a key works only on macOS (macOS), is a one-shot modifier (1-shot) or beeps (beeps); ×2 and ×3 mean a double or triple tap; the red key is the layer key being held; a gray legend passes through from the base layer.
 
 The base layer uses an OS-aware standard QWERTY layout with Home Row Mods (HRMs), with the 2U spacebar shifted to the right to account for the fact that I hit space with my right thumb exclusively.
 

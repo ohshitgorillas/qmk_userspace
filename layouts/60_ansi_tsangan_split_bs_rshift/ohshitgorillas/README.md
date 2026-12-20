@@ -67,13 +67,13 @@ This is my backup board.
 ## Base Layer
 ![Base Layer](osg60base.png)
 
-**Legend**: Short dashes "-" indicate OS-specific differences, with macOS on top and Windows on bottom. Longer em-dashes "—" indicate a tap-hold configuration, with the tap function on top and hold on the bottom.
+**Legend**: Short dashes "-" indicate OS-specific differences, with macOS on top and Windows on bottom. Longer em-dashes "—" indicate a tap-hold configuration, with the tap function on top and hold on the bottom. Front labels say when a key works only on macOS (macOS), is a one-shot modifier (1-shot) or beeps (beeps); ×2 and ×3 mean a double or triple tap; the red key is the layer key being held; a gray legend passes through from the base layer.
 
 The base layer features:
 - A standard QWERTY layout.
 - Split Backspace for HHKB-like access to `\|` and `` `~ `` on the top row, moving Backspace down to above Enter.
 - A Caps Lock key that serves double duty as access to the main function layer.
-- Split right Shift for an HHKB-like `Fn2` key for access to a second function layer.
+- Split right Shift for an HHKB-like `Fn` key for access to a second function layer; double-tapping it types Compose (§).
 - Caps Word (capitalize the next word only) on double tap left Shift
 - Home Row Modifiers (HRMs)
 

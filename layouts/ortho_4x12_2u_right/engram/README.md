@@ -23,7 +23,7 @@ The thumbs take on several critical features: the left thumb is responsible for
 
 ### OS Awareness
 
-The keymap is written with macOS mods in mind. On any host that is not macOS or iOS, Cmd becomes Ctrl and Ctrl becomes Win (Opt and Alt already share a keycode) throughout all layers. Each diagram shows the macOS key on top and the other hosts' key below it.
+The keymap is written with macOS mods in mind. On any host that is not macOS or iOS, Cmd becomes Ctrl and Ctrl becomes Win (Opt and Alt already share a keycode) throughout all layers. Each diagram shows the macOS key on top and the other hosts' key below it. Front labels say when a key works only on macOS (macOS), is a one-shot modifier (1-shot) or beeps (beeps); ×2 and ×3 mean a double or triple tap; the red key is the layer key being held; a gray legend passes through from the base layer.
 
 
 ## Lower
