@@ -82,11 +82,24 @@
     "M",
     "F",
     "P",
-    "Shift"
+    {
+      "a": 5,
+      "fa": [
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    "Shift\nLeader×3\n\n\n\n\n§×2"
   ],
   [
     {
-      "a": 5
+      "a": 5,
+      "f": 3
     },
     "Ctrl\nWin\n\n\n\n\n-",
     "Opt\nAlt\n\n\n\n\n-",

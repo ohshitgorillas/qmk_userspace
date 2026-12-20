@@ -25,6 +25,10 @@ enum layers {
     EXTEND_RAISE,  // Extend and Raise held together
 };
 
+enum tap_dances {
+    TD_RSFT,  // hold: Shift, 2 taps: Compose, 3 taps: Leader
+};
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT_ortho_4x12_2u_right(
         /* Engram 2.0. No home row mods: the mods are the keys on the edges.
@@ -33,7 +37,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         */
         KC_ESC,  KC_B,    KC_Y,   KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L, KC_D,      KC_W,       KC_V,    KC_Z,
         KC_LCMD, KC_C,    KC_I,   KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H, KC_T,      KC_S,       KC_N,    KC_Q,
-        KC_LSFT, KC_G,    KC_X,   KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R, KC_M,      KC_F,       KC_P,    KC_RSFT,
+        KC_LSFT, KC_G,    KC_X,   KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R, KC_M,      KC_F,       KC_P,    TD(TD_RSFT),
         KC_LCTL, KC_LOPT, KC_TAB, MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,        MO(RAISE), MO(EXTEND), KC_ROPT, KC_RCTL
     ),
 
@@ -50,8 +54,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         the Cmd key to A (see callum.h), volume, and Print
         Screen, Scroll Lock and Pause on Y O U, which on macOS are the
         screenshot shortcuts (see process_record_keymap)
-        K is KC_NUBS: § aka Compose via Karabiner-Elements on macOS
-        B is Leader
         */
         _______, QK_LEAD, KC_PSCR, KC_SCRL, KC_PAUS, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
         CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  CM_HYPR, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
@@ -84,6 +86,37 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 layer_state_t layer_state_set_user(layer_state_t state) {
     return update_tri_layer_state(state, RAISE, EXTEND, EXTEND_RAISE);
 }
+
+
+// Right Shift: Shift goes down on every press and up on every release, so it
+// never waits. When the dance ends with the key up, 2 taps send KC_NUBS (§,
+// Compose via Karabiner-Elements) and 3 taps start Leader.
+void rsft_press(tap_dance_state_t *state, void *user_data) {
+    register_code(KC_RSFT);
+}
+
+void rsft_release(tap_dance_state_t *state, void *user_data) {
+    unregister_code(KC_RSFT);
+}
+
+void rsft_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->pressed) {
+        return;
+    }
+    if (state->count == 2) {
+        tap_code(KC_NUBS);
+    } else if (state->count == 3) {
+        leader_start();
+    }
+}
+
+void rsft_reset(tap_dance_state_t *state, void *user_data) {
+    unregister_code(KC_RSFT);
+}
+
+tap_dance_action_t tap_dance_actions[] = {
+    [TD_RSFT] = ACTION_TAP_DANCE_FN_ADVANCED_WITH_RELEASE(rsft_press, rsft_release, rsft_finished, rsft_reset),
+};
 
 
 // Engram 2.0's Shift pairs: what the six middle keys type with Shift held.

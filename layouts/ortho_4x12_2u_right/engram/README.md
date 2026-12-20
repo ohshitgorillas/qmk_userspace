@@ -18,6 +18,7 @@ The base layer uses Engram's layout to distribute the alphas and punctuation, wi
 - One Command key, on the leftmost home-row position. This is inspired by the HHKB placement of Ctrl here.
 - Shift keys are in their standard positions; I have tried nearly every form of alternative shifting at least briefly, but none work for me.
 - Ctrl and Opt are found in both bottom-row corners.
+- Right Shift is also Compose on a double tap (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Leader on a triple tap. Shift itself goes down at once, with no wait.
 
 The thumbs take on several critical features: the left thumb is responsible for Tab, Backspace, Enter, and triggering the Lower layer; the right thumb has the Spacebar plus the Raise and Extend layer keys.
 
@@ -43,8 +44,6 @@ This is the navigation layer; it also contains a few miscellaneous things like C
 ![Engram Raise layer](engram-raise.png)
 
 - Most navigation can be done with the right hand only.
-- K maps to `KC_NUBS` which sends § through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which in turn triggers [Compose](https://github.com/ohshitgorillas/compose) on my system.
-- B maps to the Leader key.
 - Backspace maps to Delete.
 - Tab maps to Caps Lock, which also engages the LEDs to white.
 - Print Screen, Scroll Lock, and Pause/Break map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
