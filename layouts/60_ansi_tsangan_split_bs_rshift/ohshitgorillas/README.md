@@ -107,7 +107,7 @@ This method is not only faster and more comfortable, but also keeps your hands i
 
 Note that "delete previous word" uses different modifiers across operating systems: Opt+Backspace on macOS versus Ctrl+Backspace on Windows/Linux. To maintain consistent word deletion behavior with the `d` and `f` keys, the layout swaps Opt on `a` with Ctrl when switching to Windows/Linux. This change may affect other workflows, such as moving lines in VS Code, which now uses Alt on `s` instead of Opt on `a`.
 
-Note that `TD:Shift/SelWd` is a Tap Dance key which uses [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html):
+Note that the Shift / Word×2 / Line×3 key (E) is a Tap Dance key which uses [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html):
 - Selects the current word on double tap.
 - Selects the current line on triple tap.
 - Acts as Shift otherwise.

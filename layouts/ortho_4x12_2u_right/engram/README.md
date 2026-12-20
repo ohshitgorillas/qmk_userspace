@@ -12,10 +12,7 @@ This particular variant is optimized for use with macOS, however, it's also OS a
 
 ## Base
 
-    Esc   B    Y    O    U    '(   ")   L   D    W     V    Z
-    Cmd   C    I    E    A    ,;   .:   H   T    S     N    Q
-    Shft  G    X    J    K    -_   ?!   R   M    F     P    Shft
-    Ctrl  Opt  Tab  Lwr  Bsp  Ent   Space   Rse  Extn  Opt  Ctrl
+![Engram base layer](engram-base.png)
 
 The base layer uses Engram's layout to distribute the alphas and punctuation, with the latter found in the center columns. The modifier layout is mostly my own:
 - One Command key, on the leftmost home-row position. This is inspired by the HHKB placement of Ctrl here.
@@ -26,22 +23,14 @@ The thumbs take on several critical features: the left thumb is responsible for
 
 ### OS Awareness
 
-The keymap is written with macOS mods in mind. On any host that is not macOS or iOS, Cmd becomes Ctrl and Ctrl becomes Win (Opt and Alt already share a keycode) throughout all layers. This makes the base layer:
-
-    Esc   B    Y    O    U    '(   ")   L   D    W     V    Z
-    Ctrl  C    I    E    A    ,;   .:   H   T    S     N    Q
-    Shft  G    X    J    K    -_   ?!   R   M    F     P    Shft
-    Win   Alt  Tab  Lwr  Bsp  Ent   Space   Rse  Extn  Alt  Win
+The keymap is written with macOS mods in mind. On any host that is not macOS or iOS, Cmd becomes Ctrl and Ctrl becomes Win (Opt and Alt already share a keycode) throughout all layers. Each diagram shows the macOS key on top and the other hosts' key below it.
 
 
 ## Lower
 
 This is the number and symbols layer. The Engram layout, as written, is silent on how such a layer should work beyond its core philosophy that the most common characters are focused around the middle fingers' home positions. This is my best attempt to adapt that philosophy.
 
-         &   $   {   }   ^   `   7   8   9   \   |
-         =   *   [   ]   ,   .   4   5   6   /   ~
-         @   #   <   >   -   +   1   2   3   %
-               [LWR]                 0
+![Engram Lower layer](engram-lower.png)
 
 - Numbers are arranged numpad-style under the right hand, using Raise as 0.
 - `,`, `.`, and `-` come through from the Base layer.
@@ -51,10 +40,7 @@ This is the number and symbols layer. The Engram layout, as written, is silent o
 
 This is the navigation layer; it also contains a few miscellaneous things like Caps Lock and the Print Screen functions.
 
-         Ldr  PrtSc ScrLk Pause       Home Up  End  PgUp
-    Cmd  Opt  Ctrl  Shft              Left Dn  Rght PgDn
-         Mute V-    V+    §
-               Caps             Del         [RSE]
+![Engram Raise layer](engram-raise.png)
 
 - Most navigation can be done with the right hand only.
 - K maps to `KC_NUBS` which sends § through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which in turn triggers [Compose](https://github.com/ohshitgorillas/compose) on my system.
@@ -68,10 +54,12 @@ This is the navigation layer; it also contains a few miscellaneous things like C
 
 This layer holds the F-keys.
 
-                                     F1  F2  F3  F4
-    Cmd  Ctl Opt Shft                F5  F6  F7  F8
-                                     F9  F10 F11 F12
+![Engram Extend layer](engram-extend.png)
 
 Extend+Backspace also deletes the word before the cursor and Extend+Raise+Backspace the word after it: Opt+Backspace and Opt+Delete on macOS, Ctrl+ on any other host.
 
 Extend+Raise with either Print Screen, Scroll Lock, or Pause/Break bypasses the macOS screenshot functions and sends the original keycode.
+
+Holding Extend and Raise together:
+
+![Engram Extend+Raise layer](engram-extend-raise.png)

@@ -49,7 +49,7 @@ I also own two HHKB-layout 60% keyboards, an HHKB Professional Classic Type-S an
 
 The base layer is stock HHKB, except that double-tapping Fn types the Compose key. The Fn layer is a modified version of the stock HHKB Fn layer:
 
-![HHKB Fn layer](layouts/60_hhkb/ohshitgorillas/hhkb%20fn.png)
+![HHKB Fn layer](layouts/60_hhkb/ohshitgorillas/fn_macos.png)
 
 ## Planck rev7 40%
 
