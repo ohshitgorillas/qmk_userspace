@@ -14,6 +14,7 @@
 #include QMK_KEYBOARD_H
 
 #include "ohshitgorillas.h"
+#include "callum_mods.h"
 
 
 enum layers {
@@ -130,6 +131,19 @@ const custom_shift_key_t custom_shift_keys[] = {
     {KC_DOT,  KC_COLN},  // . :
     {KC_QUES, KC_EXLM},  // ? !
 };
+
+
+// The one-shot Cmd and Ctrl swap on a host that is not macOS, as the plain
+// modifier keys do (OSG_OS_SWAP_CTL_GUI, config.h)
+uint8_t get_callum_mods(uint16_t keycode) {
+    if (keymap_config.swap_lctl_lgui) {
+        switch (keycode) {
+            case CM_CMD: return MOD_BIT(KC_LCTL);
+            case CM_CTL: return MOD_BIT(KC_LGUI);
+        }
+    }
+    return callum_mods_default(keycode);
+}
 
 
 bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
