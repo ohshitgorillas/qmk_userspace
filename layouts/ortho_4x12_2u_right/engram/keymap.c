@@ -14,7 +14,6 @@
 #include QMK_KEYBOARD_H
 
 #include "ohshitgorillas.h"
-#include "callum.h"
 
 
 enum layers {
@@ -51,7 +50,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
         /* navigation, one-shot Cmd Ctrl Opt Shift on the home row from the
-        Cmd key to E (see callum.h), Cut Copy Paste on Y O U, and select
+        Cmd key to E (the callum_mods module, keymap.json), Cut Copy Paste on Y O U, and select
         line and select word on J and K (the select_word module, keymap.json)
         */
         _______, _______, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
@@ -131,12 +130,6 @@ const custom_shift_key_t custom_shift_keys[] = {
     {KC_DOT,  KC_COLN},  // . :
     {KC_QUES, KC_EXLM},  // ? !
 };
-
-
-// The one-shot mods (callum.h) see every key before anything else does
-bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
-    return process_callum(keycode, record);
-}
 
 
 bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
