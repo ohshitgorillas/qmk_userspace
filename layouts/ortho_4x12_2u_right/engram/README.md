@@ -47,7 +47,7 @@ This is the navigation layer; it also holds the one-shot modifiers, editing keys
 - Most navigation can be done with the right hand only.
 - Backspace maps to Delete.
 - Tab maps to Caps Lock, which also engages the LEDs to white.
-- Y, O, U map to Cut, Copy, and Paste.
+- B, Y, O, U map to Undo, Cut, Copy, and Paste, the same order as Z, X, C, V on QWERTY. Shift+Undo is Redo (Cmd+Shift+Z on macOS, Ctrl+Shift+Z elsewhere).
 - J and K select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
 
 ## Extend

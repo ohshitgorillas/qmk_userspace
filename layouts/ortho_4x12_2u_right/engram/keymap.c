@@ -54,7 +54,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         Cmd key to E (the callum_mods module, keymap.json), Cut Copy Paste on Y O U, and select
         line and select word on J and K (the select_word module, keymap.json)
         */
-        _______, _______, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
+        _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
         CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
         _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
         _______, _______, KC_CAPS, _______, KC_DEL,  _______, _______,              _______, _______, _______, _______
@@ -164,12 +164,14 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
             }
             return false;
 
-        // Cut, Copy and Paste: hosts ignore the HID keys, so send the
-        // shortcuts, Cmd+X C V on macOS and Ctrl+X C V on any other host
+        // Undo, Cut, Copy and Paste: hosts ignore the HID keys, so send the
+        // shortcuts, Cmd+Z X C V on macOS and Ctrl+Z X C V on any other host.
+        // Shift held with Undo adds to it, so Shift+Undo is Redo (Cmd+Shift+Z)
+        case KC_UNDO:
         case KC_CUT:
         case KC_COPY:
         case KC_PSTE: {
-            uint16_t shortcut = keycode == KC_CUT ? KC_X : keycode == KC_COPY ? KC_C : KC_V;
+            uint16_t shortcut = keycode == KC_UNDO ? KC_Z : keycode == KC_CUT ? KC_X : keycode == KC_COPY ? KC_C : KC_V;
             shortcut = host_is_apple() ? LCMD(shortcut) : LCTL(shortcut);
             if (record->event.pressed) {
                 register_code16(shortcut);
