@@ -10,7 +10,6 @@ The Engram 2.0 layout is optimized for ≥60% keyboards, so adopting it to 40%, 
 
 This particular variant is optimized for use with macOS, however, it's also OS aware ("Other hosts").
 
-
 ## Base
 
     Esc   B    Y    O    U    '(   ")   L   D    W     V    Z
@@ -52,10 +51,10 @@ This is the number and symbols layer. The Engram layout, as written, is silent o
 
 This is the navigation layer; it also contains a few miscellaneous things like Caps Lock and the Print Screen functions.
 
-         Ldr PrtSc ScrLk Pause       Home Up  End  PgUp
-    Cmd  Opt Ctl   Shft              Left Dn  Rght PgDn
-         Mute V-   V+    §
-               Caps          Del         [RSE]
+         Ldr  PrtSc ScrLk Pause       Home Up  End  PgUp
+    Cmd  Opt  Ctrl  Shft              Left Dn  Rght PgDn
+         Mute V-    V+    §
+               Caps             Del         [RSE]
 
 - Most navigation can be done with the right hand only.
 - K maps to `KC_NUBS` which sends § through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which in turn triggers [Compose](https://github.com/ohshitgorillas/compose) on my system.
@@ -70,7 +69,7 @@ This is the navigation layer; it also contains a few miscellaneous things like C
 This layer holds the F-keys.
 
                                      F1  F2  F3  F4
-    Cmd  Opt Ctl Shft                F5  F6  F7  F8
+    Cmd  Ctl Opt Shft                F5  F6  F7  F8
                                      F9  F10 F11 F12
 
 Extend+Backspace also deletes the word before the cursor and Extend+Raise+Backspace the word after it: Opt+Backspace and Opt+Delete on macOS, Ctrl+ on any other host.
