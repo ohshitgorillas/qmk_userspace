@@ -38,7 +38,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,  KC_B,    KC_Y,   KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L, KC_D,      KC_W,       KC_V,    KC_Z,
         KC_LCMD, KC_C,    KC_I,   KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H, KC_T,      KC_S,       KC_N,    KC_Q,
         KC_LSFT, KC_G,    KC_X,   KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R, KC_M,      KC_F,       KC_P,    TD(TD_RSFT),
-        KC_LCTL, KC_LOPT, KC_TAB, MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,        MO(RAISE), MO(EXTEND), KC_ROPT, KC_RCTL
+        KC_LCTL, KC_LOPT, KC_TAB, MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,            MO(RAISE), MO(EXTEND), KC_ROPT, KC_RCTL
     ),
 
     [LOWER] = LAYOUT_ortho_4x12_2u_right(
@@ -46,36 +46,38 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_AMPR, KC_DLR,  KC_LCBR, KC_RCBR, KC_CIRC, KC_GRV,  KC_7, KC_8, KC_9,    KC_BSLS, KC_PIPE,
         _______, KC_EQL,  KC_ASTR, KC_LBRC, KC_RBRC, _______, _______, KC_4, KC_5, KC_6,    KC_SLSH, KC_TILD,
         _______, KC_AT,   KC_HASH, KC_LT,   KC_GT,   _______, KC_PLUS, KC_1, KC_2, KC_3,    KC_PERC, _______,
-        _______, _______, _______, _______, _______, _______, _______,       KC_0, _______, _______, _______
+        _______, _______, _______, _______, _______, _______, _______,           KC_0, _______, _______, _______
     ),
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
-        /* navigation, one-shot Cmd Opt Ctrl Shift Hyper on the home row from
-        the Cmd key to A (see callum.h), volume, and Print
-        Screen, Scroll Lock and Pause on Y O U, which on macOS are the
-        screenshot shortcuts (see process_record_keymap)
+        /* navigation, one-shot Cmd Ctrl Opt Shift on the home row from the
+        Cmd key to E (see callum.h), Cut Copy Paste on Y O U, and select
+        line and select word on J and K (the select_word module, keymap.json)
         */
-        _______, QK_LEAD, KC_PSCR, KC_SCRL, KC_PAUS, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  CM_HYPR, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
-        _______, KC_MUTE, KC_VOLD, KC_VOLU, KC_NUBS, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
-        _______, _______, KC_CAPS, _______, KC_DEL,  _______, _______,          _______, _______, _______, _______
+        _______, _______, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
+        CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
+        _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
+        _______, _______, KC_CAPS, _______, KC_DEL,  _______, _______,              _______, _______, _______, _______
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
-        // function keys, the one-shot mods as on Raise, and Backspace deletes a word
-        _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  CM_HYPR,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
-        _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,       XXXXXXX, XXXXXXX, KC_F9, KC_F10,  KC_F11,  KC_F12,  _______,
-        _______, _______, _______, _______, LOPT(KC_BSPC), _______, _______,        _______, _______, _______, _______
+        /* function keys, the one-shot mods as on Raise, volume, Backspace
+        deletes a word, and Print Screen, Scroll Lock and Pause on Y O U, which
+        on macOS are the screenshot shortcuts (see process_record_keymap)
+        */
+        _______, XXXXXXX, KC_PSCR, KC_SCRL, KC_PAUS,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
+        CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  XXXXXXX,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
+        _______, XXXXXXX, KC_MUTE, KC_VOLD, KC_VOLU,       XXXXXXX, XXXXXXX, KC_F9, KC_F10,  KC_F11,  KC_F12,  _______,
+        _______, _______, _______, _______, LOPT(KC_BSPC), _______, _______,            _______, _______, _______, _______
     ),
 
     [EXTEND_RAISE] = LAYOUT_ortho_4x12_2u_right(
         // Extend and Raise together, in either order: Backspace changes, and
         // Y O U are the real Print Screen, Scroll Lock and Pause on macOS
         _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, CM_HYPR,      _______, _______, _______, _______, _______, _______, _______,
         _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, LOPT(KC_DEL), _______, _______,          _______, _______, _______, _______
+        _______, _______, _______, _______, LOPT(KC_DEL), _______, _______,              _______, _______, _______, _______
     ),
 };
 

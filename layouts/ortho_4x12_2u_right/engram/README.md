@@ -1,14 +1,16 @@
 # oh shit, gorillas!'s Engram 2.0 Adaptation
 
-An [Engram 2.0](https://github.com/binarybottle/engram)-inspired keymap for my Planck rev7, on the same `ortho_4x12_2u_right` layout as my [QWERTY keymap](../qwerty/).
+An [Engram 2.0](https://github.com/binarybottle/engram)-inspired keymap for my Planck rev7, on the same `ortho_4x12_2u_right` layout as my defunct [QWERTY keymap](../qwerty/).
 
 Engram, in short, is optimized to reduce lateral movement of the fingers while providing better access to frequently-used symbols like punctuation. I found the concept intriguing and decided to try it out on a 12x4 ortholinear keyboard to minimize interference with typing on staggered QWERTY.
 
-## Adaptation Philosophy
+## Adaptation
 
-The Engram 2.0 layout is optimized for ≥60% keyboards, so adopting it to 40%, in particular distributing the symbols and modifiers, took significant effort and test-driving. This solution, as with so many, is highly personalized.
+The Engram 2.0 layout is optimized for ≥60% keyboards, so adopting it to 40%, in particular distributing the symbols and modifiers, took significant effort and test-driving that is still underway. 
 
-This particular variant is optimized for use with macOS, however, it's also OS aware ("Other hosts").
+This solution, as with so many at this size, is highly personalized. I, for example, do not tolerate misfires of tap-hold or other such features; if a mistake is made, I want it to be because I made a mistake, not because my keyboard failed to interpret me. I therefore tend to avoid solutions that require fine-tuning of a timing term such as home-row modifiers, combining shift/enter, or most forms of alternative shifting.
+
+This particular variant is optimized for use with macOS, however, it's also OS aware.
 
 ## Base
 
@@ -16,7 +18,6 @@ This particular variant is optimized for use with macOS, however, it's also OS a
 
 The base layer uses Engram's layout to distribute the alphas and punctuation, with the latter found in the center columns. The modifier layout is mostly my own:
 - One Command key, on the leftmost home-row position. This is inspired by the HHKB placement of Ctrl here.
-- Shift keys are in their standard positions; I have tried nearly every form of alternative shifting at least briefly, but none work for me.
 - Ctrl and Opt are found in both bottom-row corners.
 - Right Shift is also Compose on a double tap (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Leader on a triple tap. Shift itself goes down at once, with no wait.
 
@@ -39,26 +40,29 @@ This is the number and symbols layer. The Engram layout, as written, is silent o
 
 ## Raise
 
-This is the navigation layer; it also contains a few miscellaneous things like Caps Lock and the Print Screen functions.
+This is the navigation layer; it also holds the one-shot modifiers, editing keys, and Caps Lock.
 
 ![Engram Raise layer](engram-raise.png)
 
 - Most navigation can be done with the right hand only.
 - Backspace maps to Delete.
 - Tab maps to Caps Lock, which also engages the LEDs to white.
-- Print Screen, Scroll Lock, and Pause/Break map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
-- G, X, J map to mute, volume down, and volume up, respectively.
+- Y, O, U map to Cut, Copy, and Paste.
+- J and K select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
 
 ## Extend
 
-This layer holds the F-keys.
+This layer holds the F-keys, plus volume and the Print Screen functions.
 
 ![Engram Extend layer](engram-extend.png)
+
+- Print Screen, Scroll Lock, and Pause/Break (Y, O, U) map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
+- X, J, K map to mute, volume down, and volume up, respectively.
 
 Extend+Backspace also deletes the word before the cursor and Extend+Raise+Backspace the word after it: Opt+Backspace and Opt+Delete on macOS, Ctrl+ on any other host.
 
 Extend+Raise with either Print Screen, Scroll Lock, or Pause/Break bypasses the macOS screenshot functions and sends the original keycode.
 
-Holding Extend and Raise together:
+Holding Extend and Raise together also puts a one-shot Hyper on A:
 
 ![Engram Extend+Raise layer](engram-extend-raise.png)

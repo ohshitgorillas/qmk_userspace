@@ -4,16 +4,10 @@
       "a": 7
     },
     "",
-    "Leader",
-    {
-      "a": 5
-    },
-    "⇧⌘3\nPrtSc\n\n\n\n\n-",
-    "⇧⌘4\nScrLk\n\n\n\n\n-",
-    "⇧⌘5\nPause\n\n\n\n\n-",
-    {
-      "a": 7
-    },
+    "",
+    "Cut",
+    "Copy",
+    "Paste",
     "",
     "",
     "Home",
@@ -49,7 +43,7 @@
       ]
     },
     "Shift\n\n\n\n1-shot",
-    "Hyper\n\n\n\n1-shot",
+    "",
     {
       "f": 3
     },
@@ -63,10 +57,16 @@
   ],
   [
     "",
-    "Mute",
-    "Vol-",
-    "Vol+",
-    "§",
+    "",
+    "",
+    {
+      "a": 5
+    },
+    "Select\n\n\n\n\n\nLine",
+    "Select\n\n\n\n\n\nWord",
+    {
+      "a": 7
+    },
     "",
     "",
     "",
