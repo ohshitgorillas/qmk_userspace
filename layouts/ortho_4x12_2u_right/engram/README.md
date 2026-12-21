@@ -51,7 +51,7 @@ This is the navigation layer; it also holds the one-shot modifiers and editing k
 ![Engram Raise layer](engram-raise.png)
 
 - Most navigation can be done with the right hand only.
-- Backspace maps to Delete.
+- Backspace deletes the word before the cursor: Opt+Backspace on macOS, Ctrl+Backspace elsewhere.
 - B, Y, O, U map to Undo, Cut, Copy, and Paste, the same order as Z, X, C, V on QWERTY. Shift+Undo is Redo (Cmd+Shift+Z on macOS, Ctrl+Shift+Z elsewhere).
 - J and K select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
 - R, M, F outdent, comment out, and indent the current line or selection: Cmd+[, Cmd+/, and Cmd+] on macOS, Ctrl+[, Ctrl+/, and Ctrl+] elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
@@ -65,8 +65,9 @@ This layer holds the F-keys, plus volume and the Print Screen functions.
 - Print Screen, Scroll Lock, and Pause/Break (Y, O, U) map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
 - X, J, K map to mute, volume down, and volume up, respectively.
 - The one-shot modifiers sit on the home row as on Raise, plus a one-shot Hyper on A.
+- Backspace maps to Delete.
 
-Extend+Backspace also deletes the word before the cursor and Extend+Raise+Backspace the word after it: Opt+Backspace and Opt+Delete on macOS, Ctrl+ on any other host.
+Extend+Raise+Backspace deletes the word after the cursor: Opt+Delete on macOS, Ctrl+Delete on any other host.
 
 Extend+Raise with either Print Screen, Scroll Lock, or Pause/Break bypasses the macOS screenshot functions and sends the original keycode.
 

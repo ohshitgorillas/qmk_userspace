@@ -53,25 +53,26 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
         /* navigation, one-shot Cmd Ctrl Shift Opt on the home row from the
         Cmd key to E (the callum_mods module, keymap.json), Cut Copy Paste on Y O U, select
-        line and select word on J and K (the select_word module, keymap.json), and
-        outdent, comment out and indent on R M F: Cmd+[ Cmd+/ Cmd+], which the
-        Ctrl/GUI swap turns into Ctrl+[ / ] on a host that is not macOS
+        line and select word on J and K (the select_word module, keymap.json),
+        Backspace deletes a word, and outdent, comment out and indent on R M F:
+        Cmd+[ Cmd+/ Cmd+], which the Ctrl/GUI swap turns into Ctrl+[ / ] on a
+        host that is not macOS
         */
         _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
         _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, LCMD(KC_LBRC), LCMD(KC_SLSH), LCMD(KC_RBRC), XXXXXXX, _______,
-        _______, _______, _______, _______, KC_DEL,  _______, _______,              _______, _______, _______, _______
+        _______, _______, _______, _______, LOPT(KC_BSPC), _______, _______,        _______, _______, _______, _______
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
         /* function keys, the one-shot mods as on Raise and a one-shot Hyper on
-        A, volume, Backspace deletes a word, and Print Screen, Scroll Lock and Pause on Y O U, which
+        A, volume, Backspace is Delete, and Print Screen, Scroll Lock and Pause on Y O U, which
         on macOS are the screenshot shortcuts (see process_record_keymap)
         */
         _______, XXXXXXX, KC_PSCR, KC_SCRL, KC_PAUS,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  CM_HYPR,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
         _______, XXXXXXX, KC_MUTE, KC_VOLD, KC_VOLU,       XXXXXXX, XXXXXXX, KC_F9, KC_F10,  KC_F11,  KC_F12,  _______,
-        _______, _______, _______, _______, LOPT(KC_BSPC), _______, _______,            _______, _______, _______, _______
+        _______, _______, _______, _______, KC_DEL,        _______, _______,            _______, _______, _______, _______
     ),
 
     [EXTEND_RAISE] = LAYOUT_ortho_4x12_2u_right(
@@ -151,13 +152,13 @@ uint8_t get_callum_mods(uint16_t keycode) {
 }
 
 // The following function handles OS awareness.
-// - Extend+Bksp and Extend+Raise+Bksp use Opt on macOS and Ctrl otherwise
+// - Raise+Bksp and Extend+Raise+Bksp use Opt on macOS and Ctrl otherwise
 // - QMK's built in undo, cut, copy, and paste keycodes don't work on macOS
 //   and need to be converted to Cmd+Z,X,C,V respectively
 // - PrtSc, ScrLk, and Pause convert to macOS screenshot functions
 bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        // Extend+Backspace and Extend+Raise+Backspace delete a word. The
+        // Raise+Backspace and Extend+Raise+Backspace delete a word. The
         // layers write them as Opt+Backspace and Opt+Delete, which is right
         // for macOS. Any other host wants Ctrl in place of Opt. Only those two
         // keys match here: Backspace with the Opt/Alt key held is untouched.
