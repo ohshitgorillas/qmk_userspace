@@ -2,15 +2,19 @@
 
 An [Engram 2.0](https://github.com/binarybottle/engram)-inspired keymap for my Planck rev7, on the same `ortho_4x12_2u_right` layout as my defunct [QWERTY keymap](../qwerty/).
 
-Engram, in short, is optimized to reduce lateral movement of the fingers while providing better access to frequently-used symbols like punctuation. I found the concept intriguing and decided to try it out on a 12x4 ortholinear keyboard to minimize interference with typing on staggered QWERTY.
+Engram, in short, is optimized to reduce lateral movement of the fingers while providing better access to frequently-used symbols like punctuation. I found the concept intriguing in spite of its depreciated status and decided to try it out on my 12x4 ortholinear keyboard to minimize interference with typing on staggered QWERTY.
 
 ## Adaptation
 
-The Engram 2.0 layout is optimized for ≥60% keyboards, so adopting it to 40%, in particular distributing the symbols and modifiers, took significant effort and test-driving that is still underway. 
+The Engram 2.0 layout is optimized for ≥60% keyboards, so adopting it to 40%, in particular distributing the symbols and modifiers, took significant effort and test-driving that is still underway.
 
-This solution, as with so many at this size, is highly personalized. I, for example, do not tolerate misfires of tap-hold or other such features; if a mistake is made, I want it to be because I made a mistake, not because my keyboard failed to interpret me. I therefore tend to avoid solutions that require fine-tuning of a timing term such as home-row modifiers, combining shift/enter, or most forms of alternative shifting.
+This solution, as with so many at this size, is highly personalized. I, for example, do not tolerate misfires of tap-hold or other such features; if a mistake is made, I want it to be because I made a mistake, not because my keyboard failed to interpret me, or I wasn't fast enough. I therefore tend to avoid solutions that require fine-tuning of a timing term such as home-row modifiers, combining shift/enter, or most forms of alternative shifting. 
 
-This particular variant is optimized for use with macOS, however, it's also OS aware.
+This layout only uses one timing term: the lower right-most key is Caps Word when tapped once, and Caps Lock when tapped twice.
+
+Rather than having mods like Ctrl on both sides, I opted for Callum-style one-shot mods under Raise. 
+
+This particular variant is optimized for use with macOS, however, it's also OS aware: Cmd goes to Ctrl and Ctrl to Win (Alt and Opt already share a keycode) when plugged into a non-Apple host.
 
 ## Base
 
@@ -50,6 +54,7 @@ This is the navigation layer; it also holds the one-shot modifiers and editing k
 - Backspace maps to Delete.
 - B, Y, O, U map to Undo, Cut, Copy, and Paste, the same order as Z, X, C, V on QWERTY. Shift+Undo is Redo (Cmd+Shift+Z on macOS, Ctrl+Shift+Z elsewhere).
 - J and K select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
+- R, M, F outdent, comment out, and indent the current line or selection: Cmd+[, Cmd+/, and Cmd+] on macOS, Ctrl+[, Ctrl+/, and Ctrl+] elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
 
 ## Extend
 

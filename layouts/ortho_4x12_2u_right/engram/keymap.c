@@ -51,13 +51,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
-        /* navigation, one-shot Cmd Ctrl Opt Shift on the home row from the
-        Cmd key to E (the callum_mods module, keymap.json), Cut Copy Paste on Y O U, and select
-        line and select word on J and K (the select_word module, keymap.json)
+        /* navigation, one-shot Cmd Ctrl Shift Opt on the home row from the
+        Cmd key to E (the callum_mods module, keymap.json), Cut Copy Paste on Y O U, select
+        line and select word on J and K (the select_word module, keymap.json), and
+        outdent, comment out and indent on R M F: Cmd+[ Cmd+/ Cmd+], which the
+        Ctrl/GUI swap turns into Ctrl+[ / ] on a host that is not macOS
         */
         _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
-        _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
+        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
+        _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, LCMD(KC_LBRC), LCMD(KC_SLSH), LCMD(KC_RBRC), XXXXXXX, _______,
         _______, _______, _______, _______, KC_DEL,  _______, _______,              _______, _______, _______, _______
     ),
 
@@ -67,7 +69,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         on macOS are the screenshot shortcuts (see process_record_keymap)
         */
         _______, XXXXXXX, KC_PSCR, KC_SCRL, KC_PAUS,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_OPT,  CM_SFT,  CM_HYPR,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
+        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  CM_HYPR,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
         _______, XXXXXXX, KC_MUTE, KC_VOLD, KC_VOLU,       XXXXXXX, XXXXXXX, KC_F9, KC_F10,  KC_F11,  KC_F12,  _______,
         _______, _______, _______, _______, LOPT(KC_BSPC), _______, _______,            _______, _______, _______, _______
     ),
