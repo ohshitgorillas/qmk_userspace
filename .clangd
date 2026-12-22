@@ -1,4 +1,7 @@
 CompileFlags:
+  # bin/compiledb writes one database for every keymap here, out of reach of
+  # `qmk compile --compiledb`, which covers one build and replaces the root copy.
+  CompilationDatabase: .cache/compiledb
   Add:
     - -Wno-unknown-attributes
     - -Wno-maybe-uninitialized
