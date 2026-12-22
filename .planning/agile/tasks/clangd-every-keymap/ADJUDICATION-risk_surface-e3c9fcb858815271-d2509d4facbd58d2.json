@@ -1,0 +1,36 @@
+{
+  "phase": "0",
+  "task": "clangd-every-keymap",
+  "trigger": "risk_surface",
+  "discriminator": "e3c9fcb858815271-d2509d4facbd58d2",
+  "round": 1,
+  "base": "e3c9fcb8588152714cf88b5cba346c4abd7c4930",
+  "head": "d2509d4facbd58d2bb3b9ee2a19c457f82f83dc4",
+  "base_id": "e3c9fcb8588152714cf88b5cba346c4abd7c4930",
+  "head_id": "d2509d4facbd58d2bb3b9ee2a19c457f82f83dc4",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-5"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": [
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-5",
+      "file": "bin/compiledb",
+      "line": 82,
+      "severity": "low",
+      "claim": "The path rewrite changes only `arguments`, never `file`. Its unanchored `.replace(rel, ...)` also edits any argument that merely contains `.build/obj_<target>/src`. Together these break the entries for QMK's generated sources (community_modules.c, default_keyboard.c): their `file` still points at `.build/obj_<target>/src/...`, which the next target's clean deletes, and their `-o`/`.td` paths come out mangled.",
+      "failure_scenario": "I read the existing .cache/compiledb/compile_commands.json with a read-only script; I did not run bin/compiledb. 12 of its 280 entries name a `file` that no longer exists, for example `.build/obj_planck_rev7_qwerty/src/default_keyboard.c` with directory /Users/atom/qmk. That is two per target for the six targets built before neo60, the last build. Only neo60's files still exist, and only until the next `qmk compile`. Arguments also contain mangled paths such as `.build/obj_cannonkeys_bastion60_ohshitgorillas//Users/atom/qmk_userspace/.cache/compiledb/cannonkeys_bastion60_ohshitgorillas/src/default_keyboard.o`. That happens because the relative `.build/obj_X/src` substring inside `.build/obj_X/./.build/obj_X/src/...`-style output paths is swapped for the absolute snapshot path. As a result, opening the snapshot copy .cache/compiledb/<target>/src/default_keyboard.c in clangd finds no matching entry, because `file` names the deleted .build path, so clangd falls back to guessed flags. The script's docstring says it 'points that target's commands at the copy', and for these entries it does not. Keymap entries are not affected: their `file` is set explicitly, and the -o/.o values are filtered out, which is why --check passed. A fix is to rewrite `e[\"file\"]` the same way, and to anchor the relative replacement so it matches only whole path components or uses the absolute path.",
+      "ruling": "survived",
+      "convergent": false,
+      "fix_commit": "312526287f3b9ee3",
+      "base_id": "e3c9fcb8588152714cf88b5cba346c4abd7c4930",
+      "head_id": "d2509d4facbd58d2bb3b9ee2a19c457f82f83dc4"
+    }
+  ]
+}
