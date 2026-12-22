@@ -62,6 +62,7 @@ This layer holds the F-keys, plus volume and the Print Screen functions.
 - X, J, K map to mute, volume down, and volume up, respectively.
 - The one-shot modifiers sit on the home row as on Raise, plus a one-shot Hyper on A.
 - Backspace maps to Delete.
+- B locks Lower or Raise, using my [Gorilla Layers module](https://github.com/ohshitgorillas/qmk-gorilla-layers). Extend+B, then tap Lower or Raise, and that layer stays on. While it's locked, holding its key shows the base layer, so Extend+B, Lower, H, Lower+H types `4h`. Extend+B again unlocks. With Raise locked, holding Extend gives Extend+Raise, as holding both does, and a tap of Raise opens the app highlighted in the app switcher. It uses no timing either: the lock waits for the next key, however long that takes.
 
 Extend+Raise+Backspace deletes the word after the cursor: Opt+Delete on macOS, Ctrl+Delete on any other host.
 

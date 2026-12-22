@@ -16,6 +16,7 @@
 #include "ohshitgorillas.h"
 #include "callum_mods.h"
 #include "switcher.h"
+#include "gorilla_layers.h"
 
 
 enum layers {
@@ -70,9 +71,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
         /* function keys, the one-shot mods as on Raise and a one-shot Hyper on
         A, volume, Backspace is Delete, and Print Screen, Scroll Lock and Pause on Y O U, which
-        on macOS are the screenshot shortcuts (see process_record_keymap)
+        on macOS are the screenshot shortcuts (see process_record_keymap).
+        B locks Lower or Raise, whichever key is tapped next, and unlocks it
+        (the gorilla_layers module, keymap.json; see is_gorilla_lockable)
         */
-        _______, XXXXXXX, KC_PSCR, KC_SCRL, KC_PAUS,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
+        _______, GL_LOCK, KC_PSCR, KC_SCRL, KC_PAUS,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  CM_HYPR,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
         _______, XXXXXXX, KC_MUTE, KC_VOLD, KC_VOLU,       XXXXXXX, XXXXXXX, KC_F9, KC_F10,  KC_F11,  KC_F12,  _______,
         _______, _______, _______, _______, KC_DEL,        _______, _______,            _______, _______, _______, _______
@@ -150,6 +153,16 @@ SWITCHER_SECONDARY_KEYS(
     {KC_UP,    KC_UP},
     {KC_DOWN,  KC_DOWN},
 );
+
+
+// Extend+B locks Lower or Raise, whichever key is tapped next. Extend can't be
+// locked: tapping it while the lock waits is passed over. While a layer is
+// locked, holding its key shows the base layer: Extend+B, Lower, H, Lower+H
+// types 4h. Extend+B again unlocks. With Raise locked, Extend gives
+// Extend+Raise, whose B is Extend's.
+bool is_gorilla_lockable(uint8_t layer) {
+    return layer == LOWER || layer == RAISE;
+}
 
 
 // The one-shot mods swap Ctrl and GUI on a host that is not macOS, as the
