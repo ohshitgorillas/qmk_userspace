@@ -180,6 +180,7 @@ static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
         return true;
     }
     word_delete = host_is_apple() ? LOPT(keycode) : LCTL(keycode);
+    del_oneshot_mods(MOD_MASK_SHIFT);  // xcase's camelCase leaves one after a space
     unregister_mods(MOD_MASK_SHIFT);
     register_code16(word_delete);
     set_mods(mods);  // Shift is still held for the next key
