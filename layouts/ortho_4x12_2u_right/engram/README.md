@@ -22,7 +22,7 @@ This particular variant is optimized for use with macOS, however, it's also OS a
 
 The base layer uses Engram's layout to distribute the alphas and punctuation, with the latter found in the center columns. The modifier layout is mostly my own:
 - One Command key, on the leftmost home-row position. This is inspired by the HHKB placement of Ctrl here.
-- Ctrl and Opt are found in the bottom-left corner only; on the right, modifiers come from the one-shot keys on Raise and Extend.
+- Ctrl and Opt are found in the bottom-left corner only; on the right, modifiers come from the one-shot keys on Raise.
 - The bottom-right corner holds Compose (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Caps: one tap toggles zCaps Word, two taps Caps Lock, which also lights the LEDs white. While Caps Lock is on, one tap turns it off. After Leader, x, c it is the xcase delimiter Caps Lock instead, which toggles Caps Lock at each space.
 
 The thumbs take on several critical features: the left thumb is responsible for Tab, Backspace, Enter, and triggering the Lower layer; the right thumb has the Spacebar plus the Raise and Extend layer keys.
@@ -58,7 +58,7 @@ This is the navigation layer; it also holds the one-shot modifiers and editing k
 - Backspace is Delete, and with Shift it deletes the word after the cursor.
 - B, Y, O, U map to Undo, Cut, Copy, and Paste, the same order as Z, X, C, V on QWERTY. Shift+Undo is Redo (Cmd+Shift+Z on macOS, Ctrl+Shift+Z elsewhere).
 - J and K select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
-- R, M, F outdent, comment out, and indent the current line or selection: Cmd+[, Cmd+/, and Cmd+] on macOS, Ctrl+[, Ctrl+/, and Ctrl+] elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
+- R and M outdent and indent the current line or selection, and P comments it out: Cmd+[, Cmd+], and Cmd+/ on macOS, Ctrl+[, Ctrl+], and Ctrl+/ elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
 - A is the app switcher (Cmd+Tab), using [Dave Thompson's Switcher module](https://github.com/dave-thompson/qmk-modules/tree/main/switcher): each tap moves to the next app, the arrows move through the switcher too, and letting go of Raise opens the highlighted app.
 
 ## Extend
@@ -69,12 +69,7 @@ This layer holds the F-keys, plus volume and the Print Screen functions.
 
 - Print Screen, Scroll Lock, and Pause/Break (Y, O, U) map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
 - X, J, K map to mute, volume down, and volume up, respectively.
-- The one-shot modifiers sit on the home row as on Raise, plus a one-shot Hyper on A.
-- Backspace maps to Delete here too, but Shift doesn't change it, so Extend+Shift+Backspace is a real Shift+Delete for Windows and Linux.
-- B locks Lower or Raise, using my [Gorilla Layers module](https://github.com/ohshitgorillas/qmk-gorilla-layers). Extend+B, then tap Lower or Raise, and that layer stays on. While it's locked, holding its key shows the base layer, so Extend+B, Lower, H, Lower+H types `4h`. Extend+B again unlocks. With Raise locked, holding Extend gives Extend+Raise, as holding both does, and a tap of Raise opens the app highlighted in the app switcher. It uses no timing either: the lock waits for the next key, however long that takes.
+- A is a one-shot Hyper, for my go-to-app shortcuts. For any other modifier with an Extend key, take the one-shot from Raise first, then hold Extend.
+- B locks Lower or Raise, using my [Gorilla Layers module](https://github.com/ohshitgorillas/qmk-gorilla-layers). Extend+B, then tap Lower or Raise, and that layer stays on. While it's locked, holding its key shows the base layer, so Extend+B, Lower, H, Lower+H types `4h`. Extend+B again unlocks. With Raise locked, holding Extend still gives Extend, and a tap of Raise opens the app highlighted in the app switcher. It uses no timing either: the lock waits for the next key, however long that takes.
 
-Extend+Raise with either Print Screen, Scroll Lock, or Pause/Break bypasses the macOS screenshot functions and sends the original keycode.
-
-Holding Extend and Raise together keeps the one-shot Hyper on A:
-
-![Engram Extend+Raise layer](engram-extend-raise.png)
+Holding Raise as well as Extend makes Print Screen, Scroll Lock, and Pause/Break bypass the macOS screenshot functions and send the original keycode.

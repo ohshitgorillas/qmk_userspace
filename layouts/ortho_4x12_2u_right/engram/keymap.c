@@ -11,6 +11,7 @@
  */
 
 
+#include "quantum_keycodes.h"
 #include QMK_KEYBOARD_H
 
 #include "ohshitgorillas.h"
@@ -21,11 +22,16 @@
 
 enum layers {
     BASE,
-    LOWER,         // numbers and symbols
-    RAISE,         // navigation
-    EXTEND,        // function keys
-    EXTEND_RAISE,  // Extend and Raise held together
+    LOWER,   // numbers and symbols
+    RAISE,   // navigation
+    EXTEND,  // function keys
 };
+
+// Raise's code editor keys: Cmd+[, Cmd+] and Cmd+/ on macOS, Ctrl elsewhere
+// (OSG_OS_SWAP_CTL_GUI, config.h)
+#define OUTDENT LCMD(KC_LBRC)
+#define INDENT  LCMD(KC_RBRC)
+#define COMMENT LCMD(KC_SLSH)
 
 enum tap_dances {
     TD_CAPS,  // 1 tap: Caps Word, 2 taps: Caps Lock
@@ -34,52 +40,36 @@ enum tap_dances {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT_ortho_4x12_2u_right(
         // base layer
-        KC_ESC,  KC_B,    KC_Y,   KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L, KC_D,      KC_W,       KC_V,    KC_Z,
-        KC_LCMD, KC_C,    KC_I,   KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H, KC_T,      KC_S,       KC_N,    KC_Q,
-        KC_LSFT, KC_G,    KC_X,   KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R, KC_M,      KC_F,       KC_P,    KC_RSFT,
-        KC_LCTL, KC_LOPT, KC_TAB, MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,            MO(RAISE), MO(EXTEND), KC_NUBS, TD(TD_CAPS)
+        KC_ESC,  KC_B,    KC_Y,    KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L,    KC_D,      KC_W,       KC_V,    KC_Z,
+        KC_LCMD, KC_C,    KC_I,    KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H,    KC_T,      KC_S,       KC_N,    KC_Q,
+        KC_LSFT, KC_G,    KC_X,    KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R,    KC_M,      KC_F,       KC_P,    KC_RSFT,
+        KC_LCTL, KC_LOPT, KC_TAB,  MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,           MO(RAISE), MO(EXTEND), KC_NUBS, TD(TD_CAPS)
     ),
 
     [LOWER] = LAYOUT_ortho_4x12_2u_right(
         // numbers and symbols
-        _______, KC_AMPR, KC_DLR,  KC_LCBR, KC_RCBR, KC_CIRC, KC_GRV,  KC_7, KC_8, KC_9,    KC_BSLS, KC_PIPE,
-        _______, KC_EQL,  KC_ASTR, KC_LBRC, KC_RBRC, _______, _______, KC_4, KC_5, KC_6,    KC_SLSH, KC_TILD,
-        _______, KC_AT,   KC_HASH, KC_LT,   KC_GT,   _______, KC_PLUS, KC_1, KC_2, KC_3,    KC_PERC, _______,
-        _______, _______, _______, _______, _______, _______, _______,           KC_0, _______, QK_LEAD, _______
+        _______, KC_AMPR, KC_DLR,  KC_LCBR,   KC_RCBR, KC_CIRC, KC_GRV,  KC_7,    KC_8,      KC_9,       KC_BSLS, KC_PIPE,
+        _______, KC_EQL,  KC_ASTR, KC_LBRC,   KC_RBRC, _______, _______, KC_4,    KC_5,      KC_6,       KC_SLSH, KC_TILD,
+        _______, KC_AT,   KC_HASH, KC_LT,     KC_GT,   _______, KC_PLUS, KC_1,    KC_2,      KC_3,       KC_PERC, _______,
+        _______, _______, _______, _______,   _______, _______, _______,          KC_0,      _______,    QK_LEAD, _______
     ),
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
         // navigation and editing
-        _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
-        _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, LCMD(KC_LBRC), LCMD(KC_SLSH), LCMD(KC_RBRC), XXXXXXX, _______,
-        _______, _______, _______, _______, KC_DEL,  _______, _______,          _______, _______, _______, _______
+        _______, KC_UNDO, KC_CUT,  KC_COPY,   KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,     KC_END,     KC_PGUP, XXXXXXX,
+        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,    SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN,   KC_RGHT,    KC_PGDN, XXXXXXX,
+        _______, XXXXXXX, XXXXXXX, SELLINE,   SELWORD, XXXXXXX, XXXXXXX, OUTDENT, INDENT,    XXXXXXX,    COMMENT, _______,
+        _______, _______, _______, _______,   KC_DEL,  _______, _______,          _______,   _______,    _______, _______
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
         // miscellaneous functions
-        _______, GL_LOCK, KC_PSCR, KC_SCRL, KC_PAUS,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  CM_HYPR,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
-        _______, XXXXXXX, KC_MUTE, KC_VOLD, KC_VOLU,       XXXXXXX, XXXXXXX, KC_F9, KC_F10,  KC_F11,  KC_F12,  _______,
-        _______, _______, _______, _______, KC_DEL,        _______, _______,            _______, _______, _______, _______
-    ),
-
-    [EXTEND_RAISE] = LAYOUT_ortho_4x12_2u_right(
-        // even more miscellaneous functions
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, _______, _______, _______,          _______, _______, _______, _______
+        _______, GL_LOCK, KC_PSCR, KC_SCRL,   KC_PAUS, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,     KC_F3,      KC_F4,   XXXXXXX,
+        _______, XXXXXXX, XXXXXXX, XXXXXXX,   CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,     KC_F7,      KC_F8,   XXXXXXX,
+        _______, XXXXXXX, KC_MUTE, KC_VOLD,   KC_VOLU, XXXXXXX, XXXXXXX, KC_F9,   KC_F10,    KC_F11,     KC_F12,  _______,
+        _______, _______, _______, _______,   _______, _______, _______,          _______,   _______,    _______, _______
     ),
 };
-
-
-// This is what makes Raise + Extend turn on EXTEND_RAISE: QMK calls this
-// function every time a layer goes on or off, and update_tri_layer_state
-// switches the third layer on while the first two are both on.
-layer_state_t layer_state_set_user(layer_state_t state) {
-    return update_tri_layer_state(state, RAISE, EXTEND, EXTEND_RAISE);
-}
 
 
 // The bottom-right corner: one tap toggles Caps Word, two taps Caps Lock.
@@ -140,8 +130,8 @@ SWITCHER_SECONDARY_KEYS(
 // Extend+B locks Lower or Raise, whichever key is tapped next. Extend can't be
 // locked: tapping it while the lock waits is passed over. While a layer is
 // locked, holding its key shows the base layer: Extend+B, Lower, H, Lower+H
-// types 4h. Extend+B again unlocks. With Raise locked, Extend gives
-// Extend+Raise, whose B is Extend's.
+// types 4h. Extend+B again unlocks. With Raise locked, Extend still gives
+// Extend, which sits above Raise.
 bool is_gorilla_lockable(uint8_t layer) {
     return layer == LOWER || layer == RAISE;
 }
@@ -161,8 +151,7 @@ uint8_t get_callum_mods(uint16_t keycode) {
 
 // Shift makes Backspace and Raise's Delete take a whole word: Opt+Backspace and
 // Opt+Delete on macOS, Ctrl on any other host. Shift itself is not sent. With
-// Ctrl, Opt or Cmd also held the key goes out as it is, and so does Extend's
-// Delete, which is how to type Shift+Delete.
+// Ctrl, Opt or Cmd also held the key goes out as it is.
 static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
     static uint16_t word_delete = KC_NO;  // what the held key sent
 
@@ -176,7 +165,7 @@ static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
     }
 
     const uint8_t mods = get_mods();
-    if (!(mods & MOD_MASK_SHIFT) || (mods & ~MOD_MASK_SHIFT) || IS_LAYER_ON(EXTEND)) {
+    if (!(mods & MOD_MASK_SHIFT) || (mods & ~MOD_MASK_SHIFT)) {
         return true;
     }
     word_delete = host_is_apple() ? LOPT(keycode) : LCTL(keycode);
@@ -237,13 +226,13 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
 
         // On macOS these are the screenshot shortcuts Cmd+Shift+3, 4 and 5:
         // whole screen, selection, toolbar. Any other host gets the keys, and
-        // so does macOS while Extend is held with Raise, for a VM or a remote
-        // session. Only the press is taken: a release always goes through, so
-        // a real key is still released if a layer key comes up first.
+        // so does macOS while Raise is held too, for a VM or a remote session.
+        // Only the press is taken: a release always goes through, so a real
+        // key is still released if a layer key comes up first.
         case KC_PSCR:
         case KC_SCRL:
         case KC_PAUS:
-            if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(EXTEND_RAISE)) {
+            if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(RAISE)) {
                 return true;
             }
             tap_code16(keycode == KC_PSCR ? LSG(KC_3) : keycode == KC_SCRL ? LSG(KC_4) : LSG(KC_5));
