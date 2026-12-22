@@ -33,10 +33,7 @@ enum tap_dances {
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT_ortho_4x12_2u_right(
-        /* Engram 2.0. No home row mods: the mods are the keys on the edges.
-        The six keys in the middle have Engram's Shift pairs, not the US
-        ones: '( ") ,; .: -_ ?! (see custom_shift_keys)
-        */
+        // base layer
         KC_ESC,  KC_B,    KC_Y,   KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L, KC_D,      KC_W,       KC_V,    KC_Z,
         KC_LCMD, KC_C,    KC_I,   KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H, KC_T,      KC_S,       KC_N,    KC_Q,
         KC_LSFT, KC_G,    KC_X,   KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R, KC_M,      KC_F,       KC_P,    KC_RSFT,
@@ -44,8 +41,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [LOWER] = LAYOUT_ortho_4x12_2u_right(
-        // numbers and symbols; , . and - come through from the base layer, and
-        // Compose is Leader
+        // numbers and symbols
         _______, KC_AMPR, KC_DLR,  KC_LCBR, KC_RCBR, KC_CIRC, KC_GRV,  KC_7, KC_8, KC_9,    KC_BSLS, KC_PIPE,
         _______, KC_EQL,  KC_ASTR, KC_LBRC, KC_RBRC, _______, _______, KC_4, KC_5, KC_6,    KC_SLSH, KC_TILD,
         _______, KC_AT,   KC_HASH, KC_LT,   KC_GT,   _______, KC_PLUS, KC_1, KC_2, KC_3,    KC_PERC, _______,
@@ -53,28 +49,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
-        /* navigation, one-shot Cmd Ctrl Shift Opt on the home row from the
-        Cmd key to E (the callum_mods module, keymap.json), Cut Copy Paste on Y O U, select
-        line and select word on J and K (the select_word module, keymap.json),
-        Backspace deletes a word, and outdent, comment out and indent on R M F:
-        Cmd+[ Cmd+/ Cmd+], which the Ctrl/GUI swap turns into Ctrl+[ / ] on a
-        host that is not macOS. A is the app switcher (the switcher module,
-        keymap.json): each tap moves to the next app, the arrows move too, and
-        letting go of Raise opens the one highlighted
-        */
+        // navigation and editing
         _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
         _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, LCMD(KC_LBRC), LCMD(KC_SLSH), LCMD(KC_RBRC), XXXXXXX, _______,
-        _______, _______, _______, _______, LOPT(KC_BSPC), _______, _______,        _______, _______, _______, _______
+        _______, _______, _______, _______, KC_DEL,  _______, _______,          _______, _______, _______, _______
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
-        /* function keys, the one-shot mods as on Raise and a one-shot Hyper on
-        A, volume, Backspace is Delete, and Print Screen, Scroll Lock and Pause on Y O U, which
-        on macOS are the screenshot shortcuts (see process_record_keymap).
-        B locks Lower or Raise, whichever key is tapped next, and unlocks it
-        (the gorilla_layers module, keymap.json; see is_gorilla_lockable)
-        */
+        // miscellaneous functions
         _______, GL_LOCK, KC_PSCR, KC_SCRL, KC_PAUS,       XXXXXXX, XXXXXXX, KC_F1, KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  CM_HYPR,       XXXXXXX, XXXXXXX, KC_F5, KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
         _______, XXXXXXX, KC_MUTE, KC_VOLD, KC_VOLU,       XXXXXXX, XXXXXXX, KC_F9, KC_F10,  KC_F11,  KC_F12,  _______,
@@ -82,12 +65,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [EXTEND_RAISE] = LAYOUT_ortho_4x12_2u_right(
-        // Extend and Raise together, in either order: Backspace changes, and
-        // Y O U are the real Print Screen, Scroll Lock and Pause on macOS
-        _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, LOPT(KC_DEL), _______, _______,              _______, _______, _______, _______
+        // even more miscellaneous functions
+        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______, _______, _______,          _______, _______, _______, _______
     ),
 };
 
@@ -177,8 +159,35 @@ uint8_t get_callum_mods(uint16_t keycode) {
     return mods;
 }
 
+// Shift makes Backspace and Raise's Delete take a whole word: Opt+Backspace and
+// Opt+Delete on macOS, Ctrl on any other host. Shift itself is not sent. With
+// Ctrl, Opt or Cmd also held the key goes out as it is, and so does Extend's
+// Delete, which is how to type Shift+Delete.
+static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
+    static uint16_t word_delete = KC_NO;  // what the held key sent
+
+    if (!record->event.pressed) {
+        if (word_delete == KC_NO) {
+            return true;
+        }
+        unregister_code16(word_delete);
+        word_delete = KC_NO;
+        return false;
+    }
+
+    const uint8_t mods = get_mods();
+    if (!(mods & MOD_MASK_SHIFT) || (mods & ~MOD_MASK_SHIFT) || IS_LAYER_ON(EXTEND)) {
+        return true;
+    }
+    word_delete = host_is_apple() ? LOPT(keycode) : LCTL(keycode);
+    unregister_mods(MOD_MASK_SHIFT);
+    register_code16(word_delete);
+    set_mods(mods);  // Shift is still held for the next key
+    return false;
+}
+
+
 // The following function handles OS awareness.
-// - Raise+Bksp and Extend+Raise+Bksp use Opt on macOS and Ctrl otherwise
 // - QMK's built in undo, cut, copy, and paste keycodes don't work on macOS
 //   and need to be converted to Cmd+Z,X,C,V respectively
 // - PrtSc, ScrLk, and Pause convert to macOS screenshot functions
@@ -204,21 +213,9 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
             return !caps_to_leader;
         }
 
-        // Raise+Backspace and Extend+Raise+Backspace delete a word. The
-        // layers write them as Opt+Backspace and Opt+Delete, which is right
-        // for macOS. Any other host wants Ctrl in place of Opt. Only those two
-        // keys match here: Backspace with the Opt/Alt key held is untouched.
-        case LOPT(KC_BSPC):
-        case LOPT(KC_DEL):
-            if (host_is_apple()) {
-                return true;
-            }
-            if (record->event.pressed) {
-                register_code16(LCTL(QK_MODS_GET_BASIC_KEYCODE(keycode)));
-            } else {
-                unregister_code16(LCTL(QK_MODS_GET_BASIC_KEYCODE(keycode)));
-            }
-            return false;
+        case KC_BSPC:
+        case KC_DEL:
+            return process_word_delete(keycode, record);
 
         // Undo, Cut, Copy and Paste: hosts ignore the HID keys, so send the
         // shortcuts, Cmd+Z X C V on macOS and Ctrl+Z X C V on any other host.
