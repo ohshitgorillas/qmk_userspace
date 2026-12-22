@@ -73,13 +73,16 @@ def build(home, kb, km):
     shutil.rmtree(snap, ignore_errors=True)
     shutil.copytree(src, snap)
 
-    rel = f".build/obj_{name}/src"
+    # The generated src/ as a path of its own, not the tail of a longer one such
+    # as the object path .build/obj_<name>/.build/obj_<name>/src/foo.o.
+    gen = re.compile(rf"(?<!/)(?:{re.escape(str(src))}|{re.escape(f'.build/obj_{name}/src')})(?=/|\"|$)")
     entries = []
     for e in json.loads((home / "compile_commands.json").read_text()):
         args = e.get("arguments")
         if args is None:
             sys.exit(f"{kb}:{km}: expected 'arguments' in compile_commands.json entries")
-        e["arguments"] = [a.replace(str(src), str(snap)).replace(rel, str(snap)) for a in args]
+        e["arguments"] = [gen.sub(str(snap), a) for a in args]
+        e["file"] = gen.sub(str(snap), e["file"])
         entries.append(e)
 
     intro = next((e for e in entries if e["file"].endswith("quantum/keymap_introspection.c")), None)
