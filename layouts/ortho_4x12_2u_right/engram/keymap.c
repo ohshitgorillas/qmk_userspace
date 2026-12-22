@@ -156,8 +156,28 @@ uint8_t get_callum_mods(uint16_t keycode) {
 // - QMK's built in undo, cut, copy, and paste keycodes don't work on macOS
 //   and need to be converted to Cmd+Z,X,C,V respectively
 // - PrtSc, ScrLk, and Pause convert to macOS screenshot functions
+// The leader's sequence so far (quantum/leader.c)
+extern uint16_t leader_sequence[];
+extern uint8_t  leader_sequence_size;
+
 bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
+        // Leader, x, c, Caps: the leader would store the tap dance, which it
+        // drops as a layer key, so give it Caps Lock in its place. xcase then
+        // toggles Caps Lock for each space. The release is taken too, so the
+        // tap dance never sees the key.
+        case TD(TD_CAPS): {
+            static bool caps_to_leader = false;
+            if (record->event.pressed) {
+                caps_to_leader = leader_sequence_active() && leader_sequence_size >= 2 &&
+                                 leader_sequence[0] == KC_X && leader_sequence[1] == KC_C;
+                if (caps_to_leader && !leader_sequence_add(KC_CAPS)) {
+                    leader_end();  // sequence full: end it, as the leader does
+                }
+            }
+            return !caps_to_leader;
+        }
+
         // Raise+Backspace and Extend+Raise+Backspace delete a word. The
         // layers write them as Opt+Backspace and Opt+Delete, which is right
         // for macOS. Any other host wants Ctrl in place of Opt. Only those two

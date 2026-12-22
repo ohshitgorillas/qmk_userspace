@@ -23,14 +23,9 @@ This particular variant is optimized for use with macOS, however, it's also OS a
 The base layer uses Engram's layout to distribute the alphas and punctuation, with the latter found in the center columns. The modifier layout is mostly my own:
 - One Command key, on the leftmost home-row position. This is inspired by the HHKB placement of Ctrl here.
 - Ctrl and Opt are found in the bottom-left corner only; on the right, modifiers come from the one-shot keys on Raise and Extend.
-- Both Shifts are plain Shift.
-- The bottom-right corner holds Compose (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Caps: one tap toggles Caps Word, two taps Caps Lock, which also lights the LEDs white. While Caps Lock is on, one tap turns it off.
+- The bottom-right corner holds Compose (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Caps: one tap toggles zCaps Word, two taps Caps Lock, which also lights the LEDs white. While Caps Lock is on, one tap turns it off. After Leader, x, c it is the xcase delimiter Caps Lock instead, which toggles Caps Lock at each space.
 
 The thumbs take on several critical features: the left thumb is responsible for Tab, Backspace, Enter, and triggering the Lower layer; the right thumb has the Spacebar plus the Raise and Extend layer keys.
-
-### OS Awareness
-
-The keymap is written with macOS mods in mind. On any host that is not macOS or iOS, Cmd becomes Ctrl and Ctrl becomes Win (Opt and Alt already share a keycode) throughout all layers. Each diagram shows the macOS key on top and the other hosts' key below it. Front labels say when a key works only on macOS (macOS), is a one-shot modifier (1-shot) or beeps (beeps); ×2 and ×3 mean a double or triple tap; the red key is the layer key being held; a gray legend passes through from the base layer.
 
 
 ## Lower
