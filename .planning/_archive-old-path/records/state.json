@@ -1,0 +1,20 @@
+{
+  "layout": 1,
+  "cycleOpen": true,
+  "cursor": {
+    "phase": 1,
+    "status": "ready to plan",
+    "next": "/cad-context 1",
+    "updated": "2026-11-16"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "name": "Build and docs upkeep",
+      "description": "Every board the owner uses builds from qmk.json and has a current README",
+      "status": "unplanned",
+      "plans": []
+    }
+  ],
+  "requirements": []
+}
