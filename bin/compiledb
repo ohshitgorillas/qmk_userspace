@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Build one clangd compile database that covers every keymap in this userspace.
+
+`qmk compile --compiledb` writes a database for one build only, and its clean
+deletes the generated headers (default_keyboard.h, info_config.h, ...) of every
+other build under the firmware's .build/. So this builds each target in turn,
+copies its generated src/ to .cache/compiledb/<target>/src, points that
+target's commands at the copy, and adds an entry for its keymap.c, which QMK
+never compiles on its own (quantum/keymap_introspection.c includes it). The
+merged database goes to .cache/compiledb/compile_commands.json, which .clangd
+names, so a later `qmk compile --compiledb` does not replace it.
+
+    bin/compiledb           build every target and write the database
+    bin/compiledb --check   run clangd --check on every keymap.c it covers
+
+Run it again after changing a keymap.json, a rules.mk or the firmware checkout.
+"""
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+# One build per keymap. A keymap shared by several boards is indexed as the
+# board listed here: the 60% layout as the Bastion60, the only one of its
+# boards with RGB underglow, so less of the keymap reads as inactive code.
+TARGETS = [
+    ("planck/rev7", "qwerty"),
+    ("planck/rev7", "engram"),
+    ("cannonkeys/bastion60", "ohshitgorillas"),
+    ("cipulot/ec_60x", "ohshitgorillas"),
+    ("cipulot/ec_60x", "hhkb"),
+    ("cipulot/ec_tkl_x", "ohshitgorillas"),
+    ("neo/neo60", "ohshitgorillas"),
+]
+
+USERSPACE = Path(__file__).resolve().parent.parent
+OUT = USERSPACE / ".cache" / "compiledb"
+DB = OUT / "compile_commands.json"
+DIAGNOSTIC = re.compile(r"^E\[[^\]]*\] \[[^\]]+\] Line \d+:")
+
+
+def qmk_home():
+    out = subprocess.run(["qmk", "config", "-ro", "user.qmk_home"],
+                         capture_output=True, text=True, check=True).stdout
+    home = Path(out.strip().split("=", 1)[1]).expanduser()
+    if not home.is_absolute():
+        sys.exit(f"user.qmk_home is the relative path '{home}'; set it to an absolute path")
+    return home
+
+
+def define(args, name):
+    for a in args:
+        if a.startswith(f"-D{name}="):
+            return a.split("=", 1)[1].strip('"')
+    return None
+
+
+def build(home, kb, km):
+    name = f"{kb.replace('/', '_')}_{km}"
+    print(f"building {kb}:{km}", flush=True)
+    log = OUT / f"{name}.log"
+    with open(log, "w") as f:
+        r = subprocess.run(["nice", "-n", "10", "qmk", "compile", "--compiledb", "-kb", kb, "-km", km],
+                           cwd=USERSPACE, stdout=f, stderr=subprocess.STDOUT)
+    if r.returncode:
+        sys.exit(f"{kb}:{km} failed to build; see {log}")
+
+    src = home / ".build" / f"obj_{name}" / "src"
+    snap = OUT / name / "src"
+    shutil.rmtree(snap, ignore_errors=True)
+    shutil.copytree(src, snap)
+
+    rel = f".build/obj_{name}/src"
+    entries = []
+    for e in json.loads((home / "compile_commands.json").read_text()):
+        args = e.get("arguments")
+        if args is None:
+            sys.exit(f"{kb}:{km}: expected 'arguments' in compile_commands.json entries")
+        e["arguments"] = [a.replace(str(src), str(snap)).replace(rel, str(snap)) for a in args]
+        entries.append(e)
+
+    intro = next((e for e in entries if e["file"].endswith("quantum/keymap_introspection.c")), None)
+    if intro is None:
+        sys.exit(f"{kb}:{km}: no keymap_introspection.c entry to take the keymap's flags from")
+    keymap = define(intro["arguments"], "OTHER_KEYMAP_C") or define(intro["arguments"], "KEYMAP_C")
+    if not keymap or not Path(keymap).is_absolute() or not Path(keymap).exists():
+        sys.exit(f"{kb}:{km}: cannot find the keymap.c this build includes (got {keymap!r})")
+    args = [keymap if a == intro["file"] else a for a in intro["arguments"]]
+    args = [a for a in args if a not in ("-o", "-MF") and not a.endswith((".o", ".td"))]
+    return Path(keymap), [{"directory": intro["directory"], "file": keymap, "arguments": args}] + entries
+
+
+def generate():
+    home = qmk_home()
+    OUT.mkdir(parents=True, exist_ok=True)
+    merged, seen, keymaps = [], set(), {}
+    for kb, km in TARGETS:
+        keymap, entries = build(home, kb, km)
+        keymaps[keymap] = f"{kb}:{km}"
+        for e in entries:
+            key = str(Path(e["directory"], e["file"]).resolve())
+            if key not in seen:
+                seen.add(key)
+                merged.append(e)
+    DB.write_text(json.dumps(merged, indent=1))
+    print(f"wrote {DB} ({len(merged)} entries)")
+    for k, t in sorted(keymaps.items()):
+        print(f"  {k.relative_to(USERSPACE)}  as {t}")
+    missing = [p for p in USERSPACE.glob("**/keymap.c")
+               if ".cache" not in p.parts and p.resolve() not in keymaps and "default" not in p.parts]
+    for p in missing:
+        print(f"  not covered: {p.relative_to(USERSPACE)} (add its board to TARGETS)")
+
+
+def check():
+    if not DB.exists():
+        sys.exit(f"no {DB}; run bin/compiledb first")
+    keymaps = sorted({e["file"] for e in json.loads(DB.read_text()) if e["file"].endswith("/keymap.c")})
+    failed = 0
+    for k in keymaps:
+        out = subprocess.run(["clangd", f"--check={k}"], cwd=USERSPACE,
+                             capture_output=True, text=True).stderr
+        diags = [l for l in out.splitlines() if DIAGNOSTIC.match(l)]
+        print(f"{'FAIL' if diags else 'ok  '}  {Path(k).relative_to(USERSPACE)}")
+        for d in diags:
+            print(f"      {d.split('] ', 1)[1]}")
+        failed += bool(diags)
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    check() if sys.argv[1:] == ["--check"] else generate()
