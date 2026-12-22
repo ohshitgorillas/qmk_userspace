@@ -1,5 +1,6 @@
 {
     "modules": [
+        "dave-thompson/switcher",
         "ohshitgorillas/xcase",
         "ohshitgorillas/spongemock",
         "ohshitgorillas/callum_mods",

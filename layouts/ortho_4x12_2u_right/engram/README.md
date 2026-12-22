@@ -50,6 +50,7 @@ This is the navigation layer; it also holds the one-shot modifiers and editing k
 - B, Y, O, U map to Undo, Cut, Copy, and Paste, the same order as Z, X, C, V on QWERTY. Shift+Undo is Redo (Cmd+Shift+Z on macOS, Ctrl+Shift+Z elsewhere).
 - J and K select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
 - R, M, F outdent, comment out, and indent the current line or selection: Cmd+[, Cmd+/, and Cmd+] on macOS, Ctrl+[, Ctrl+/, and Ctrl+] elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
+- A is the app switcher (Cmd+Tab), using [Dave Thompson's Switcher module](https://github.com/dave-thompson/qmk-modules/tree/main/switcher): each tap moves to the next app, the arrows move through the switcher too, and letting go of Raise opens the highlighted app.
 
 ## Extend
 

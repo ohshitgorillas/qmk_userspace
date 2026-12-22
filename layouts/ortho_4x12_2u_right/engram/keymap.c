@@ -15,6 +15,7 @@
 
 #include "ohshitgorillas.h"
 #include "callum_mods.h"
+#include "switcher.h"
 
 
 enum layers {
@@ -56,10 +57,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         line and select word on J and K (the select_word module, keymap.json),
         Backspace deletes a word, and outdent, comment out and indent on R M F:
         Cmd+[ Cmd+/ Cmd+], which the Ctrl/GUI swap turns into Ctrl+[ / ] on a
-        host that is not macOS
+        host that is not macOS. A is the app switcher (the switcher module,
+        keymap.json): each tap moves to the next app, the arrows move too, and
+        letting go of Raise opens the one highlighted
         */
         _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
+        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, XXXXXXX,
         _______, XXXXXXX, XXXXXXX, SELLINE, SELWORD, XXXXXXX, XXXXXXX, LCMD(KC_LBRC), LCMD(KC_SLSH), LCMD(KC_RBRC), XXXXXXX, _______,
         _______, _______, _______, _______, LOPT(KC_BSPC), _______, _______,        _______, _______, _______, _______
     ),
@@ -137,6 +140,16 @@ const custom_shift_key_t custom_shift_keys[] = {
     {KC_DOT,  KC_COLN},  // . :
     {KC_QUES, KC_EXLM},  // ? !
 };
+
+
+// While the app switcher is open, the Raise arrows move through it instead of
+// opening the highlighted app (SWITCHER_ENABLE_SECONDARY_KEYS, config.h)
+SWITCHER_SECONDARY_KEYS(
+    {KC_LEFT,  KC_LEFT},
+    {KC_RIGHT, KC_RIGHT},
+    {KC_UP,    KC_UP},
+    {KC_DOWN,  KC_DOWN},
+);
 
 
 // The one-shot mods swap Ctrl and GUI on a host that is not macOS, as the
