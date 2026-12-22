@@ -21,8 +21,8 @@
 
 enum layers {
     BASE,
-    LOWER,     // numbers and symbols
-    RAISE,     // navigation
+    LOWER,         // numbers and symbols
+    RAISE,         // navigation
     EXTEND,        // function keys
     EXTEND_RAISE,  // Extend and Raise held together
 };
