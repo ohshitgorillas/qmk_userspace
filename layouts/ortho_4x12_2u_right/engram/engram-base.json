@@ -91,13 +91,13 @@
     "Tab",
     "Enter",
     "Bksp",
-    "Lower",
+    "Num",
     {
       "w": 2
     },
     "",
-    "Raise",
-    "Extend",
+    "Nav",
+    "Fn",
     {
       "a": 7
     },

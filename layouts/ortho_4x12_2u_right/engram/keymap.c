@@ -5,7 +5,7 @@
  *
  * Features:
  * - A 2U spacebar offset 1U to the right of center.
- * - Enter, Backspace and Lower under the left thumb.
+ * - Enter, Backspace and Num under the left thumb.
  * - For non-Apple operating systems, Cmd → Ctrl and Ctrl → Win
  * - Uses RGB underglow as a Caps Lock and Caps Message indicator.
  */
@@ -23,12 +23,12 @@
 
 enum layers {
     BASE,
-    LOWER,   // numbers and symbols
-    RAISE,   // navigation
-    EXTEND,  // function keys
+    NUM,  // numbers and symbols
+    NAV,  // navigation
+    FN,   // function keys
 };
 
-// Raise's code editor keys: Cmd+[, Cmd+] and Cmd+/ on macOS, Ctrl elsewhere
+// Nav's code editor keys: Cmd+[, Cmd+] and Cmd+/ on macOS, Ctrl elsewhere
 // (OSG_OS_SWAP_CTL_GUI, config.h)
 #define OUTDENT LCMD(KC_LBRC)
 #define INDENT  LCMD(KC_RBRC)
@@ -51,10 +51,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,  KC_B,    KC_Y,    KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L,    KC_D,      KC_W,       KC_V,    KC_Z,
         KC_LCMD, KC_C,    KC_I,    KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H,    KC_T,      KC_S,       KC_N,    KC_Q,
         KC_LSFT, KC_G,    KC_X,    KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R,    KC_M,      KC_F,       KC_P,    KC_RSFT,
-        KC_LCTL, KC_LOPT, KC_TAB,  KC_ENT,    KC_BSPC, MO(LOWER), KC_SPC,            MO(RAISE), MO(EXTEND), KC_NUBS, TD(TD_CAPS)
+        KC_LCTL, KC_LOPT, KC_TAB,  MO(NUM),   KC_BSPC, KC_ENT,  KC_SPC,               MO(NAV),   MO(FN),     KC_NUBS, TD(TD_CAPS)
     ),
 
-    [LOWER] = LAYOUT_ortho_4x12_2u_right(
+    [NUM] = LAYOUT_ortho_4x12_2u_right(
         // numbers and symbols
         _______, KC_AMPR, KC_DLR,  KC_LCBR,   KC_RCBR, KC_CIRC, KC_GRV,  KC_7,    KC_8,      KC_9,       KC_BSLS, KC_PIPE,
         _______, KC_EQL,  KC_ASTR, KC_LBRC,   KC_RBRC, _______, _______, KC_4,    KC_5,      KC_6,       KC_SLSH, KC_TILD,
@@ -62,7 +62,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, _______,   _______, _______, _______,              KC_0,      _______,    QK_LEAD, GL_LOCK
     ),
 
-    [RAISE] = LAYOUT_ortho_4x12_2u_right(
+    [NAV] = LAYOUT_ortho_4x12_2u_right(
         // navigation and editing
         _______, KC_UNDO, KC_CUT,  KC_COPY,   KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,     KC_END,     KC_PGUP, SELLINE,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,    SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN,   KC_RGHT,    KC_PGDN, SELWORD,
@@ -70,7 +70,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, _______,   KC_DEL,  _______, _______,              _______,   _______,    _______, GL_LOCK
     ),
 
-    [EXTEND] = LAYOUT_ortho_4x12_2u_right(
+    [FN] = LAYOUT_ortho_4x12_2u_right(
         // miscellaneous functions
         _______, KC_EJCT, KC_MUTE, KC_VOLD,   KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,     KC_F3,      KC_F4,   XXXXXXX,
         _______, KC_PSCR, KC_SCRL, KC_PAUS,   CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,     KC_F7,      KC_F8,   XXXXXXX,
@@ -129,7 +129,7 @@ const custom_shift_key_t custom_shift_keys[] = {
 };
 
 
-// While the app switcher is open, the Raise arrows move through it instead of
+// While the app switcher is open, the Nav arrows move through it instead of
 // opening the highlighted app (SWITCHER_ENABLE_SECONDARY_KEYS, config.h)
 SWITCHER_SECONDARY_KEYS(
     {KC_LEFT,  KC_LEFT},
@@ -139,14 +139,13 @@ SWITCHER_SECONDARY_KEYS(
 );
 
 
-// Caps on Lower or Raise locks that layer: hold Lower, tap Caps, and Lower stays
-// on. While a layer is locked, holding its key shows the base layer, Caps
-// included: Lower+Caps, H, Lower+H types 4h. Caps again unlocks. Extend can't
-// be locked: GL_LOCK passes over it, so Raise+Extend+Caps locks Raise, and
-// Extend+Caps unlocks. With Raise locked, Extend still gives Extend, which
-// sits above Raise.
+// Caps on Num or Nav locks that layer: hold Num, tap Caps, and Num stays on.
+// While a layer is locked, holding its key shows the base layer, Caps
+// included: Num+Caps, H, Num+H types 4h. Caps again unlocks. Fn can't be
+// locked: GL_LOCK passes over it, so Nav+Fn+Caps locks Nav, and Fn+Caps
+// unlocks. With Nav locked, Fn still gives Fn, which sits above Nav.
 bool is_gorilla_excluded(uint8_t layer) {
-    return layer != LOWER && layer != RAISE;
+    return layer != NUM && layer != NAV;
 }
 
 
@@ -163,7 +162,7 @@ uint8_t get_callum_mods(uint16_t keycode) {
 }
 
 
-// Shift makes Backspace and Raise's Delete take a whole word: Opt+Backspace and
+// Shift makes Backspace and Nav's Delete take a whole word: Opt+Backspace and
 // Opt+Delete on macOS, Ctrl on any other host. Shift itself is not sent. With
 // Ctrl, Opt or Cmd also held the key goes out as it is.
 static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
@@ -190,7 +189,7 @@ static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
     return false;
 }
 
-// Raise+J is the next tab, and Shift makes it the previous one. On macOS that
+// Nav+J is the next tab, and Shift makes it the previous one. On macOS that
 // is Cmd+Shift+] and Cmd+Shift+[, which go by the order of the tabs in
 // browsers, terminals and code editors; tapping Ctrl+Tab can jump between the
 // last two instead. Any other host gets Ctrl+Tab, which Shift turns back.
@@ -237,11 +236,11 @@ static bool process_line_edge(uint16_t keycode, keyrecord_t *record) {
 
 // On macOS Print Screen, Scroll Lock and Pause are the screenshot shortcuts
 // Cmd+Shift+3, 4 and 5: whole screen, selection, toolbar. Any other host gets
-// the keys, and so does macOS while Raise is held too, for a VM or a remote
+// the keys, and so does macOS while Nav is held too, for a VM or a remote
 // session. Only the press is taken: a release always goes through, so a real key
 // is still released if a layer key comes up first.
 static bool process_screenshot(uint16_t keycode, keyrecord_t *record) {
-    if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(RAISE)) {
+    if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(NAV)) {
         return true;
     }
     tap_code16(keycode == KC_PSCR ? LSG(KC_3) : keycode == KC_SCRL ? LSG(KC_4) : LSG(KC_5));
