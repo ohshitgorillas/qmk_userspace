@@ -17,7 +17,6 @@
 #include "ohshitgorillas.h"
 #include "callum_mods.h"
 #include "switcher.h"
-#include "gorilla_layers.h"
 
 
 enum layers {
@@ -32,6 +31,13 @@ enum layers {
 #define OUTDENT LCMD(KC_LBRC)
 #define INDENT  LCMD(KC_RBRC)
 #define COMMENT LCMD(KC_SLSH)
+
+// The next window of the same app, Cmd+` on macOS; Shift goes back
+#define NEXTWIN LCMD(KC_GRV)
+
+enum custom_keycodes {
+    NEXTTAB = SAFE_RANGE,  // the next tab; Shift goes back (see process_next_tab)
+};
 
 enum tap_dances {
     TD_CAPS,  // 1 tap: Caps Word, 2 taps: Caps Lock
@@ -56,17 +62,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
         // navigation and editing
-        _______, KC_UNDO, KC_CUT,  KC_COPY,   KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,     KC_END,     KC_PGUP, XXXXXXX,
-        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,    SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN,   KC_RGHT,    KC_PGDN, XXXXXXX,
-        _______, XXXXXXX, XXXXXXX, SELLINE,   SELWORD, XXXXXXX, XXXXXXX, OUTDENT, INDENT,    XXXXXXX,    COMMENT, _______,
+        _______, KC_UNDO, KC_CUT,  KC_COPY,   KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,     KC_END,     KC_PGUP, SELLINE,
+        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,    SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN,   KC_RGHT,    KC_PGDN, SELWORD,
+        _______, XXXXXXX, COMMENT, NEXTTAB,   NEXTWIN, XXXXXXX, XXXXXXX, OUTDENT, INDENT,    XXXXXXX,    XXXXXXX, _______,
         _______, _______, _______, _______,   KC_DEL,  _______, _______,          _______,   _______,    _______, _______
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
         // miscellaneous functions
-        _______, GL_LOCK, KC_PSCR, KC_SCRL,   KC_PAUS, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,     KC_F3,      KC_F4,   XXXXXXX,
-        _______, XXXXXXX, XXXXXXX, XXXXXXX,   CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,     KC_F7,      KC_F8,   XXXXXXX,
-        _______, XXXXXXX, KC_MUTE, KC_VOLD,   KC_VOLU, XXXXXXX, XXXXXXX, KC_F9,   KC_F10,    KC_F11,     KC_F12,  _______,
+        _______, KC_EJCT, KC_MUTE, KC_VOLD,   KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,     KC_F3,      KC_F4,   XXXXXXX,
+        _______, KC_PSCR, KC_SCRL, KC_PAUS,   CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,     KC_F7,      KC_F8,   XXXXXXX,
+        _______, XXXXXXX, XXXXXXX, XXXXXXX,   XXXXXXX, XXXXXXX, XXXXXXX, KC_F9,   KC_F10,    KC_F11,     KC_F12,  _______,
         _______, _______, _______, _______,   _______, _______, _______,          _______,   _______,    _______, _______
     ),
 };
@@ -127,16 +133,6 @@ SWITCHER_SECONDARY_KEYS(
 );
 
 
-// Extend+B locks Lower or Raise, whichever key is tapped next. Extend can't be
-// locked: tapping it while the lock waits is passed over. While a layer is
-// locked, holding its key shows the base layer: Extend+B, Lower, H, Lower+H
-// types 4h. Extend+B again unlocks. With Raise locked, Extend still gives
-// Extend, which sits above Raise.
-bool is_gorilla_lockable(uint8_t layer) {
-    return layer == LOWER || layer == RAISE;
-}
-
-
 // The one-shot mods swap Ctrl and GUI on a host that is not macOS, as the
 // plain modifier keys do (OSG_OS_SWAP_CTL_GUI, config.h)
 uint8_t get_callum_mods(uint16_t keycode) {
@@ -148,6 +144,7 @@ uint8_t get_callum_mods(uint16_t keycode) {
     }
     return mods;
 }
+
 
 // Shift makes Backspace and Raise's Delete take a whole word: Opt+Backspace and
 // Opt+Delete on macOS, Ctrl on any other host. Shift itself is not sent. With
@@ -176,67 +173,110 @@ static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
     return false;
 }
 
+// Raise+J is the next tab, and Shift makes it the previous one. On macOS that
+// is Cmd+Shift+] and Cmd+Shift+[, which go by the order of the tabs in
+// browsers, terminals and code editors; tapping Ctrl+Tab can jump between the
+// last two instead. Any other host gets Ctrl+Tab, which Shift turns back.
+static bool process_next_tab(keyrecord_t *record) {
+    static uint16_t shortcut = KC_NO;  // what the held key sent
 
-// The following function handles OS awareness.
-// - QMK's built in undo, cut, copy, and paste keycodes don't work on macOS
-//   and need to be converted to Cmd+Z,X,C,V respectively
-// - PrtSc, ScrLk, and Pause convert to macOS screenshot functions
+    if (record->event.pressed) {
+        const bool back = get_mods() & MOD_MASK_SHIFT;
+        shortcut = !host_is_apple() ? LCTL(KC_TAB) : back ? LSG(KC_LBRC) : LSG(KC_RBRC);
+        register_code16(shortcut);
+    } else {
+        unregister_code16(shortcut);
+    }
+    return false;
+}
+
+// Undo, Cut, Copy and Paste: hosts ignore the HID keys, so send the shortcuts,
+// Cmd+Z X C V on macOS and Ctrl+Z X C V on any other host. Shift held with Undo
+// adds to it, so Shift+Undo is Redo (Cmd+Shift+Z).
+static bool process_edit_shortcut(uint16_t keycode, keyrecord_t *record) {
+    uint16_t shortcut = keycode == KC_UNDO ? KC_Z : keycode == KC_CUT ? KC_X : keycode == KC_COPY ? KC_C : KC_V;
+    shortcut = host_is_apple() ? LCMD(shortcut) : LCTL(shortcut);
+    if (record->event.pressed) {
+        register_code16(shortcut);
+    } else {
+        unregister_code16(shortcut);
+    }
+    return false;
+}
+
+// macOS only scrolls for Home and End, so there they are Cmd+Left and Cmd+Right,
+// the start and end of the line, and Shift selects up to it. With Ctrl, Opt or
+// Cmd also held the key goes out as it is.
+static bool process_line_edge(uint16_t keycode, keyrecord_t *record) {
+    if (!record->event.pressed || !host_is_apple() || (get_mods() & ~MOD_MASK_SHIFT)) {
+        return true;
+    }
+    tap_code16(LCMD(keycode == KC_HOME ? KC_LEFT : KC_RGHT));
+    return false;
+}
+
+// On macOS Print Screen, Scroll Lock and Pause are the screenshot shortcuts
+// Cmd+Shift+3, 4 and 5: whole screen, selection, toolbar. Any other host gets
+// the keys, and so does macOS while Raise is held too, for a VM or a remote
+// session. Only the press is taken: a release always goes through, so a real key
+// is still released if a layer key comes up first.
+static bool process_screenshot(uint16_t keycode, keyrecord_t *record) {
+    if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(RAISE)) {
+        return true;
+    }
+    tap_code16(keycode == KC_PSCR ? LSG(KC_3) : keycode == KC_SCRL ? LSG(KC_4) : LSG(KC_5));
+    return false;
+}
+
 // The leader's sequence so far (quantum/leader.c)
 extern uint16_t leader_sequence[];
 extern uint8_t  leader_sequence_size;
 
+// Leader, x, c, Caps: the leader would store the tap dance, which it drops as a
+// layer key, so give it Caps Lock in its place. xcase then toggles Caps Lock for
+// each space. The release is taken too, so the tap dance never sees the key.
+static bool process_leader_caps(keyrecord_t *record) {
+    static bool caps_to_leader = false;
+
+    if (record->event.pressed) {
+        caps_to_leader = leader_sequence_active() && leader_sequence_size >= 2 &&
+                         leader_sequence[0] == KC_X && leader_sequence[1] == KC_C;
+        if (caps_to_leader && !leader_sequence_add(KC_CAPS)) {
+            leader_end();  // sequence full: end it, as the leader does
+        }
+    }
+    return !caps_to_leader;
+}
+
+// Hands each key that needs more than its keycode to its function above, which
+// returns false when it has handled the key (see process_record_user in
+// users/ohshitgorillas/ohshitgorillas.c)
 bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        // Leader, x, c, Caps: the leader would store the tap dance, which it
-        // drops as a layer key, so give it Caps Lock in its place. xcase then
-        // toggles Caps Lock for each space. The release is taken too, so the
-        // tap dance never sees the key.
-        case TD(TD_CAPS): {
-            static bool caps_to_leader = false;
-            if (record->event.pressed) {
-                caps_to_leader = leader_sequence_active() && leader_sequence_size >= 2 &&
-                                 leader_sequence[0] == KC_X && leader_sequence[1] == KC_C;
-                if (caps_to_leader && !leader_sequence_add(KC_CAPS)) {
-                    leader_end();  // sequence full: end it, as the leader does
-                }
-            }
-            return !caps_to_leader;
-        }
-
         case KC_BSPC:
         case KC_DEL:
             return process_word_delete(keycode, record);
 
-        // Undo, Cut, Copy and Paste: hosts ignore the HID keys, so send the
-        // shortcuts, Cmd+Z X C V on macOS and Ctrl+Z X C V on any other host.
-        // Shift held with Undo adds to it, so Shift+Undo is Redo (Cmd+Shift+Z)
+        case NEXTTAB:
+            return process_next_tab(record);
+
         case KC_UNDO:
         case KC_CUT:
         case KC_COPY:
-        case KC_PSTE: {
-            uint16_t shortcut = keycode == KC_UNDO ? KC_Z : keycode == KC_CUT ? KC_X : keycode == KC_COPY ? KC_C : KC_V;
-            shortcut = host_is_apple() ? LCMD(shortcut) : LCTL(shortcut);
-            if (record->event.pressed) {
-                register_code16(shortcut);
-            } else {
-                unregister_code16(shortcut);
-            }
-            return false;
-        }
+        case KC_PSTE:
+            return process_edit_shortcut(keycode, record);
 
-        // On macOS these are the screenshot shortcuts Cmd+Shift+3, 4 and 5:
-        // whole screen, selection, toolbar. Any other host gets the keys, and
-        // so does macOS while Raise is held too, for a VM or a remote session.
-        // Only the press is taken: a release always goes through, so a real
-        // key is still released if a layer key comes up first.
+        case KC_HOME:
+        case KC_END:
+            return process_line_edge(keycode, record);
+
         case KC_PSCR:
         case KC_SCRL:
         case KC_PAUS:
-            if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(RAISE)) {
-                return true;
-            }
-            tap_code16(keycode == KC_PSCR ? LSG(KC_3) : keycode == KC_SCRL ? LSG(KC_4) : LSG(KC_5));
-            return false;
+            return process_screenshot(keycode, record);
+
+        case TD(TD_CAPS):
+            return process_leader_caps(record);
     }
     return true;
 }
