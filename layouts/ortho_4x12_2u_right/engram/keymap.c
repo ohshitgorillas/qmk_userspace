@@ -7,7 +7,7 @@
  * - A 2U spacebar offset 1U to the right of center.
  * - Backspace and Enter as left-handed thumb buttons.
  * - For non-Apple operating systems, Cmd → Ctrl and Ctrl → Win
- * - Uses RBG underglow as a Caps Lock indicator.
+ * - Uses RGB underglow as a Caps Lock and Caps Message indicator.
  */
 
 
@@ -18,6 +18,7 @@
 #include "callum_mods.h"
 #include "switcher.h"
 #include "gorilla_layers.h"
+#include "caps_message.h"
 
 
 enum layers {
@@ -41,7 +42,7 @@ enum custom_keycodes {
 };
 
 enum tap_dances {
-    TD_CAPS,  // 1 tap: Caps Word, 2 taps: Caps Lock
+    TD_CAPS,  // 1 tap: Caps Word, 2 taps: Caps Message, 3 taps: Caps Lock
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -79,9 +80,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 
-// The bottom-right corner: one tap toggles Caps Word, two taps Caps Lock.
-// While Caps Lock is on, one tap turns it off. The dance ends at once when
-// another key goes down, so the letter after a single tap is already
+// The bottom-right corner: one tap toggles Caps Word, two taps turn on Caps
+// Message (the caps_message module: Caps Lock until Enter), three taps Caps
+// Lock. While either of those two is on, one tap turns it off. The dance ends at
+// once when another key goes down, so the letter after the taps is already
 // capitalized.
 //
 // Caps Word ends on the press of any key it does not know, this one included,
@@ -97,9 +99,12 @@ bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 void caps_finished(tap_dance_state_t *state, void *user_data) {
-    if (state->count >= 2 || host_keyboard_led_state().caps_lock) {
-        caps_word_off();
+    if (host_keyboard_led_state().caps_lock) {
+        caps_message_off();  // turns off a plain Caps Lock too
+    } else if (state->count >= 3) {
         tap_code(KC_CAPS);
+    } else if (state->count == 2) {
+        caps_message_on();
     } else if (caps_word_was_on) {
         caps_word_off();
     } else {
@@ -296,8 +301,8 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
 }
 
 
-// Lighting off except to indicate Caps Lock
-// Caps lock engages RBG to white at full brightness
+// Lighting off except to indicate Caps Lock, white at full brightness, and Caps
+// Message, white at two thirds of it. Caps Word has no light.
 void keyboard_post_init_user(void) {
 #ifdef RGBLIGHT_ENABLE
     if (rgblight_is_enabled()) {
@@ -311,7 +316,7 @@ bool led_update_user(led_t led_state) {
     if (led_state.caps_lock) {
         rgblight_enable_noeeprom();
         rgblight_mode_noeeprom(RGBLIGHT_MODE_STATIC_LIGHT);
-        rgblight_sethsv_noeeprom(0, 0, 255);  // white, as bright as the board allows
+        rgblight_sethsv_noeeprom(0, 0, is_caps_message_on() ? RGBLIGHT_LIMIT_VAL * 2 / 3 : RGBLIGHT_LIMIT_VAL);
     } else {
         rgblight_disable_noeeprom();
     }
