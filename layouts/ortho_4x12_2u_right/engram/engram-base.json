@@ -90,8 +90,8 @@
     },
     "Tab",
     "Enter",
-    "Lower",
     "Bksp",
+    "Lower",
     {
       "w": 2
     },
@@ -109,11 +109,11 @@
         2,
         3,
         3,
-        3,
+        2,
         3,
         2
       ]
     },
-    "Caps\nLock×2\n\n\n\n\nWord"
+    "Caps\nMsg×2\n\n\nLock×3\n\nWord"
   ]
 ]

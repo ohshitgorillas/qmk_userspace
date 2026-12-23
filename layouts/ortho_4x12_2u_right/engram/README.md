@@ -60,7 +60,7 @@ This is the navigation layer; it also holds the one-shot modifiers and editing k
 - Backspace is Delete, and with Shift it deletes the word after the cursor.
 - B, Y, O, U map to Undo, Cut, Copy, and Paste, the same order as Z, X, C, V on QWERTY. Shift+Undo is Redo (Cmd+Shift+Z on macOS, Ctrl+Shift+Z elsewhere).
 - Z and Q select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
-- R and M outdent and indent the current line or selection, and X comments it out: Cmd+[, Cmd+], and Cmd+/ on macOS, Ctrl+[, Ctrl+], and Ctrl+/ elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
+- R and M outdent and indent the current line or selection, and P comments it out: Cmd+[, Cmd+], and Cmd+/ on macOS, Ctrl+[, Ctrl+], and Ctrl+/ elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
 - A is the app switcher (Cmd+Tab), using [Dave Thompson's Switcher module](https://github.com/dave-thompson/qmk-modules/tree/main/switcher): each tap moves to the next app, the arrows move through the switcher too, and letting go of Raise opens the highlighted app.
 - J is the next tab and K the next window of the same app, and Shift goes back. On macOS they send Cmd+Shift+] (with Shift, Cmd+Shift+[) and Cmd+\`. Elsewhere J is Ctrl+Tab; K is for macOS only.
 - Caps locks Raise, as it locks Lower. With Raise locked, holding Extend still gives Extend, Extend+Caps unlocks, and a tap of Raise opens the app highlighted in the app switcher.
