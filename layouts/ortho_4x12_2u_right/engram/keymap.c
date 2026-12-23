@@ -49,7 +49,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,  KC_B,    KC_Y,    KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L,    KC_D,      KC_W,       KC_V,    KC_Z,
         KC_LCMD, KC_C,    KC_I,    KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H,    KC_T,      KC_S,       KC_N,    KC_Q,
         KC_LSFT, KC_G,    KC_X,    KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R,    KC_M,      KC_F,       KC_P,    KC_RSFT,
-        KC_LCTL, KC_LOPT, KC_TAB,  MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,           MO(RAISE), MO(EXTEND), KC_NUBS, TD(TD_CAPS)
+        KC_LCTL, KC_LOPT, KC_TAB,  MO(LOWER), KC_BSPC, KC_ENT,  KC_SPC,               MO(RAISE), MO(EXTEND), KC_NUBS, TD(TD_CAPS)
     ),
 
     [LOWER] = LAYOUT_ortho_4x12_2u_right(
@@ -57,7 +57,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_AMPR, KC_DLR,  KC_LCBR,   KC_RCBR, KC_CIRC, KC_GRV,  KC_7,    KC_8,      KC_9,       KC_BSLS, KC_PIPE,
         _______, KC_EQL,  KC_ASTR, KC_LBRC,   KC_RBRC, _______, _______, KC_4,    KC_5,      KC_6,       KC_SLSH, KC_TILD,
         _______, KC_AT,   KC_HASH, KC_LT,     KC_GT,   _______, KC_PLUS, KC_1,    KC_2,      KC_3,       KC_PERC, _______,
-        _______, _______, _______, _______,   _______, _______, _______,          KC_0,      _______,    QK_LEAD, _______
+        _______, _______, _______, _______,   _______, _______, _______,              KC_0,      _______,    QK_LEAD, _______
     ),
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
@@ -65,7 +65,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_UNDO, KC_CUT,  KC_COPY,   KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,     KC_END,     KC_PGUP, SELLINE,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,    SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN,   KC_RGHT,    KC_PGDN, SELWORD,
         _______, XXXXXXX, COMMENT, NEXTTAB,   NEXTWIN, XXXXXXX, XXXXXXX, OUTDENT, INDENT,    XXXXXXX,    XXXXXXX, _______,
-        _______, _______, _______, _______,   KC_DEL,  _______, _______,          _______,   _______,    _______, _______
+        _______, _______, _______, _______,   KC_DEL,  _______, _______,              _______,   _______,    _______, _______
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
@@ -73,7 +73,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_EJCT, KC_MUTE, KC_VOLD,   KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,     KC_F3,      KC_F4,   XXXXXXX,
         _______, KC_PSCR, KC_SCRL, KC_PAUS,   CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,     KC_F7,      KC_F8,   XXXXXXX,
         _______, XXXXXXX, XXXXXXX, XXXXXXX,   XXXXXXX, XXXXXXX, XXXXXXX, KC_F9,   KC_F10,    KC_F11,     KC_F12,  _______,
-        _______, _______, _______, _______,   _______, _______, _______,          _______,   _______,    _______, _______
+        _______, _______, _______, _______,   _______, _______, _______,              _______,   _______,    _______, _______
     ),
 };
 
@@ -181,6 +181,7 @@ static bool process_next_tab(keyrecord_t *record) {
     static uint16_t shortcut = KC_NO;  // what the held key sent
 
     if (record->event.pressed) {
+        caps_word_off();  // it never sees a key handled here
         const bool back = get_mods() & MOD_MASK_SHIFT;
         shortcut = !host_is_apple() ? LCTL(KC_TAB) : back ? LSG(KC_LBRC) : LSG(KC_RBRC);
         register_code16(shortcut);
@@ -211,6 +212,8 @@ static bool process_line_edge(uint16_t keycode, keyrecord_t *record) {
     if (!record->event.pressed || !host_is_apple() || (get_mods() & ~MOD_MASK_SHIFT)) {
         return true;
     }
+    caps_word_off();                   // it never sees a key handled here
+    del_oneshot_mods(MOD_MASK_SHIFT);  // xcase's camelCase leaves one after a space
     tap_code16(LCMD(keycode == KC_HOME ? KC_LEFT : KC_RGHT));
     return false;
 }
