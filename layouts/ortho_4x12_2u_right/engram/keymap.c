@@ -17,7 +17,6 @@
 #include "ohshitgorillas.h"
 #include "callum_mods.h"
 #include "switcher.h"
-#include "gorilla_layers.h"
 #include "caps_message.h"
 
 
@@ -45,6 +44,9 @@ enum tap_dances {
     TD_CAPS,  // 1 tap: Caps Word, 2 taps: Caps Message, 3 taps: Caps Lock
 };
 
+// Caps on Lower or Raise (GL_LOCK) locks that layer. While it's locked, holding
+// its key shows the base layer: Lower+Caps, H, Lower+H types 4h. Caps again,
+// or Extend+Caps, unlocks.
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT_ortho_4x12_2u_right(
         // base layer
@@ -137,16 +139,6 @@ SWITCHER_SECONDARY_KEYS(
     {KC_UP,    KC_UP},
     {KC_DOWN,  KC_DOWN},
 );
-
-
-// Caps on Lower or Raise locks that layer: hold Lower, tap Caps, and Lower stays
-// on. While a layer is locked, holding its key shows the base layer, Caps
-// included: Lower+Caps, H, Lower+H types 4h. Caps again unlocks. Extend can't
-// be locked; with Raise locked, Extend still gives Extend, which sits above
-// Raise, and Extend+Caps unlocks.
-bool is_gorilla_lockable(uint8_t layer) {
-    return layer == LOWER || layer == RAISE;
-}
 
 
 // The one-shot mods swap Ctrl and GUI on a host that is not macOS, as the
