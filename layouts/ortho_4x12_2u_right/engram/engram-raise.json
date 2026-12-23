@@ -10,11 +10,26 @@
     "Paste",
     "",
     "",
-    "Home",
+    {
+      "a": 5
+    },
+    "Line\n\n\n\n\n\nstart",
+    {
+      "a": 7
+    },
     "↑",
-    "End",
+    {
+      "a": 5
+    },
+    "Line\n\n\n\n\n\nend",
+    {
+      "a": 7
+    },
     "PgUp",
-    ""
+    {
+      "a": 5
+    },
+    "Select\n\n\n\n\n\nLine"
   ],
   [
     {
@@ -65,9 +80,13 @@
         2
       ]
     },
-    "",
     {
+      "a": 5,
       "f": 3
+    },
+    "Switch\n\n\n\n\n\napp",
+    {
+      "a": 7
     },
     "",
     "",
@@ -75,17 +94,23 @@
     "↓",
     "→",
     "PgDn",
-    ""
+    {
+      "a": 5
+    },
+    "Select\n\n\n\n\n\nWord"
   ],
   [
-    "",
+    {
+      "a": 7
+    },
     "",
     "",
     {
       "a": 5
     },
-    "Select\n\n\n\n\n\nLine",
-    "Select\n\n\n\n\n\nWord",
+    "Com-\n\n\n\n\n\nment",
+    "Next\n\n\n\n\n\ntab",
+    "Next\n\n\n\n\n\nwin",
     {
       "a": 7
     },
@@ -100,13 +125,7 @@
       "a": 7
     },
     "",
-    {
-      "a": 5
-    },
-    "Com-\n\n\n\n\n\nment",
-    {
-      "a": 7
-    },
+    "",
     ""
   ],
   [
