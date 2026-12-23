@@ -72,5 +72,6 @@ This layer holds the F-keys, plus eject, volume and the Print Screen functions.
 - B is Eject, and Y, O, U map to mute, volume down, and volume up, respectively.
 - Print Screen, Scroll Lock, and Pause/Break (C, I, E) map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
 - A is a one-shot Hyper, for my go-to-app shortcuts. For any other modifier with an Extend key, take the one-shot from Raise first, then hold Extend.
+- K locks Lower or Raise, using my [Gorilla Layers module](https://github.com/ohshitgorillas/qmk-gorilla-layers). Extend+K, then tap Lower or Raise, and that layer stays on. While it's locked, holding its key shows the base layer, so Extend+K, Lower, H, Lower+H types `4h`. Extend+K again unlocks. With Raise locked, holding Extend still gives Extend, and a tap of Raise opens the app highlighted in the app switcher. It uses no timing either: the lock waits for the next key, however long that takes.
 
 Holding Raise as well as Extend makes Print Screen, Scroll Lock, and Pause/Break bypass the macOS screenshot functions and send the original keycode.
