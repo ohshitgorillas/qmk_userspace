@@ -58,7 +58,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_AMPR, KC_DLR,  KC_LCBR,   KC_RCBR, KC_CIRC, KC_GRV,  KC_7,    KC_8,      KC_9,       KC_BSLS, KC_PIPE,
         _______, KC_EQL,  KC_ASTR, KC_LBRC,   KC_RBRC, _______, _______, KC_4,    KC_5,      KC_6,       KC_SLSH, KC_TILD,
         _______, KC_AT,   KC_HASH, KC_LT,     KC_GT,   _______, KC_PLUS, KC_1,    KC_2,      KC_3,       KC_PERC, _______,
-        _______, _______, _______, _______,   _______, _______, _______,              KC_0,      _______,    QK_LEAD, _______
+        _______, _______, _______, _______,   _______, _______, _______,              KC_0,      _______,    QK_LEAD, GL_LOCK
     ),
 
     [RAISE] = LAYOUT_ortho_4x12_2u_right(
@@ -66,14 +66,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_UNDO, KC_CUT,  KC_COPY,   KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,     KC_END,     KC_PGUP, SELLINE,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,    SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN,   KC_RGHT,    KC_PGDN, SELWORD,
         _______, XXXXXXX, COMMENT, NEXTTAB,   NEXTWIN, XXXXXXX, XXXXXXX, OUTDENT, INDENT,    XXXXXXX,    XXXXXXX, _______,
-        _______, _______, _______, _______,   KC_DEL,  _______, _______,              _______,   _______,    _______, _______
+        _______, _______, _______, _______,   KC_DEL,  _______, _______,              _______,   _______,    _______, GL_LOCK
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
         // miscellaneous functions
         _______, KC_EJCT, KC_MUTE, KC_VOLD,   KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,     KC_F3,      KC_F4,   XXXXXXX,
         _______, KC_PSCR, KC_SCRL, KC_PAUS,   CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,     KC_F7,      KC_F8,   XXXXXXX,
-        _______, XXXXXXX, XXXXXXX, XXXXXXX,   GL_LOCK, XXXXXXX, XXXXXXX, KC_F9,   KC_F10,    KC_F11,     KC_F12,  _______,
+        _______, XXXXXXX, XXXXXXX, XXXXXXX,   XXXXXXX, XXXXXXX, XXXXXXX, KC_F9,   KC_F10,    KC_F11,     KC_F12,  _______,
         _______, _______, _______, _______,   _______, _______, _______,              _______,   _______,    _______, _______
     ),
 };
@@ -134,11 +134,11 @@ SWITCHER_SECONDARY_KEYS(
 );
 
 
-// Extend+K locks Lower or Raise, whichever key is tapped next. Extend can't be
-// locked: tapping it while the lock waits is passed over. While a layer is
-// locked, holding its key shows the base layer: Extend+K, Lower, H, Lower+H
-// types 4h. Extend+K again unlocks. With Raise locked, Extend still gives
-// Extend, which sits above Raise.
+// Caps on Lower or Raise locks that layer: hold Lower, tap Caps, and Lower stays
+// on. While a layer is locked, holding its key shows the base layer, Caps
+// included: Lower+Caps, H, Lower+H types 4h. Caps again unlocks. Extend can't
+// be locked; with Raise locked, Extend still gives Extend, which sits above
+// Raise, and Extend+Caps unlocks.
 bool is_gorilla_lockable(uint8_t layer) {
     return layer == LOWER || layer == RAISE;
 }
