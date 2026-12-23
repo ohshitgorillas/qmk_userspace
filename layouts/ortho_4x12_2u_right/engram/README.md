@@ -10,7 +10,7 @@ The Engram 2.0 layout is optimized for ≥60% keyboards, so adopting it to 40%, 
 
 This solution, as with so many at this size, is highly personalized. I, for example, do not tolerate misfires of tap-hold or other such features; if a mistake is made, I want it to be because I made a mistake, not because my keyboard failed to interpret me, or I wasn't fast enough. I therefore tend to avoid solutions that require fine-tuning of a timing term such as home-row modifiers, combining shift/enter, or most forms of alternative shifting. 
 
-This layout only uses one timing term: the lower right-most key is Caps Word when tapped once, Caps Message when tapped twice, and Caps Lock when tapped three times.
+This layout only uses two timing terms: the lower right-most key is Caps Word when tapped once, Caps Message when tapped twice, and Caps Lock when tapped three times; and `,` and `.` held for 350 ms type "lmao" and "lol".
 
 Rather than having mods like Ctrl on both sides, I opted for Callum-style one-shot mods under Nav. 
 
@@ -26,6 +26,8 @@ The base layer uses Engram's layout to distribute the alphas and punctuation, wi
 - The bottom-right corner holds Compose (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Caps: one tap toggles Caps Word, two taps turn on Caps Message, which is Caps Lock until I press Enter, using my [Caps Message module](https://github.com/ohshitgorillas/qmk-caps-message), and three taps turn on Caps Lock. The LEDs light white for Caps Lock, at two-thirds brightness for Caps Message, and stay off for Caps Word. While Caps Message or Caps Lock is on, one tap turns it off. After Leader, x, c it is the xcase delimiter Caps Lock instead, which toggles Caps Lock at each space.
 
 The thumbs take on several critical features: the left thumb is responsible for Tab, Backspace, Enter, and triggering the Num layer; the right thumb has the Spacebar plus the Nav and Fn layer keys.
+
+Holding `,` for 350 ms types "lmao", and holding `.` types "lol"; with Shift held too they come out in capitals. A tap types the key as before, or with Shift its pair (`;` and `:`), on release.
 
 Shift+Backspace deletes the word before the cursor. All the delete keys follow one rule, where Nav deletes forward and Shift takes a whole word:
 

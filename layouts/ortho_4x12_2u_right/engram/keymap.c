@@ -37,6 +37,11 @@ enum layers {
 // The next window of the same app, Cmd+` on macOS; Shift goes back
 #define NEXTWIN LCMD(KC_GRV)
 
+// `,` and `.` held past LAUGH_TERM (config.h) type "lmao" and "lol" (see
+// process_laugh). The layer is never used: only QMK's tap or hold is.
+#define LMAO_CM LT(0, KC_COMM)
+#define LOL_DOT LT(0, KC_DOT)
+
 enum custom_keycodes {
     NEXTTAB = SAFE_RANGE,  // the next tab; Shift goes back (see process_next_tab)
 };
@@ -49,7 +54,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT_ortho_4x12_2u_right(
         // base layer
         KC_ESC,  KC_B,    KC_Y,    KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L,    KC_D,      KC_W,       KC_V,    KC_Z,
-        KC_LCMD, KC_C,    KC_I,    KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H,    KC_T,      KC_S,       KC_N,    KC_Q,
+        KC_LCMD, KC_C,    KC_I,    KC_E,      KC_A,    LMAO_CM, LOL_DOT, KC_H,    KC_T,      KC_S,       KC_N,    KC_Q,
         KC_LSFT, KC_G,    KC_X,    KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R,    KC_M,      KC_F,       KC_P,    KC_RSFT,
         KC_LCTL, KC_LOPT, KC_TAB,  MO(NUM),   KC_BSPC, KC_ENT,  KC_SPC,               MO(NAV),   MO(FN),     KC_NUBS, TD(TD_CAPS)
     ),
@@ -123,8 +128,8 @@ tap_dance_action_t tap_dance_actions[] = {
 const custom_shift_key_t custom_shift_keys[] = {
     {KC_QUOT, KC_LPRN},  // ' (
     {KC_DQUO, KC_RPRN},  // " )
-    {KC_COMM, KC_SCLN},  // , ;
-    {KC_DOT,  KC_COLN},  // . :
+    {LMAO_CM, KC_SCLN},  // , ;  (a tap; a hold is lmao)
+    {LOL_DOT, KC_COLN},  // . :  (a tap; a hold is lol)
     {KC_QUES, KC_EXLM},  // ? !
 };
 
@@ -247,6 +252,29 @@ static bool process_screenshot(uint16_t keycode, keyrecord_t *record) {
     return false;
 }
 
+// `,` held types "lmao" and `.` held "lol", once, when LAUGH_TERM runs out; a
+// tap types the key, or with Shift its pair. Shift held with the hold gives
+// LMAO and LOL. The release is taken too, so the unused layer is never touched.
+static bool process_laugh(uint16_t keycode, keyrecord_t *record) {
+    if (record->tap.count) {
+        return true;  // a tap: QMK sends the key
+    }
+    if (record->event.pressed) {
+        caps_word_off();  // it never sees a key handled here
+        send_string(keycode == LOL_DOT ? "lol" : "lmao");
+    }
+    return false;
+}
+
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case LMAO_CM:
+        case LOL_DOT:
+            return LAUGH_TERM;
+    }
+    return TAPPING_TERM;
+}
+
 // The leader's sequence so far (quantum/leader.c)
 extern uint16_t leader_sequence[];
 extern uint8_t  leader_sequence_size;
@@ -296,6 +324,10 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
 
         case TD(TD_CAPS):
             return process_leader_caps(record);
+
+        case LMAO_CM:
+        case LOL_DOT:
+            return process_laugh(keycode, record);
     }
     return true;
 }
