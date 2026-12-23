@@ -62,6 +62,10 @@
 #define SWITCHER_MACOS_APP_SWITCHER
 #define SWITCHER_ENABLE_SECONDARY_KEYS
 
+// The longest wait between taps of the Caps key, the only key here with a tap
+// dance or a tap-hold. Another key ends the wait at once.
+#define TAPPING_TERM 300
+
 // leader
 #define LEADER_TIMEOUT 350
 #define LEADER_NO_TIMEOUT
