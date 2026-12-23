@@ -142,10 +142,11 @@ SWITCHER_SECONDARY_KEYS(
 // Caps on Lower or Raise locks that layer: hold Lower, tap Caps, and Lower stays
 // on. While a layer is locked, holding its key shows the base layer, Caps
 // included: Lower+Caps, H, Lower+H types 4h. Caps again unlocks. Extend can't
-// be locked; with Raise locked, Extend still gives Extend, which sits above
-// Raise, and Extend+Caps unlocks.
-bool is_gorilla_lockable(uint8_t layer) {
-    return layer == LOWER || layer == RAISE;
+// be locked: GL_LOCK passes over it, so Raise+Extend+Caps locks Raise, and
+// Extend+Caps unlocks. With Raise locked, Extend still gives Extend, which
+// sits above Raise.
+bool is_gorilla_excluded(uint8_t layer) {
+    return layer != LOWER && layer != RAISE;
 }
 
 
