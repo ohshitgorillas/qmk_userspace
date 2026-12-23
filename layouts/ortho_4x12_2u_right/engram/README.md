@@ -47,6 +47,7 @@ This is the number and symbols layer. The Engram layout, as written, is silent o
 - `,`, `.`, and `-` come through from the Base layer.
 - Compose becomes Leader.
 - Under the left hand's middle and index fingers are the bracket pairs `[]`, `{}`, and `<>`.
+- Caps locks Lower, using my [Gorilla Layers module](https://github.com/ohshitgorillas/qmk-gorilla-layers), as QMK's Layer Lock would: hold Lower, tap Caps, and Lower stays on. While it's locked, holding Lower shows the base layer, Caps included, so Lower+Caps, H, Lower+H types `4h`. Caps again unlocks. It uses no timing either.
 
 ## Raise
 
@@ -62,6 +63,7 @@ This is the navigation layer; it also holds the one-shot modifiers and editing k
 - R and M outdent and indent the current line or selection, and X comments it out: Cmd+[, Cmd+], and Cmd+/ on macOS, Ctrl+[, Ctrl+], and Ctrl+/ elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
 - A is the app switcher (Cmd+Tab), using [Dave Thompson's Switcher module](https://github.com/dave-thompson/qmk-modules/tree/main/switcher): each tap moves to the next app, the arrows move through the switcher too, and letting go of Raise opens the highlighted app.
 - J is the next tab and K the next window of the same app, and Shift goes back. On macOS they send Cmd+Shift+] (with Shift, Cmd+Shift+[) and Cmd+\`. Elsewhere J is Ctrl+Tab; K is for macOS only.
+- Caps locks Raise, as it locks Lower. With Raise locked, holding Extend still gives Extend, Extend+Caps unlocks, and a tap of Raise opens the app highlighted in the app switcher.
 
 ## Extend
 
@@ -72,6 +74,5 @@ This layer holds the F-keys, plus eject, volume and the Print Screen functions.
 - B is Eject, and Y, O, U map to mute, volume down, and volume up, respectively.
 - Print Screen, Scroll Lock, and Pause/Break (C, I, E) map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
 - A is a one-shot Hyper, for my go-to-app shortcuts. For any other modifier with an Extend key, take the one-shot from Raise first, then hold Extend.
-- K locks Lower or Raise, using my [Gorilla Layers module](https://github.com/ohshitgorillas/qmk-gorilla-layers). Extend+K, then tap Lower or Raise, and that layer stays on. While it's locked, holding its key shows the base layer, so Extend+K, Lower, H, Lower+H types `4h`. Extend+K again unlocks. With Raise locked, holding Extend still gives Extend, and a tap of Raise opens the app highlighted in the app switcher. It uses no timing either: the lock waits for the next key, however long that takes.
 
 Holding Raise as well as Extend makes Print Screen, Scroll Lock, and Pause/Break bypass the macOS screenshot functions and send the original keycode.
