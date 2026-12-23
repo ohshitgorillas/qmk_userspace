@@ -1,0 +1,21 @@
+{
+  "phase": "0",
+  "task": "engram-thumb-enter-lower-bksp",
+  "trigger": "risk_surface",
+  "discriminator": "9909bc1f6792ee00-2e6b2a12bd5b0632",
+  "round": 1,
+  "base": "9909bc1f6792ee002cd1219d278e352b3f5f82f1",
+  "head": "2e6b2a12bd5b0632195776521a2d79c6bc6b7ef7",
+  "base_id": "9909bc1f6792ee002cd1219d278e352b3f5f82f1",
+  "head_id": "2e6b2a12bd5b0632195776521a2d79c6bc6b7ef7",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": []
+}
