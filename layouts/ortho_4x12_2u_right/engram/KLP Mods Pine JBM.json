@@ -139,12 +139,28 @@
       "layers": [
         {
           "x": 0,
-          "colorId": "GR019",
+          "colorId": "GR002",
           "textSize": 3,
-          "textLabel": "Fn",
+          "textLabel": "Edt+Nav",
           "textFontId": 205,
           "id": "yzyM",
           "y": 0
+        },
+        {
+          "x": 3.33,
+          "y": -3.9,
+          "colorId": "GR002",
+          "vectDef": "M11 21H21V3H3V13H5V5H19V19H11V21ZM16 15.5V8H8.5V10H14V15.5H16ZM4.414 21 15.707 9.707 14.293 8.293 3 19.586 4.414 21Z",
+          "vectScale": 24,
+          "vectViewbox": "0 0 24 24"
+        },
+        {
+          "x": 3.33,
+          "y": 3.9,
+          "colorId": "GN038",
+          "textSize": 4.8,
+          "textLabel": "0",
+          "textFontId": 205
         }
       ],
       "colorId": "GR001"
@@ -221,7 +237,7 @@
           "vectViewbox": "0 0 24 24"
         }
       ],
-      "colorId": "GN022"
+      "colorId": "PL004"
     },
     "NGXXBC": {
       "layers": [
@@ -235,7 +251,7 @@
           "id": "zaxy"
         }
       ],
-      "colorId": "GN022"
+      "colorId": "PL004"
     },
     "TK2L54": {
       "layers": [
@@ -249,18 +265,26 @@
           "vectViewbox": "0 0 24 24"
         }
       ],
-      "colorId": "GN022"
+      "colorId": "PL004"
     },
     "TVST7J": {
       "layers": [
         {
-          "y": 0.11,
-          "id": "zaxy",
-          "colorId": "GR002",
-          "vectDef": "m12 21.05l-9-7l1.65-1.25L12 18.5l7.35-5.7L21 14.05zM12 16L3 9l9-7l9 7zm0-2.55L17.75 9L12 4.55L6.25 9z",
-          "vectScale": 30,
-          "vectViewbox": "0 0 24 24",
-          "x": 0
+          "x": 0,
+          "colorId": "GN038",
+          "textSize": 3,
+          "textLabel": "Num+Sym",
+          "textFontId": 205,
+          "id": "yzyM",
+          "y": 0
+        },
+        {
+          "x": 3.33,
+          "y": 3.9,
+          "colorId": "GN038",
+          "vectDef": "M11 3L21 3L21 21L3 21L3 11L5 11L5 19L19 19L19 5L11 5zM16 8.5L16 16L8.5 16L8.5 14L14 14L14 8.5zM4.414 3L15.707 14.293L14.293 15.707L3 4.414z",
+          "vectScale": 24,
+          "vectViewbox": "0 0 24 24"
         }
       ],
       "colorId": "GR001"
@@ -296,7 +320,7 @@
     "LZZ9GL": "BmhE",
     "NGXXBC": "BmhE",
     "TK2L54": "BmhE",
-    "TVST7J": "BmhE",
+    "TVST7J": "eGIz",
     "URGTEU": "eGIz",
     "GX7ZFX": "eGIz"
   },
