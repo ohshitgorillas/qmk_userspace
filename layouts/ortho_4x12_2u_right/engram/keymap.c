@@ -5,8 +5,7 @@
  *
  * Features:
  * - A 2U spacebar offset 1U to the right of center.
- * - Enter, Lower and Backspace under the left thumb, with Enter and Backspace
- *   kept apart.
+ * - Enter, Backspace and Lower under the left thumb.
  * - For non-Apple operating systems, Cmd → Ctrl and Ctrl → Win
  * - Uses RGB underglow as a Caps Lock and Caps Message indicator.
  */
@@ -52,7 +51,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,  KC_B,    KC_Y,    KC_O,      KC_U,    KC_QUOT, KC_DQUO, KC_L,    KC_D,      KC_W,       KC_V,    KC_Z,
         KC_LCMD, KC_C,    KC_I,    KC_E,      KC_A,    KC_COMM, KC_DOT,  KC_H,    KC_T,      KC_S,       KC_N,    KC_Q,
         KC_LSFT, KC_G,    KC_X,    KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R,    KC_M,      KC_F,       KC_P,    KC_RSFT,
-        KC_LCTL, KC_LOPT, KC_TAB,  KC_ENT,    MO(LOWER), KC_BSPC, KC_SPC,             MO(RAISE), MO(EXTEND), KC_NUBS, TD(TD_CAPS)
+        KC_LCTL, KC_LOPT, KC_TAB,  KC_ENT,    KC_BSPC, MO(LOWER), KC_SPC,            MO(RAISE), MO(EXTEND), KC_NUBS, TD(TD_CAPS)
     ),
 
     [LOWER] = LAYOUT_ortho_4x12_2u_right(
@@ -67,8 +66,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // navigation and editing
         _______, KC_UNDO, KC_CUT,  KC_COPY,   KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,     KC_END,     KC_PGUP, SELLINE,
         CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,    SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN,   KC_RGHT,    KC_PGDN, SELWORD,
-        _______, XXXXXXX, COMMENT, NEXTTAB,   NEXTWIN, XXXXXXX, XXXXXXX, OUTDENT, INDENT,    XXXXXXX,    XXXXXXX, _______,
-        _______, _______, _______, _______,   _______, KC_DEL,  _______,              _______,   _______,    _______, GL_LOCK
+        _______, XXXXXXX, XXXXXXX, NEXTTAB,   NEXTWIN, XXXXXXX, XXXXXXX, OUTDENT, INDENT,    XXXXXXX,    COMMENT, _______,
+        _______, _______, _______, _______,   KC_DEL,  _______, _______,              _______,   _______,    _______, GL_LOCK
     ),
 
     [EXTEND] = LAYOUT_ortho_4x12_2u_right(
