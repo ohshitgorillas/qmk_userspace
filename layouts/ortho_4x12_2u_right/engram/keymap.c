@@ -145,6 +145,7 @@ uint8_t get_callum_mods(uint16_t keycode) {
     return mods;
 }
 
+
 // Shift makes Backspace and Raise's Delete take a whole word: Opt+Backspace and
 // Opt+Delete on macOS, Ctrl on any other host. Shift itself is not sent. With
 // Ctrl, Opt or Cmd also held the key goes out as it is.
@@ -189,33 +190,69 @@ static bool process_next_tab(keyrecord_t *record) {
     return false;
 }
 
+// Undo, Cut, Copy and Paste: hosts ignore the HID keys, so send the shortcuts,
+// Cmd+Z X C V on macOS and Ctrl+Z X C V on any other host. Shift held with Undo
+// adds to it, so Shift+Undo is Redo (Cmd+Shift+Z).
+static bool process_edit_shortcut(uint16_t keycode, keyrecord_t *record) {
+    uint16_t shortcut = keycode == KC_UNDO ? KC_Z : keycode == KC_CUT ? KC_X : keycode == KC_COPY ? KC_C : KC_V;
+    shortcut = host_is_apple() ? LCMD(shortcut) : LCTL(shortcut);
+    if (record->event.pressed) {
+        register_code16(shortcut);
+    } else {
+        unregister_code16(shortcut);
+    }
+    return false;
+}
 
-// The following function handles OS awareness.
-// - QMK's built in undo, cut, copy, and paste keycodes don't work on macOS
-//   and need to be converted to Cmd+Z,X,C,V respectively
-// - PrtSc, ScrLk, and Pause convert to macOS screenshot functions
+// macOS only scrolls for Home and End, so there they are Cmd+Left and Cmd+Right,
+// the start and end of the line, and Shift selects up to it. With Ctrl, Opt or
+// Cmd also held the key goes out as it is.
+static bool process_line_edge(uint16_t keycode, keyrecord_t *record) {
+    if (!record->event.pressed || !host_is_apple() || (get_mods() & ~MOD_MASK_SHIFT)) {
+        return true;
+    }
+    tap_code16(LCMD(keycode == KC_HOME ? KC_LEFT : KC_RGHT));
+    return false;
+}
+
+// On macOS Print Screen, Scroll Lock and Pause are the screenshot shortcuts
+// Cmd+Shift+3, 4 and 5: whole screen, selection, toolbar. Any other host gets
+// the keys, and so does macOS while Raise is held too, for a VM or a remote
+// session. Only the press is taken: a release always goes through, so a real key
+// is still released if a layer key comes up first.
+static bool process_screenshot(uint16_t keycode, keyrecord_t *record) {
+    if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(RAISE)) {
+        return true;
+    }
+    tap_code16(keycode == KC_PSCR ? LSG(KC_3) : keycode == KC_SCRL ? LSG(KC_4) : LSG(KC_5));
+    return false;
+}
+
 // The leader's sequence so far (quantum/leader.c)
 extern uint16_t leader_sequence[];
 extern uint8_t  leader_sequence_size;
 
+// Leader, x, c, Caps: the leader would store the tap dance, which it drops as a
+// layer key, so give it Caps Lock in its place. xcase then toggles Caps Lock for
+// each space. The release is taken too, so the tap dance never sees the key.
+static bool process_leader_caps(keyrecord_t *record) {
+    static bool caps_to_leader = false;
+
+    if (record->event.pressed) {
+        caps_to_leader = leader_sequence_active() && leader_sequence_size >= 2 &&
+                         leader_sequence[0] == KC_X && leader_sequence[1] == KC_C;
+        if (caps_to_leader && !leader_sequence_add(KC_CAPS)) {
+            leader_end();  // sequence full: end it, as the leader does
+        }
+    }
+    return !caps_to_leader;
+}
+
+// Hands each key that needs more than its keycode to its function above, which
+// returns false when it has handled the key (see process_record_user in
+// users/ohshitgorillas/ohshitgorillas.c)
 bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        // Leader, x, c, Caps: the leader would store the tap dance, which it
-        // drops as a layer key, so give it Caps Lock in its place. xcase then
-        // toggles Caps Lock for each space. The release is taken too, so the
-        // tap dance never sees the key.
-        case TD(TD_CAPS): {
-            static bool caps_to_leader = false;
-            if (record->event.pressed) {
-                caps_to_leader = leader_sequence_active() && leader_sequence_size >= 2 &&
-                                 leader_sequence[0] == KC_X && leader_sequence[1] == KC_C;
-                if (caps_to_leader && !leader_sequence_add(KC_CAPS)) {
-                    leader_end();  // sequence full: end it, as the leader does
-                }
-            }
-            return !caps_to_leader;
-        }
-
         case KC_BSPC:
         case KC_DEL:
             return process_word_delete(keycode, record);
@@ -223,47 +260,23 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
         case NEXTTAB:
             return process_next_tab(record);
 
-        // Undo, Cut, Copy and Paste: hosts ignore the HID keys, so send the
-        // shortcuts, Cmd+Z X C V on macOS and Ctrl+Z X C V on any other host.
-        // Shift held with Undo adds to it, so Shift+Undo is Redo (Cmd+Shift+Z)
         case KC_UNDO:
         case KC_CUT:
         case KC_COPY:
-        case KC_PSTE: {
-            uint16_t shortcut = keycode == KC_UNDO ? KC_Z : keycode == KC_CUT ? KC_X : keycode == KC_COPY ? KC_C : KC_V;
-            shortcut = host_is_apple() ? LCMD(shortcut) : LCTL(shortcut);
-            if (record->event.pressed) {
-                register_code16(shortcut);
-            } else {
-                unregister_code16(shortcut);
-            }
-            return false;
-        }
+        case KC_PSTE:
+            return process_edit_shortcut(keycode, record);
 
-        // macOS only scrolls for Home and End, so there they are Cmd+Left and
-        // Cmd+Right, the start and end of the line, and Shift selects up to
-        // it. With Ctrl, Opt or Cmd also held the key goes out as it is.
         case KC_HOME:
         case KC_END:
-            if (!record->event.pressed || !host_is_apple() || (get_mods() & ~MOD_MASK_SHIFT)) {
-                return true;
-            }
-            tap_code16(LCMD(keycode == KC_HOME ? KC_LEFT : KC_RGHT));
-            return false;
+            return process_line_edge(keycode, record);
 
-        // On macOS these are the screenshot shortcuts Cmd+Shift+3, 4 and 5:
-        // whole screen, selection, toolbar. Any other host gets the keys, and
-        // so does macOS while Raise is held too, for a VM or a remote session.
-        // Only the press is taken: a release always goes through, so a real
-        // key is still released if a layer key comes up first.
         case KC_PSCR:
         case KC_SCRL:
         case KC_PAUS:
-            if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(RAISE)) {
-                return true;
-            }
-            tap_code16(keycode == KC_PSCR ? LSG(KC_3) : keycode == KC_SCRL ? LSG(KC_4) : LSG(KC_5));
-            return false;
+            return process_screenshot(keycode, record);
+
+        case TD(TD_CAPS):
+            return process_leader_caps(record);
     }
     return true;
 }
