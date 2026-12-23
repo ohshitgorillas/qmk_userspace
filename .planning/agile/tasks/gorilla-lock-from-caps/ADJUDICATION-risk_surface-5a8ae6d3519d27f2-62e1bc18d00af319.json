@@ -1,0 +1,52 @@
+{
+  "phase": "0",
+  "task": "gorilla-lock-from-caps",
+  "trigger": "risk_surface",
+  "discriminator": "5a8ae6d3519d27f2-62e1bc18d00af319",
+  "round": 1,
+  "base": "5a8ae6d3519d27f2f41016020abbcb7921831e8f",
+  "head": "62e1bc18d00af31931d2c915d06c6e168ab99225",
+  "base_id": "5a8ae6d3519d27f2f41016020abbcb7921831e8f",
+  "head_id": "62e1bc18d00af31931d2c915d06c6e168ab99225",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus",
+      "file": "gorilla_layers.c",
+      "line": 46,
+      "severity": "medium",
+      "claim": "If GL_LOCK is tapped on the layer that gorilla_held_layer() is showing, gorilla_lock() moves the lock to that shown layer. The shown layer is still recorded in `shown`, so process_momentary() turns it off when the reversed key comes up. The new lock is then dropped on the next event, and the old lock is already gone.",
+      "failure_scenario": "Use the configuration the README and the module's own tests use: is_gorilla_lockable allows LOWER and RAISE, gorilla_held_layer(LOWER) returns RAISE, and GL_LOCK is on Raise (Caps). Run lock(K_LOWER), down(K_LOWER), tap(K_CAPS), up(K_LOWER), tap(K_H). Trace: down(K_LOWER) turns Lower off, turns Raise on, and sets shown=RAISE and reversed=LOWER. Caps resolves to Raise's GL_LOCK. gorilla_lock() sees top=RAISE, which is lockable and not the locked layer, so it calls unlock() (Lower stays off because it is reversed) and sets locked=RAISE. held has no RAISE bit, so kept is not set. up(K_LOWER) hits the layer == reversed branch and calls layer_off(shown) (line 89), which turns Raise off. On the next key, the check at line 105 sees Raise off and clears locked. The user tapped 'lock this layer' while that layer was the highest on, and ends with no layer locked and no layer on: H types 'h'. Nothing tests this; every held_choice test locks only Lower. The fix is to clear `shown`, or skip turning it off, when the lock moves onto it.",
+      "ruling": "survived",
+      "convergent": false,
+      "fix_commit": "68da32a969a6c6f836295fe5d2dc3cf406445437",
+      "citation_missing": true,
+      "base_id": "5a8ae6d3519d27f2f41016020abbcb7921831e8f",
+      "head_id": "62e1bc18d00af31931d2c915d06c6e168ab99225"
+    },
+    {
+      "voice": "claude-subagent",
+      "model": "opus",
+      "file": "gorilla_layers.c",
+      "line": 48,
+      "severity": "low",
+      "claim": "When the lock moves, unlock() turns the old locked layer off even if that layer's MO() key is still physically held from locking it. The layer then stays off for the rest of the hold, because its release is in `kept` and is swallowed.",
+      "failure_scenario": "On Engram, hold Lower and tap Caps, which locks Lower and sets kept for LOWER. Keep Lower down, hold Raise and tap Caps. gorilla_lock() calls unlock(): locked (LOWER) != reversed (none), so layer_off(LOWER) runs while the Lower key is still down. Release Raise and Raise stays locked. Lower's key is still held, but Lower is off, so transparent Raise keys fall through to Base instead of Lower. If Raise is then unlocked with Caps while Lower is still held, no layer is on even though an MO(LOWER) key is down. Releasing Lower returns false through the kept path and never restores anything. Neither README says a held MO() layer goes off when the lock moves away from it. The expectation that a held MO() layer stays on is my own assumption, based on how momentary keys normally behave.",
+      "ruling": "survived",
+      "convergent": false,
+      "fix_commit": "68da32a969a6c6f836295fe5d2dc3cf406445437",
+      "citation_missing": true,
+      "base_id": "5a8ae6d3519d27f2f41016020abbcb7921831e8f",
+      "head_id": "62e1bc18d00af31931d2c915d06c6e168ab99225"
+    }
+  ]
+}
