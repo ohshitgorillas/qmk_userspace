@@ -66,9 +66,9 @@
 // key ends the wait at once.
 #define TAPPING_TERM 300
 
-// `,` and `.` held this long type "lmao" and "lol" (keymap.c). A tap of either
-// goes out on release. A hold right after a tap is still a hold, not a repeat
-// of the key.
+// `'`, `"`, `,` and `.` held this long type "lmfao", "rofl", "lmao" and "lol"
+// (keymap.c). A tap of any of them goes out on release. A hold right after a
+// tap is still a hold, not a repeat of the key.
 #define TAPPING_TERM_PER_KEY
 #define LAUGH_TERM 350
 #define QUICK_TAP_TERM 0
