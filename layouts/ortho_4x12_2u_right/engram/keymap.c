@@ -7,7 +7,9 @@
  * - A 2U spacebar offset 1U to the right of center.
  * - Figs, Backspace and Enter under the left thumb.
  * - For non-Apple operating systems, Cmd → Ctrl and Ctrl → Win
- * - Uses RGB underglow as a Caps Lock and Caps Message indicator.
+ * - Uses RGB underglow to show Caps Word (blue), Caps Message (cyan) and
+ *   Caps Lock (white), and the speaker to mark them and the Leader.
+ * - Func+Esc tapped three times is the bootloader.
  */
 
 
@@ -53,6 +55,7 @@ enum custom_keycodes {
 
 enum tap_dances {
     TD_CAPS,  // 1 tap: Caps Word, 2 taps: Caps Message, 3 taps: Caps Lock
+    TD_BOOT,  // exactly 3 taps: bootloader, anything else does nothing
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -82,7 +85,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [FUNC] = LAYOUT_ortho_4x12_2u_right(
         // miscellaneous functions
-        _______, KC_EJCT, KC_MUTE, KC_VOLD, KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
+        TD(TD_BOOT), KC_EJCT, KC_MUTE, KC_VOLD, KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
         _______, KC_PSCR, KC_SCRL, KC_PAUS, CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
         _______, XXXXXXX, XXXXXXX, XXXXXXX, QK_REP,  XXXXXXX, XXXXXXX, KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______,
         _______, _______, _______, _______, _______, _______, _______,              _______, _______, _______, _______
@@ -122,8 +125,16 @@ void caps_finished(tap_dance_state_t *state, void *user_data) {
     }
 }
 
+// Func+Esc: exactly three taps for the bootloader, anything else does nothing
+void boot_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 3) {
+        reset_keyboard();
+    }
+}
+
 tap_dance_action_t tap_dance_actions[] = {
     [TD_CAPS] = ACTION_TAP_DANCE_FN(caps_finished),
+    [TD_BOOT] = ACTION_TAP_DANCE_FN(boot_finished),
 };
 
 
@@ -349,8 +360,8 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
 }
 
 
-// Lighting off except to indicate Caps Lock, white at full brightness, and Caps
-// Message, white at two thirds of it. Caps Word has no light.
+// Lighting off except to show which caps mode is on, each at full brightness:
+// blue for Caps Word, cyan for Caps Message, white for Caps Lock.
 void keyboard_post_init_user(void) {
 #ifdef RGBLIGHT_ENABLE
     if (rgblight_is_enabled()) {
@@ -359,15 +370,85 @@ void keyboard_post_init_user(void) {
 #endif
 }
 
+static void show_caps_light(bool caps_lock, bool caps_word) {
 #ifdef RGBLIGHT_ENABLE
-bool led_update_user(led_t led_state) {
-    if (led_state.caps_lock) {
-        rgblight_enable_noeeprom();
-        rgblight_mode_noeeprom(RGBLIGHT_MODE_STATIC_LIGHT);
-        rgblight_sethsv_noeeprom(0, 0, is_caps_message_on() ? RGBLIGHT_LIMIT_VAL * 2 / 3 : RGBLIGHT_LIMIT_VAL);
-    } else {
+    if (!caps_lock && !caps_word) {
         rgblight_disable_noeeprom();
+        return;
     }
+    rgblight_enable_noeeprom();
+    rgblight_mode_noeeprom(RGBLIGHT_MODE_STATIC_LIGHT);
+    if (!caps_lock) {
+        rgblight_sethsv_noeeprom(170, 255, RGBLIGHT_LIMIT_VAL);  // blue
+    } else if (is_caps_message_on()) {
+        rgblight_sethsv_noeeprom(128, 255, RGBLIGHT_LIMIT_VAL);  // cyan
+    } else {
+        rgblight_sethsv_noeeprom(0, 0, RGBLIGHT_LIMIT_VAL);  // white
+    }
+#endif
+}
+
+// Sounds. A caps mode plays as many rising notes as the taps that turn it on:
+// one for Caps Word, two for Caps Message, three for Caps Lock. Turning one off
+// plays two falling notes. The Leader key ticks, then a sequence it knows
+// rises and one it does not falls low.
+#ifdef AUDIO_ENABLE
+static float caps_word_song[][2]    = SONG(S__NOTE(_E6));
+static float caps_message_song[][2] = SONG(S__NOTE(_E6), S__NOTE(_A6));
+static float caps_lock_song[][2]    = SONG(S__NOTE(_E6), S__NOTE(_A6), S__NOTE(_E7));
+static float caps_off_song[][2]     = SONG(S__NOTE(_A6), S__NOTE(_E6));
+static float leader_song[][2]       = SONG(T__NOTE(_D6));
+static float leader_known_song[][2] = SONG(S__NOTE(_D6), S__NOTE(_A6));
+static float leader_none_song[][2]  = SONG(S__NOTE(_D5), S__NOTE(_A4));
+#endif
+
+// QMK calls this when the computer turns Caps Lock on or off
+bool led_update_user(led_t led_state) {
+    static bool caps_lock_was_on = false;
+
+    show_caps_light(led_state.caps_lock, is_caps_word_on());
+#ifdef AUDIO_ENABLE
+    if (led_state.caps_lock && !caps_lock_was_on) {
+        if (is_caps_message_on()) {
+            PLAY_SONG(caps_message_song);
+        } else {
+            PLAY_SONG(caps_lock_song);
+        }
+    } else if (!led_state.caps_lock && caps_lock_was_on) {
+        PLAY_SONG(caps_off_song);
+    }
+#endif
+    caps_lock_was_on = led_state.caps_lock;
     return true;
 }
+
+// QMK calls this when Caps Word turns on or off
+void caps_word_set_user(bool active) {
+    show_caps_light(host_keyboard_led_state().caps_lock, active);
+#ifdef AUDIO_ENABLE
+    if (active) {
+        PLAY_SONG(caps_word_song);
+    } else {
+        PLAY_SONG(caps_off_song);
+    }
 #endif
+}
+
+// QMK calls this when the Leader key is pressed
+void leader_start_user(void) {
+#ifdef AUDIO_ENABLE
+    PLAY_SONG(leader_song);
+#endif
+}
+
+// The shared Leader list calls this when a sequence ends (see leader_end_user
+// in users/ohshitgorillas/ohshitgorillas.c)
+void leader_end_keymap(bool matched) {
+#ifdef AUDIO_ENABLE
+    if (matched) {
+        PLAY_SONG(leader_known_song);
+    } else {
+        PLAY_SONG(leader_none_song);
+    }
+#endif
+}

@@ -192,7 +192,9 @@ void housekeeping_task_user(void) {
 // Turn on xcase with the delimiter that follows Leader, x, c. Up to two
 // modifiers (Shift and/or Alt/Opt) may come before the delimiter's key, so a
 // double-modified macOS character works: Shift+Opt+K is
-static void enable_dynamic_xcase(void) {
+//
+// Returns false when the sequence ended before a delimiter's key.
+static bool enable_dynamic_xcase(void) {
     uint8_t  index = 2;  // the first key after x, c
     uint16_t mods  = 0;
     for (; index < 4; index++) {
@@ -205,16 +207,25 @@ static void enable_dynamic_xcase(void) {
 
     // KC_NO here means the sequence ended on a modifier: Leader, x, c, Shift
     uint16_t delimiter = leader_sequence[index];
-    if (delimiter != KC_NO) {
-        enable_xcase_with(delimiter | mods);
+    if (delimiter == KC_NO) {
+        return false;
     }
+    enable_xcase_with(delimiter | mods);
+    return true;
 }
 
+// Told how each Leader sequence ended: matched is true when it was one of the
+// list below. Weak: a keymap defines it only if it needs it, for a sound or a
+// light.
+__attribute__((weak)) void leader_end_keymap(bool matched) {}
+
 void leader_end_user(void) {
+    bool matched = true;
+
     strip_layer_keys();
 
     // xcase with any delimiter
-    if (leader_sequence[0] == KC_X && leader_sequence[1] == KC_C) { enable_dynamic_xcase(); }
+    if (leader_sequence[0] == KC_X && leader_sequence[1] == KC_C) { matched = enable_dynamic_xcase(); }
 
     // xcase with a fixed delimiter
     else if (leader_sequence_two_keys(KC_S, KC_C)) { enable_xcase_with(KC_UNDS); }  // snake_case
@@ -235,6 +246,10 @@ void leader_end_user(void) {
 #    ifdef AUTOCORRECT_ENABLE
     else if (leader_sequence_two_keys(KC_A, KC_C)) { autocorrect_toggle(); }
 #    endif
+
+    else { matched = false; }
+
+    leader_end_keymap(matched);
 }
 
 #endif  // LEADER_ENABLE
