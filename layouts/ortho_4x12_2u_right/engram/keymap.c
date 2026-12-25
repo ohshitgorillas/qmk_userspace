@@ -11,6 +11,7 @@
  */
 
 
+#include "keycodes.h"
 #include "quantum_keycodes.h"
 #include QMK_KEYBOARD_H
 
@@ -23,9 +24,9 @@
 
 enum layers {
     BASE,
-    NUM,  // numbers and symbols
-    NAV,  // navigation
-    FN,   // function keys
+    FIGS,  // numbers and symbols
+    EDIT,  // navigation
+    FUNC,   // function keys
 };
 
 // Nav's code editor keys: Cmd+[, Cmd+] and Cmd+/ on macOS, Ctrl elsewhere
@@ -57,34 +58,34 @@ enum tap_dances {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT_ortho_4x12_2u_right(
         // base layer
-        KC_ESC,  KC_B,    KC_Y,    KC_O,      KC_U,    LMFAO_Q, ROFL_DQ, KC_L,    KC_D,      KC_W,       KC_V,    KC_Z,
-        KC_LCMD, KC_C,    KC_I,    KC_E,      KC_A,    LMAO_CM, LOL_DOT, KC_H,    KC_T,      KC_S,       KC_N,    KC_Q,
-        KC_LSFT, KC_G,    KC_X,    KC_J,      KC_K,    KC_MINS, KC_QUES, KC_R,    KC_M,      KC_F,       KC_P,    KC_RSFT,
-        KC_LCTL, KC_LOPT, KC_TAB,  MO(NUM),   KC_BSPC, KC_ENT,  KC_SPC,               MO(NAV),   MO(FN),     KC_NUBS, TD(TD_CAPS)
+        KC_ESC,  KC_B,    KC_Y,    KC_O,    KC_U,    LMFAO_Q, ROFL_DQ, KC_L,    KC_D,    KC_W,    KC_V,    KC_Z,
+        KC_LCMD, KC_C,    KC_I,    KC_E,    KC_A,    LMAO_CM, LOL_DOT, KC_H,    KC_T,    KC_S,    KC_N,    KC_Q,
+        KC_LSFT, KC_G,    KC_X,    KC_J,    KC_K,    KC_MINS, KC_QUES, KC_R,    KC_M,    KC_F,    KC_P,    KC_RSFT,
+        KC_LCTL, KC_LOPT, KC_TAB,  MO(FIGS), KC_BSPC, KC_ENT,  KC_SPC,               MO(EDIT), MO(FUNC),  KC_NUBS, TD(TD_CAPS)
     ),
 
-    [NUM] = LAYOUT_ortho_4x12_2u_right(
+    [FIGS] = LAYOUT_ortho_4x12_2u_right(
         // numbers and symbols
-        _______, KC_AMPR, KC_DLR,  KC_LCBR,   KC_RCBR, KC_CIRC, KC_GRV,  KC_7,    KC_8,      KC_9,       KC_BSLS, KC_PIPE,
-        _______, KC_EQL,  KC_ASTR, KC_LBRC,   KC_RBRC, _______, _______, KC_4,    KC_5,      KC_6,       KC_SLSH, KC_TILD,
-        _______, KC_AT,   KC_HASH, KC_LT,     KC_GT,   _______, KC_PLUS, KC_1,    KC_2,      KC_3,       KC_PERC, _______,
-        _______, _______, _______, _______,   _______, _______, _______,              KC_0,      _______,    QK_LEAD, GL_LOCK
+        _______, KC_AMPR, KC_DLR,  KC_LCBR, KC_RCBR, KC_CIRC, KC_GRV,  KC_7,    KC_8,    KC_9,    KC_BSLS, KC_PIPE,
+        _______, KC_EQL,  KC_ASTR, KC_LBRC, KC_RBRC, _______, _______, KC_4,    KC_5,    KC_6,    KC_SLSH, KC_TILD,
+        _______, KC_AT,   KC_HASH, KC_LT,   KC_GT,   _______, KC_PLUS, KC_1,    KC_2,    KC_3,    KC_PERC, _______,
+        _______, _______, _______, _______, _______, _______, _______,              KC_0,    _______, QK_LEAD, GL_LOCK
     ),
 
-    [NAV] = LAYOUT_ortho_4x12_2u_right(
+    [EDIT] = LAYOUT_ortho_4x12_2u_right(
         // navigation and editing
-        _______, KC_UNDO, KC_CUT,  KC_COPY,   KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,     KC_END,     KC_PGUP, SELLINE,
-        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,    SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN,   KC_RGHT,    KC_PGDN, SELWORD,
-        _______, XXXXXXX, XXXXXXX, NEXTTAB,   NEXTWIN, XXXXXXX, XXXXXXX, OUTDENT, INDENT,    XXXXXXX,    COMMENT, _______,
-        _______, _______, _______, _______,   KC_DEL,  _______, _______,              _______,   _______,    _______, GL_LOCK
+        _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, SELLINE,
+        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, SELWORD,
+        _______, XXXXXXX, XXXXXXX, NEXTTAB, NEXTWIN, XXXXXXX, XXXXXXX, OUTDENT, INDENT,  XXXXXXX, COMMENT, _______,
+        _______, _______, _______, _______, KC_DEL,  _______, _______,              _______, _______, _______, GL_LOCK
     ),
 
-    [FN] = LAYOUT_ortho_4x12_2u_right(
+    [FUNC] = LAYOUT_ortho_4x12_2u_right(
         // miscellaneous functions
-        _______, KC_EJCT, KC_MUTE, KC_VOLD,   KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,     KC_F3,      KC_F4,   XXXXXXX,
-        _______, KC_PSCR, KC_SCRL, KC_PAUS,   CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,     KC_F7,      KC_F8,   XXXXXXX,
-        _______, XXXXXXX, XXXXXXX, XXXXXXX,   XXXXXXX, XXXXXXX, XXXXXXX, KC_F9,   KC_F10,    KC_F11,     KC_F12,  _______,
-        _______, _______, _______, _______,   _______, _______, _______,              _______,   _______,    _______, _______
+        _______, KC_EJCT, KC_MUTE, KC_VOLD, KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
+        _______, KC_PSCR, KC_SCRL, KC_PAUS, CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
+        _______, XXXXXXX, XXXXXXX, XXXXXXX, QK_REP,  XXXXXXX, XXXXXXX, KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______,
+        _______, _______, _______, _______, _______, _______, _______,              _______, _______, _______, _______
     ),
 };
 
@@ -154,7 +155,7 @@ SWITCHER_SECONDARY_KEYS(
 // locked: GL_LOCK passes over it, so Nav+Fn+Caps locks Nav, and Fn+Caps
 // unlocks. With Nav locked, Fn still gives Fn, which sits above Nav.
 bool is_gorilla_excluded(uint8_t layer) {
-    return layer != NUM && layer != NAV;
+    return layer != FIGS && layer != EDIT;
 }
 
 
@@ -249,7 +250,7 @@ static bool process_line_edge(uint16_t keycode, keyrecord_t *record) {
 // session. Only the press is taken: a release always goes through, so a real key
 // is still released if a layer key comes up first.
 static bool process_screenshot(uint16_t keycode, keyrecord_t *record) {
-    if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(NAV)) {
+    if (!record->event.pressed || !host_is_apple() || IS_LAYER_ON(EDIT)) {
         return true;
     }
     tap_code16(keycode == KC_PSCR ? LSG(KC_3) : keycode == KC_SCRL ? LSG(KC_4) : LSG(KC_5));
