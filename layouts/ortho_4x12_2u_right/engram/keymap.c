@@ -5,7 +5,7 @@
  *
  * Features:
  * - A 2U spacebar offset 1U to the right of center.
- * - Enter, Backspace and Num under the left thumb.
+ * - Figs, Backspace and Enter under the left thumb.
  * - For non-Apple operating systems, Cmd → Ctrl and Ctrl → Win
  * - Uses RGB underglow as a Caps Lock and Caps Message indicator.
  */
@@ -29,7 +29,7 @@ enum layers {
     FUNC,   // function keys
 };
 
-// Nav's code editor keys: Cmd+[, Cmd+] and Cmd+/ on macOS, Ctrl elsewhere
+// Edit's code editor keys: Cmd+[, Cmd+] and Cmd+/ on macOS, Ctrl elsewhere
 // (OSG_OS_SWAP_CTL_GUI, config.h)
 #define OUTDENT LCMD(KC_LBRC)
 #define INDENT  LCMD(KC_RBRC)
@@ -139,7 +139,7 @@ const custom_shift_key_t custom_shift_keys[] = {
 };
 
 
-// While the app switcher is open, the Nav arrows move through it instead of
+// While the app switcher is open, the Edit arrows move through it instead of
 // opening the highlighted app (SWITCHER_ENABLE_SECONDARY_KEYS, config.h)
 SWITCHER_SECONDARY_KEYS(
     {KC_LEFT,  KC_LEFT},
@@ -149,11 +149,11 @@ SWITCHER_SECONDARY_KEYS(
 );
 
 
-// Caps on Num or Nav locks that layer: hold Num, tap Caps, and Num stays on.
+// Caps on Figs or Edit locks that layer: hold Figs, tap Caps, and Figs stays on.
 // While a layer is locked, holding its key shows the base layer, Caps
-// included: Num+Caps, H, Num+H types 4h. Caps again unlocks. Fn can't be
-// locked: GL_LOCK passes over it, so Nav+Fn+Caps locks Nav, and Fn+Caps
-// unlocks. With Nav locked, Fn still gives Fn, which sits above Nav.
+// included: Figs+Caps, H, Figs+H types 4h. Caps again unlocks. Func can't be
+// locked: GL_LOCK passes over it, so Edit+Func+Caps locks Edit, and Func+Caps
+// unlocks. With Edit locked, Func still gives Func, which sits above Edit.
 bool is_gorilla_excluded(uint8_t layer) {
     return layer != FIGS && layer != EDIT;
 }
@@ -172,7 +172,7 @@ uint8_t get_callum_mods(uint16_t keycode) {
 }
 
 
-// Shift makes Backspace and Nav's Delete take a whole word: Opt+Backspace and
+// Shift makes Backspace and Edit's Delete take a whole word: Opt+Backspace and
 // Opt+Delete on macOS, Ctrl on any other host. Shift itself is not sent. With
 // Ctrl, Opt or Cmd also held the key goes out as it is.
 static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
@@ -199,7 +199,7 @@ static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
     return false;
 }
 
-// Nav+J is the next tab, and Shift makes it the previous one. On macOS that
+// Edit+J is the next tab, and Shift makes it the previous one. On macOS that
 // is Cmd+Shift+] and Cmd+Shift+[, which go by the order of the tabs in
 // browsers, terminals and code editors; tapping Ctrl+Tab can jump between the
 // last two instead. Any other host gets Ctrl+Tab, which Shift turns back.
@@ -246,7 +246,7 @@ static bool process_line_edge(uint16_t keycode, keyrecord_t *record) {
 
 // On macOS Print Screen, Scroll Lock and Pause are the screenshot shortcuts
 // Cmd+Shift+3, 4 and 5: whole screen, selection, toolbar. Any other host gets
-// the keys, and so does macOS while Nav is held too, for a VM or a remote
+// the keys, and so does macOS while Edit is held too, for a VM or a remote
 // session. Only the press is taken: a release always goes through, so a real key
 // is still released if a layer key comes up first.
 static bool process_screenshot(uint16_t keycode, keyrecord_t *record) {
