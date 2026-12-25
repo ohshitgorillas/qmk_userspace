@@ -1,0 +1,35 @@
+{
+  "phase": "0",
+  "task": "engram-layer-names",
+  "trigger": "risk_surface",
+  "discriminator": "3a578c55ea9aa70b-b7142ac592de2149",
+  "round": 1,
+  "base": "3a578c55ea9aa70b",
+  "head": "b7142ac592de2149",
+  "base_id": "3a578c55ea9aa70b167f27d540570cc9a36a6729",
+  "head_id": "b7142ac592de2149aadccff1566c8a9d32e89c0e",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-5"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": [
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-5",
+      "file": "layouts/ortho_4x12_2u_right/engram/Engram 2.40 Aubergine.json",
+      "line": 2553,
+      "severity": "low",
+      "claim": "The range's premise, that the keycap design prints Figs, Edit and Func, is true only in the uncommitted working tree. At b7142ac the committed Engram 2.40 Aubergine.json still has textLabel \"Nav\" (line 2553), \"Fn\" (2594) and \"Num\" (2635). The renamed pictures were committed without the keycap-design change they are meant to match.",
+      "failure_scenario": "Check out or merge cadence/v0.1.0 as committed, without the working-tree edit to Engram 2.40 Aubergine.json (35 lines changed, still uncommitted) and the untracked Engram 2.40 Aubergine.png. The engram-*.json and engram-*.png pictures then say Figs, Edit and Func, but the committed keycap design says Num, Nav and Fn. That is the mismatch the commit message 'name the layers Figs, Edit and Func, as the keycaps do' claims to fix, now running the other way. The four layout JSONs and the four PNGs themselves are correct. I checked each renamed legend sits on the right key: Figs on the 4th bottom key, Edit and Func right of the 2u space, and each highlighted red on its own layer. Each PNG I opened renders the new name.",
+      "ruling": "survived",
+      "convergent": false,
+      "base_id": "3a578c55ea9aa70b167f27d540570cc9a36a6729",
+      "head_id": "b7142ac592de2149aadccff1566c8a9d32e89c0e"
+    }
+  ]
+}
