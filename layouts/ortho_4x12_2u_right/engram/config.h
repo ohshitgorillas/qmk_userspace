@@ -57,8 +57,8 @@
 // Engram's Shift pairs apply with Shift alone, not in a shortcut
 #define CUSTOM_SHIFT_KEYS_NEGMODS (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI)
 
-// Switcher (dave-thompson/switcher, keymap.json): the key on Nav opens the
-// macOS app switcher (Cmd+Tab), and the Nav arrows move through it
+// Switcher (dave-thompson/switcher, keymap.json): the key on Edit opens the
+// macOS app switcher (Cmd+Tab), and the Edit arrows move through it
 #define SWITCHER_MACOS_APP_SWITCHER
 #define SWITCHER_ENABLE_SECONDARY_KEYS
 
