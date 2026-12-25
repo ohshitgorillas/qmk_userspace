@@ -368,7 +368,7 @@
       "rowNumber": 1
     },
     {
-      "x": 4,
+      "x": 3,
       "y": 2.75,
       "id": "7KJU9E",
       "sizeId": "1ux",
@@ -424,7 +424,7 @@
       "rowNumber": 1
     },
     {
-      "x": 5,
+      "x": 4,
       "y": 2.75,
       "id": "UXXFZU",
       "sizeId": "1u",
@@ -432,7 +432,7 @@
       "rowNumber": 1
     },
     {
-      "x": 3,
+      "x": 5,
       "y": 2.75,
       "id": "L6ZRDB",
       "sizeId": "1u",
@@ -1770,7 +1770,7 @@
           "colorId": "GR019",
           "vectDef": "",
           "vectScale": 24,
-          "vectViewbox": "0 0 24 24"
+          "vectViewbox": ""
         }
       ],
       "colorId": "GR001"
@@ -1960,9 +1960,11 @@
           "id": "XV3R",
           "lockX": "left",
           "colorId": "GR019",
-          "vectDef": "",
+          "vectDef": "M280 880l-160-160 160-160 49 51-74 74h435v-160h70v230h-505l74 74zM200 435v-230h505l-74-74 49-51 160 160-160 160-49-51 74-74h-435v160h-70z",
           "vectScale": 24,
-          "vectViewbox": ""
+          "vectViewbox": "0 0 960 960",
+          "vectId": 24002,
+          "vectCollectionId": "18e92a44-07ec-4690-872c-c870f89aed1a"
         }
       ],
       "colorId": "GR001"
@@ -2549,9 +2551,10 @@
           "y": 0,
           "id": "yzyM",
           "colorId": "GR002",
-          "textSize": 3,
-          "textLabel": "Nav",
-          "textFontId": 205
+          "textSize": 3.5,
+          "textLabel": "Edit",
+          "textFontId": 205,
+          "textCase": "upper"
         },
         {
           "x": 3.33,
@@ -2590,9 +2593,10 @@
           "y": 0,
           "id": "yzyM",
           "colorId": "GR019",
-          "textSize": 3,
-          "textLabel": "Fn",
-          "textFontId": 205
+          "textSize": 3.5,
+          "textLabel": "Func",
+          "textFontId": 205,
+          "textCase": "upper"
         },
         {
           "x": 3.33,
@@ -2631,9 +2635,10 @@
           "y": 0,
           "id": "yzyM",
           "colorId": "GN038",
-          "textSize": 3,
-          "textLabel": "Num",
-          "textFontId": 205
+          "textSize": 3.5,
+          "textLabel": "Figs",
+          "textFontId": 205,
+          "textCase": "upper"
         },
         {
           "x": 3.33,
