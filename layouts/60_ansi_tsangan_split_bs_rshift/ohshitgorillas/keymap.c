@@ -16,7 +16,7 @@
 
 // layers: OS detection (users/ohshitgorillas) makes MAC_BASE or WIN_BASE the
 // default layer, so those two must stay 0 and 1
-enum layers { MAC_BASE, WIN_BASE, MAC_CAPS, WIN_CAPS, FN };
+enum layers { MAC_BASE, WIN_BASE, MAC_CAPS, WIN_CAPS, FUNC };
 
 
 // tap dance functions
@@ -60,7 +60,7 @@ void boot_finished(tap_dance_state_t *state, void *user_data) {
 // Held at that point, Fn turns the Fn layer on until it is released.
 void fn_finished(tap_dance_state_t *state, void *user_data) {
     if (state->pressed) {
-        layer_on(FN);
+        layer_on(FUNC);
     }
 }
 
@@ -73,7 +73,7 @@ void fn_released(tap_dance_state_t *state, void *user_data) {
 }
 
 void fn_reset(tap_dance_state_t *state, void *user_data) {
-    layer_off(FN);
+    layer_off(FUNC);
 }
 
 
@@ -141,7 +141,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,  _______, _______,                                         _______,                                _______,   _______, _______
     ),
 
-    [FN] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
+    [FUNC] = LAYOUT_60_ansi_tsangan_split_bs_rshift(
         // universal navigation layer (HHKB style w/ slight modifications)
         // Fn+A/S/D are the macOS screenshots (Cmd+Shift+3/4/5)
         TD(TD_BOOT), KC_F1,     KC_F2,     KC_F3,     KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,    KC_F10,    KC_F11,        KC_F12,      KC_INS,        KC_DEL,
