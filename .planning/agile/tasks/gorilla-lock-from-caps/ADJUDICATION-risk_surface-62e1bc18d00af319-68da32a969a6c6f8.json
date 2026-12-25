@@ -1,0 +1,21 @@
+{
+  "phase": "0",
+  "task": "gorilla-lock-from-caps",
+  "trigger": "risk_surface",
+  "discriminator": "62e1bc18d00af319-68da32a969a6c6f8",
+  "round": 1,
+  "base": "62e1bc18d00af31931d2c915d06c6e168ab99225",
+  "head": "68da32a969a6c6f836295fe5d2dc3cf406445437",
+  "base_id": "62e1bc18d00af31931d2c915d06c6e168ab99225",
+  "head_id": "68da32a969a6c6f836295fe5d2dc3cf406445437",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": []
+}

@@ -1,0 +1,20 @@
+{
+  "order": [
+    "BL-1"
+  ],
+  "items": [
+    {
+      "id": "BL-1",
+      "name": "Build and docs upkeep",
+      "epic": "",
+      "done_when": [
+        "`qmk userspace-compile` on a clean checkout exits 0 and writes one firmware image per `qmk.json` target",
+        "`qmk.json` lists `cipulot/ec_60x:tradhhkb` and `geonworks/frogmini/fmh:tradhhkb`",
+        "Every `qmk.json` target's keymap folder, or the layout README it points to, names the board and its hardware"
+      ],
+      "outcome": "Every board the owner uses builds from qmk.json and has a current README",
+      "requirements": [],
+      "spine_decisions": []
+    }
+  ]
+}

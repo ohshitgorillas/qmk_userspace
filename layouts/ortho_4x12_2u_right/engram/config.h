@@ -57,14 +57,21 @@
 // Engram's Shift pairs apply with Shift alone, not in a shortcut
 #define CUSTOM_SHIFT_KEYS_NEGMODS (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI)
 
-// Switcher (dave-thompson/switcher, keymap.json): the key on Raise opens the
-// macOS app switcher (Cmd+Tab), and the Raise arrows move through it
+// Switcher (dave-thompson/switcher, keymap.json): the key on Nav opens the
+// macOS app switcher (Cmd+Tab), and the Nav arrows move through it
 #define SWITCHER_MACOS_APP_SWITCHER
 #define SWITCHER_ENABLE_SECONDARY_KEYS
 
-// The longest wait between taps of the Caps key, the only key here with a tap
-// dance or a tap-hold. Another key ends the wait at once.
+// The longest wait between taps of the Caps key, the only tap dance. Another
+// key ends the wait at once.
 #define TAPPING_TERM 300
+
+// `'`, `"`, `,` and `.` held this long type "lmfao", "rofl", "lmao" and "lol"
+// (keymap.c). A tap of any of them goes out on release. A hold right after a
+// tap is still a hold, not a repeat of the key.
+#define TAPPING_TERM_PER_KEY
+#define LAUGH_TERM 350
+#define QUICK_TAP_TERM 0
 
 // leader
 #define LEADER_TIMEOUT 350

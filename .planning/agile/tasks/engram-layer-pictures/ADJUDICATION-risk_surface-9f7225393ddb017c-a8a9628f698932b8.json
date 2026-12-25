@@ -1,0 +1,21 @@
+{
+  "phase": "0",
+  "task": "engram-layer-pictures",
+  "trigger": "risk_surface",
+  "discriminator": "9f7225393ddb017c-a8a9628f698932b8",
+  "round": 1,
+  "base": "9f7225393ddb017c",
+  "head": "a8a9628f698932b8",
+  "base_id": "9f7225393ddb017cdcc0a6a83e599953256f1ebd",
+  "head_id": "a8a9628f698932b8f31a8825c845a1d9e849aa7a",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-5"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": []
+}

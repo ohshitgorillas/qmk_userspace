@@ -1,0 +1,68 @@
+{
+  "phase": "0",
+  "task": "engram-aubergine-layers",
+  "trigger": "risk_surface",
+  "discriminator": "6cd3e5134a63caf3-8642558a7afb8218",
+  "round": 1,
+  "base": "6cd3e5134a63caf33ecc74a4bc478ec38a4aa345",
+  "head": "8642558a7afb8218ef31b1c79367a44374a2b0aa",
+  "base_id": "6cd3e5134a63caf33ecc74a4bc478ec38a4aa345",
+  "head_id": "8642558a7afb8218ef31b1c79367a44374a2b0aa",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-6"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": [
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-6",
+      "file": "layouts/ortho_4x12_2u_right/engram/keymap.c",
+      "line": 186,
+      "severity": "medium",
+      "claim": "process_next_tab leaves Cmd+Shift set as weak mods for as long as J is held on macOS, and the other keys handled in process_record_keymap never clear weak mods, so a key rolled over from J goes out with an extra Shift. register_code16 uses register_weak_mods (quantum/quantum.c:131-138). Weak mods are cleared in process_action (quantum/action.c:95-97), which is never reached when process_record_keymap returns false. process_edit_shortcut (line 200) and process_line_edge (line 214) only add Cmd on top. This is new: no earlier key handled here held a weak Shift past its own press.",
+      "failure_scenario": "macOS, Raise held, no Shift: J down, U (Paste) down before J is up. J's weak LSFT|LGUI is still set, so Paste sends Cmd+Shift+V instead of Cmd+V. In the same roll, J then B sends Cmd+Shift+Z (Redo) instead of Undo, and J then L sends Cmd+Shift+Left, which selects to the line start instead of moving there. Found by reading the code, not by running it.",
+      "ruling": "refuted",
+      "convergent": false,
+      "counter_evidence": {
+        "file": "/Users/atom/qmk/quantum/action.c",
+        "line": 97,
+        "note": "The clear_weak_mods() at lines 95-98 is in action_exec, not process_action as the finding says. action_exec runs it on every key press, before pre_process_record_quantum (line 133) and so before process_record_keymap. What process_record_keymap returned for J cannot skip it. In the roll J down, U down, the press of U first clears the LSFT|LGUI that J left, then process_edit_shortcut registers only Cmd, so Paste goes out as Cmd+V. The same holds for J then B and J then L."
+      },
+      "base_id": "6cd3e5134a63caf33ecc74a4bc478ec38a4aa345",
+      "head_id": "8642558a7afb8218ef31b1c79367a44374a2b0aa"
+    },
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-6",
+      "file": "layouts/ortho_4x12_2u_right/engram/keymap.c",
+      "line": 214,
+      "severity": "medium",
+      "claim": "On macOS, Home and End (and the new NEXTTAB) no longer end Caps Word or reach the leader, because process_line_edge and process_next_tab return false from process_record_kb, which runs before process_caps_word and process_leader in process_record_quantum. Before this diff Home and End fell through, and caps_word_press_user's default case ended Caps Word. The keymap's own comment says Caps Word ends on the press of any key it does not know.",
+      "failure_scenario": "macOS: turn on Caps Word, type foo (FOO), press Raise+L for line start, then type bar within the 5 s idle timeout. The result is BAR in capitals; before the diff Home ended Caps Word and it was bar. Raise+J to another tab also leaves Caps Word on there. Same cause with the leader: Leader, then Raise+L moves the cursor at once and leaves the sequence open, so the next letter is swallowed, where Home used to be taken as a sequence key. Found by reading the code, not by running it.",
+      "ruling": "survived",
+      "convergent": false,
+      "fix_commit": "c118d75cd4c8f147cdc7a3c553774ba30934a958",
+      "base_id": "6cd3e5134a63caf33ecc74a4bc478ec38a4aa345",
+      "head_id": "8642558a7afb8218ef31b1c79367a44374a2b0aa"
+    },
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-6",
+      "file": "layouts/ortho_4x12_2u_right/engram/keymap.c",
+      "line": 214,
+      "severity": "low",
+      "claim": "process_line_edge does not drop the QMK one-shot Shift that xcase's camelCase leaves after a space, so line start or end selects text with no Shift held. xcase turns itself off on Home or End but does not call drop_pending_camel_shift there, and get_mods_for_report adds oneshot_mods to the Cmd+Arrow report. process_word_delete handles this same leftover with del_oneshot_mods. The old plain Home and End also picked up this Shift, so the leak is older than the diff, but the new line start/end function carries it over.",
+      "failure_scenario": "macOS: Leader, c, c for camelCase, type foo, Space (which queues a one-shot LSFT), then Raise+L. Cmd+Shift+Left is sent, so the text back to the line start is selected instead of the cursor moving, and the next letter typed replaces it. Found by reading the code, not by running it.",
+      "ruling": "survived",
+      "convergent": false,
+      "fix_commit": "c118d75cd4c8f147cdc7a3c553774ba30934a958",
+      "base_id": "6cd3e5134a63caf33ecc74a4bc478ec38a4aa345",
+      "head_id": "8642558a7afb8218ef31b1c79367a44374a2b0aa"
+    }
+  ]
+}

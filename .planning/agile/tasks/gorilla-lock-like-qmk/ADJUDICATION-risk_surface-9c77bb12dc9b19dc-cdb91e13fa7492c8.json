@@ -1,0 +1,21 @@
+{
+  "phase": "0",
+  "task": "gorilla-lock-like-qmk",
+  "trigger": "risk_surface",
+  "discriminator": "9c77bb12dc9b19dc-cdb91e13fa7492c8",
+  "round": 1,
+  "base": "9c77bb12dc9b19dc",
+  "head": "cdb91e13fa7492c8",
+  "base_id": "9c77bb12dc9b19dc4b0cca2e8cab4d72bb89d92e",
+  "head_id": "cdb91e13fa7492c80e64ff0b0fc071693b32e6ed",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "opus"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": []
+}
