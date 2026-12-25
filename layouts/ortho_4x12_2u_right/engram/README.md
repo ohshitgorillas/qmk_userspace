@@ -10,7 +10,7 @@ The Engram 2.0 layout is optimized for ≥60% keyboards, so adopting it to 40%, 
 
 This solution, as with so many at this size, is highly personalized. I, for example, do not tolerate misfires of tap-hold or other such features; if a mistake is made, I want it to be because I made a mistake, not because my keyboard failed to interpret me, or I wasn't fast enough. I therefore tend to avoid solutions that require fine-tuning of a timing term such as home-row modifiers, combining shift/enter, or most forms of alternative shifting. 
 
-This layout only uses two timing terms: the lower right-most key is Caps Word when tapped once, Caps Message when tapped twice, and Caps Lock when tapped three times; and `'`, `"`, `,` and `.` held for 350 ms type "lmfao", "rofl", "lmao" and "lol".
+This layout only uses three timing terms: the lower right-most key is Caps Word when tapped once, Caps Message when tapped twice, and Caps Lock when tapped three times; `'`, `"`, `,` and `.` held for 350 ms type "lmfao", "rofl", "lmao" and "lol"; and Func+Esc tapped three times is the bootloader.
 
 Rather than having mods like Ctrl on both sides, I opted for Callum-style one-shot mods under Edit. 
 
@@ -23,7 +23,7 @@ This particular variant is optimized for use with macOS, however, it's also OS a
 The base layer uses Engram's layout to distribute the alphas and punctuation, with the latter found in the center columns. The modifier layout is mostly my own:
 - One Command key, on the leftmost home-row position. This is inspired by the HHKB placement of Ctrl here.
 - Ctrl and Opt are found in the bottom-left corner only; on the right, modifiers come from the one-shot keys on Edit.
-- The bottom-right corner holds Compose (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Caps: one tap toggles Caps Word, two taps turn on Caps Message, which is Caps Lock until I press Enter, using my [Caps Message module](https://github.com/ohshitgorillas/qmk-caps-message), and three taps turn on Caps Lock. The LEDs light white for Caps Lock, at two-thirds brightness for Caps Message, and stay off for Caps Word. While Caps Message or Caps Lock is on, one tap turns it off. After Leader, x, c it is the xcase delimiter Caps Lock instead, which toggles Caps Lock at each space.
+- The bottom-right corner holds Compose (§ through [Karabiner-Elements](https://karabiner-elements.pqrs.org/), which triggers [Compose](https://github.com/ohshitgorillas/compose) on my system) and Caps: one tap toggles Caps Word, two taps turn on Caps Message, which is Caps Lock until I press Enter, using my [Caps Message module](https://github.com/ohshitgorillas/qmk-caps-message), and three taps turn on Caps Lock. The LEDs light at full brightness in a color for each: blue for Caps Word, cyan for Caps Message, and white for Caps Lock. While Caps Message or Caps Lock is on, one tap turns it off. After Leader, x, c it is the xcase delimiter Caps Lock instead, which toggles Caps Lock at each space.
 
 The thumbs take on several critical features: the left thumb is responsible for Tab, Backspace, Enter, and triggering the Figs layer; the right thumb has the Spacebar plus the Edit and Func layer keys.
 
@@ -38,6 +38,8 @@ Shift+Backspace deletes the word before the cursor. All the delete keys follow o
 
 The word versions send Opt+Backspace and Opt+Delete on macOS, Ctrl+Backspace and Ctrl+Delete elsewhere. Either Shift key works, and so does the one-shot Shift on Edit.
 
+
+The speaker marks the same changes. A caps mode plays as many rising notes as the taps that turn it on: one for Caps Word, two for Caps Message, three for Caps Lock; turning one off plays two falling notes. The Leader key ticks, then a sequence it knows plays two rising notes and one it doesn't plays two low falling ones.
 
 ## Figs
 
@@ -73,6 +75,7 @@ This layer holds the F-keys, plus eject, volume and the Print Screen functions.
 
 ![Engram Func layer](engram-func.png)
 
+- Esc tapped exactly three times is the bootloader, as on my other keyboards; any other number of taps does nothing.
 - B is Eject, and Y, O, U map to mute, volume down, and volume up, respectively.
 - Print Screen, Scroll Lock, and Pause/Break (C, I, E) map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
 - A is a one-shot Hyper, for my go-to-app shortcuts. For any other modifier with a Func key, take the one-shot from Edit first, then hold Func.
