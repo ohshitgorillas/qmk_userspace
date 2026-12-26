@@ -77,16 +77,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [EDIT] = LAYOUT_ortho_4x12_2u_right(
         // navigation and editing
-        _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, SELLINE,
-        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  SWTCH,   XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, SELWORD,
-        _______, XXXXXXX, XXXXXXX, NEXTTAB, NEXTWIN, XXXXXXX, XXXXXXX, OUTDENT, INDENT,  XXXXXXX, COMMENT, _______,
+        _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, NEXTWIN,
+        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, NEXTTAB,
+        _______, SELLINE, SELWORD, INDENT,  OUTDENT, XXXXXXX, XXXXXXX, SWTCH,   CM_HYPR, XXXXXXX, COMMENT, _______,
         _______, _______, _______, _______, KC_DEL,  _______, _______,              _______, _______, _______, GL_LOCK
     ),
 
     [FUNC] = LAYOUT_ortho_4x12_2u_right(
         // miscellaneous functions
         TD(TD_BOOT), KC_EJCT, KC_MUTE, KC_VOLD, KC_VOLU, XXXXXXX, XXXXXXX, KC_F1,   KC_F2,   KC_F3,   KC_F4,   XXXXXXX,
-        _______, KC_PSCR, KC_SCRL, KC_PAUS, CM_HYPR, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
+        _______, KC_PSCR, KC_SCRL, KC_PAUS, XXXXXXX, XXXXXXX, XXXXXXX, KC_F5,   KC_F6,   KC_F7,   KC_F8,   XXXXXXX,
         _______, XXXXXXX, XXXXXXX, XXXXXXX, QK_REP,  XXXXXXX, XXXXXXX, KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______,
         _______, _______, _______, _______, _______, _______, _______,              _______, _______, _______, _______
     ),
@@ -210,7 +210,7 @@ static bool process_word_delete(uint16_t keycode, keyrecord_t *record) {
     return false;
 }
 
-// Edit+J is the next tab, and Shift makes it the previous one. On macOS that
+// Edit+Q is the next tab, and Shift makes it the previous one. On macOS that
 // is Cmd+Shift+] and Cmd+Shift+[, which go by the order of the tabs in
 // browsers, terminals and code editors; tapping Ctrl+Tab can jump between the
 // last two instead. Any other host gets Ctrl+Tab, which Shift turns back.
