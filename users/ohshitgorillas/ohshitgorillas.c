@@ -241,6 +241,12 @@ void leader_end_user(void) {
     else if (leader_sequence_three_keys(KC_W, KC_P, KC_H)) { SEND_STRING(WORK_PHONE); }
     else if (leader_sequence_four_keys(KC_A, KC_D, KC_D, KC_R)) { SEND_STRING(PERSONAL_ADDRESS); }
 
+    // Claude Code: /clear, then /cad-next. The waits let the command menu
+    // settle before each Enter, and /clear finish before the next command.
+    else if (leader_sequence_three_keys(KC_C, KC_A, KC_D)) {
+        SEND_STRING("/clear" SS_DELAY(100) SS_TAP(X_ENT) SS_DELAY(500) "/cad-next" SS_DELAY(100) SS_TAP(X_ENT));
+    }
+
     // toggles
     else if (leader_sequence_two_keys(KC_S, KC_M)) { toggle_spongemock(); }
 #    ifdef AUTOCORRECT_ENABLE
