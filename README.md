@@ -64,7 +64,7 @@ You can find the layout for it [here](layouts/ortho_4x12_2u_right/qwerty/) and a
 I've written several community modules that can be easily added to your own QMK userspace. You can find them all [here](modules/ohshitgorillas/).
 
 - **[xcase](https://github.com/ohshitgorillas/qmk-xcase):** A module for easily typing in `snake_case`, `camelCase`, `kebab-case`, or even with/custom/delimiters.
-- **[spOngEmoCk](https://github.com/ohshitgorillas/spongemock):** A module that randomly capitalizes letters as you type lIkE iN thE spONgeBob mOckiNG mEmE.
+- **[spOngEmoCk](https://github.com/ohshitgorillas/qmk-spongemock):** A module that randomly capitalizes letters as you type lIkE iN thE spONgeBob mOckiNG mEmE.
 - **[BadKeys](modules/ohshitgorillas/badkeys/README.md):** Train yourself against using certain keys by having your keyboard play a sound when you press them.
 
 ## Other Tools
