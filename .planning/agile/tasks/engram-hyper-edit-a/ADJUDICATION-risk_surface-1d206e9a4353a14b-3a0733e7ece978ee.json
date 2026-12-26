@@ -1,0 +1,21 @@
+{
+  "phase": "0",
+  "task": "engram-hyper-edit-a",
+  "trigger": "risk_surface",
+  "discriminator": "1d206e9a4353a14b-3a0733e7ece978ee",
+  "round": 1,
+  "base": "1d206e9a4353a14bf0d2c819a219c08e5645524f",
+  "head": "3a0733e7ece978eec2d338d9694f8de681e60e0f",
+  "base_id": "1d206e9a4353a14bf0d2c819a219c08e5645524f",
+  "head_id": "3a0733e7ece978eec2d338d9694f8de681e60e0f",
+  "voices": [
+    {
+      "voice": "claude-subagent",
+      "model": "claude-opus-5-6"
+    }
+  ],
+  "citations": {
+    "checked": true
+  },
+  "entries": []
+}

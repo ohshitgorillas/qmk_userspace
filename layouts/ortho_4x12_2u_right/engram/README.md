@@ -66,7 +66,7 @@ This is the navigation layer; it also holds the one-shot modifiers and editing k
 - G and X select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
 - J and K indent and outdent the current line or selection, and P comments it out: Cmd+], Cmd+[, and Cmd+/ on macOS, Ctrl+], Ctrl+[, and Ctrl+/ elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Forward and Back in a browser.
 - R is the app switcher (Cmd+Tab), using [Dave Thompson's Switcher module](https://github.com/dave-thompson/qmk-modules/tree/main/switcher): each tap moves to the next app, the arrows move through the switcher too, and letting go of Edit opens the highlighted app.
-- M is a one-shot Hyper, for my go-to-app shortcuts.
+- A is a one-shot Hyper, for my go-to-app shortcuts.
 - Q is the next tab and Z the next window of the same app, and Shift goes back. On macOS they send Cmd+Shift+] (with Shift, Cmd+Shift+[) and Cmd+\`. Elsewhere Q is Ctrl+Tab; Z is for macOS only.
 - Caps locks Edit, as it locks Figs. With Edit locked, holding Func still gives Func, Func+Caps unlocks, and a tap of Edit opens the app highlighted in the app switcher.
 
