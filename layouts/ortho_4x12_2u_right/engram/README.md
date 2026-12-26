@@ -63,10 +63,11 @@ This is the navigation layer; it also holds the one-shot modifiers and editing k
 - L and W go to the start and end of the line, and Shift selects up to it. macOS only scrolls for Home and End, so there they send Cmd+← and Cmd+→; elsewhere they are Home and End.
 - Backspace is Delete, and with Shift it deletes the word after the cursor.
 - B, Y, O, U map to Undo, Cut, Copy, and Paste, the same order as Z, X, C, V on QWERTY. Shift+Undo is Redo (Cmd+Shift+Z on macOS, Ctrl+Shift+Z elsewhere).
-- Z and Q select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
-- R and M outdent and indent the current line or selection, and P comments it out: Cmd+[, Cmd+], and Cmd+/ on macOS, Ctrl+[, Ctrl+], and Ctrl+/ elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Back and Forward in a browser.
-- A is the app switcher (Cmd+Tab), using [Dave Thompson's Switcher module](https://github.com/dave-thompson/qmk-modules/tree/main/switcher): each tap moves to the next app, the arrows move through the switcher too, and letting go of Edit opens the highlighted app.
-- J is the next tab and K the next window of the same app, and Shift goes back. On macOS they send Cmd+Shift+] (with Shift, Cmd+Shift+[) and Cmd+\`. Elsewhere J is Ctrl+Tab; K is for macOS only.
+- G and X select the current line and word, respectively, using [Pascal Getreuer's Select Word module](https://getreuer.info/posts/keyboards/select-word/index.html).
+- J and K indent and outdent the current line or selection, and P comments it out: Cmd+], Cmd+[, and Cmd+/ on macOS, Ctrl+], Ctrl+[, and Ctrl+/ elsewhere. These are the shortcuts in most code editors; outside one, they do other things, such as Forward and Back in a browser.
+- R is the app switcher (Cmd+Tab), using [Dave Thompson's Switcher module](https://github.com/dave-thompson/qmk-modules/tree/main/switcher): each tap moves to the next app, the arrows move through the switcher too, and letting go of Edit opens the highlighted app.
+- M is a one-shot Hyper, for my go-to-app shortcuts.
+- Q is the next tab and Z the next window of the same app, and Shift goes back. On macOS they send Cmd+Shift+] (with Shift, Cmd+Shift+[) and Cmd+\`. Elsewhere Q is Ctrl+Tab; Z is for macOS only.
 - Caps locks Edit, as it locks Figs. With Edit locked, holding Func still gives Func, Func+Caps unlocks, and a tap of Edit opens the app highlighted in the app switcher.
 
 ## Func
@@ -78,7 +79,7 @@ This layer holds the F-keys, plus eject, volume and the Print Screen functions.
 - Esc tapped exactly three times is the bootloader, as on my other keyboards; any other number of taps does nothing.
 - B is Eject, and Y, O, U map to mute, volume down, and volume up, respectively.
 - Print Screen, Scroll Lock, and Pause/Break (C, I, E) map to the macOS screenshot functions aka ⌘+⇧+3,4,5, respectively.
-- A is a one-shot Hyper, for my go-to-app shortcuts. For any other modifier with a Func key, take the one-shot from Edit first, then hold Func.
+- For a modifier with a Func key, take the one-shot from Edit first, then hold Func.
 - K is QMK's [Repeat Key](https://docs.qmk.fm/features/repeat_key): it sends the last key pressed again, with its modifiers.
 
 Holding Edit as well as Func makes Print Screen, Scroll Lock, and Pause/Break bypass the macOS screenshot functions and send the original keycode.
