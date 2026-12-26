@@ -32,6 +32,7 @@ one of two behaviors in its `config.h`:
 | `s c`, `k c`, `c c` | snake_case, kebab-case, camelCase |
 | `s m` | toggle spongemock |
 | `a c` | toggle autocorrect (only where autocorrect is built in) |
+| `c a d` | Claude Code: `/clear`, Enter, `/cad-next`, Enter |
 | `m e`, `i p`, `p e m`, `w e m`, `p p h`, `w p h`, `a d d r` | personal info from `secrets.h` |
 
 The sequences need the `ohshitgorillas/xcase` and `ohshitgorillas/spongemock`
