@@ -78,8 +78,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [EDIT] = LAYOUT_ortho_4x12_2u_right(
         // navigation and editing
         _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, XXXXXXX, XXXXXXX, KC_HOME, KC_UP,   KC_END,  KC_PGUP, NEXTWIN,
-        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, NEXTTAB,
-        _______, SELLINE, SELWORD, INDENT,  OUTDENT, XXXXXXX, XXXXXXX, SWTCH,   CM_HYPR, XXXXXXX, COMMENT, _______,
+        CM_CMD,  CM_CTL,  CM_SFT,  CM_OPT,  CM_HYPR, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, NEXTTAB,
+        _______, SELLINE, SELWORD, INDENT,  OUTDENT, XXXXXXX, XXXXXXX, SWTCH,   XXXXXXX, XXXXXXX, COMMENT, _______,
         _______, _______, _______, _______, KC_DEL,  _______, _______,              _______, _______, _______, GL_LOCK
     ),
 
