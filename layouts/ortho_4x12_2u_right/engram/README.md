@@ -10,7 +10,7 @@ The Engram 2.0 layout is optimized for ≥60% keyboards, so adopting it to 40%, 
 
 This solution, as with so many at this size, is highly personalized. I, for example, do not tolerate misfires of tap-hold or other such features; if a mistake is made, I want it to be because I made a mistake, not because my keyboard failed to interpret me, or I wasn't fast enough. I therefore tend to avoid solutions that require fine-tuning of a timing term such as home-row modifiers, combining shift/enter, or most forms of alternative shifting. 
 
-This layout only uses three timing terms: the lower right-most key is Caps Word when tapped once, Caps Message when tapped twice, and Caps Lock when tapped three times; `'`, `"`, `,` and `.` held for 350 ms type "lmfao", "rofl", "lmao" and "lol"; and Func+Esc tapped three times is the bootloader.
+This layout only uses three timing terms: the lower right-most key is Caps Word when tapped once, Caps Message when tapped twice, and Caps Lock when tapped three times; `'`, `"`, `,`, `.`, `-` and `?` held for 350 ms type "lmfao", "rofl", "lmao", "lol", "oof" and "wtf"; and Func+Esc tapped three times is the bootloader.
 
 Rather than having mods like Ctrl on both sides, I opted for Callum-style one-shot mods under Edit. 
 
@@ -27,7 +27,7 @@ The base layer uses Engram's layout to distribute the alphas and punctuation, wi
 
 The thumbs take on several critical features: the left thumb is responsible for Tab, Backspace, Enter, and triggering the Figs layer; the right thumb has the Spacebar plus the Edit and Func layer keys.
 
-Holding `'` for 350 ms types "lmfao", `"` types "rofl", `,` types "lmao", and `.` types "lol"; with Shift held too they come out in capitals. A tap types the key as before, or with Shift its pair (`(`, `)`, `;` and `:`), on release.
+Holding `'` for 350 ms types "lmfao", `"` types "rofl", `,` types "lmao", `.` types "lol", `-` types "oof", and `?` types "wtf"; with Shift held too they come out in capitals. A tap types the key as before, or with Shift its pair (`(`, `)`, `;`, `:`, `_` and `!`), on release.
 
 Shift+Backspace deletes the word before the cursor. All the delete keys follow one rule, where Edit deletes forward and Shift takes a whole word:
 
