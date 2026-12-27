@@ -40,14 +40,17 @@ enum layers {
 // The next window of the same app, Cmd+` on macOS; Shift goes back
 #define NEXTWIN LCMD(KC_GRV)
 
-// `'`, `"`, `,` and `.` held past LAUGH_TERM (config.h) type "lmfao", "rofl",
-// "lmao" and "lol" (see process_laugh). The layer is never used: only QMK's tap
-// or hold is. LT takes an unshifted key only, so `"` is LT on `'` with layer 1
-// to tell it apart, and process_laugh types `"` for its tap.
+// `'`, `"`, `,`, `.`, `-` and `?` held past LAUGH_TERM (config.h) type "lmfao",
+// "rofl", "lmao", "lol", "oof" and "wtf" (see process_laugh). The layer is never
+// used: only QMK's tap or hold is. LT takes an unshifted key only, so `"` is LT
+// on `'` with layer 1 to tell it apart, `?` is LT on `/`, and process_laugh
+// types `"` and `?` for their taps.
 #define LMFAO_Q LT(0, KC_QUOT)
 #define ROFL_DQ LT(1, KC_QUOT)
 #define LMAO_CM LT(0, KC_COMM)
 #define LOL_DOT LT(0, KC_DOT)
+#define OOF_MIN LT(0, KC_MINS)
+#define WTF_QM  LT(0, KC_SLSH)
 
 enum custom_keycodes {
     NEXTTAB = SAFE_RANGE,  // the next tab; Shift goes back (see process_next_tab)
@@ -63,7 +66,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // base layer
         KC_ESC,  KC_B,    KC_Y,    KC_O,    KC_U,    LMFAO_Q, ROFL_DQ, KC_L,    KC_D,    KC_W,    KC_V,    KC_Z,
         KC_LCMD, KC_C,    KC_I,    KC_E,    KC_A,    LMAO_CM, LOL_DOT, KC_H,    KC_T,    KC_S,    KC_N,    KC_Q,
-        KC_LSFT, KC_G,    KC_X,    KC_J,    KC_K,    KC_MINS, KC_QUES, KC_R,    KC_M,    KC_F,    KC_P,    KC_RSFT,
+        KC_LSFT, KC_G,    KC_X,    KC_J,    KC_K,    OOF_MIN, WTF_QM,  KC_R,    KC_M,    KC_F,    KC_P,    KC_RSFT,
         KC_LCTL, KC_LOPT, KC_TAB,  MO(FIGS), KC_BSPC, KC_ENT,  KC_SPC,               MO(EDIT), MO(FUNC),  KC_NUBS, TD(TD_CAPS)
     ),
 
@@ -146,7 +149,7 @@ const custom_shift_key_t custom_shift_keys[] = {
     {ROFL_DQ, KC_RPRN},  // " )  (a tap; a hold is rofl)
     {LMAO_CM, KC_SCLN},  // , ;  (a tap; a hold is lmao)
     {LOL_DOT, KC_COLN},  // . :  (a tap; a hold is lol)
-    {KC_QUES, KC_EXLM},  // ? !
+    {WTF_QM,  KC_EXLM},  // ? !  (a tap; a hold is wtf)
 };
 
 
@@ -268,23 +271,60 @@ static bool process_screenshot(uint16_t keycode, keyrecord_t *record) {
     return false;
 }
 
-// `'` held types "lmfao", `"` "rofl", `,` "lmao" and `.` "lol", once, when
-// LAUGH_TERM runs out; a tap types the key, or with Shift its pair
-// (custom_shift_keys, a module, runs first). Shift held with the hold gives
-// capitals. The release is taken too, so the unused layer is never touched.
+// The word each of the six keys types when held
+static const char *laugh_word(uint16_t keycode) {
+    switch (keycode) {
+        case LMFAO_Q:
+            return "lmfao";
+        case ROFL_DQ:
+            return "rofl";
+        case LMAO_CM:
+            return "lmao";
+        case LOL_DOT:
+            return "lol";
+        case OOF_MIN:
+            return "oof";
+    }
+    return "wtf";
+}
+
+// A tap of `?`: QMK would send its `/`. Neither the Leader nor Caps Word sees a
+// key handled here, so this does what they did with the plain key: a Leader
+// sequence takes it, which keeps Leader, x, c, ? as xcase with `?` between the
+// words, and anywhere else it ends Caps Word and is typed.
+static void tap_question(void) {
+    if (leader_sequence_active() && !leader_sequence_timed_out()) {
+        if (!leader_sequence_add(KC_QUES)) {
+            leader_end();  // sequence full: end it, as the leader does
+        }
+        return;
+    }
+    caps_word_off();
+    tap_code16(KC_QUES);
+}
+
+// `'` held types "lmfao", `"` "rofl", `,` "lmao", `.` "lol", `-` "oof" and `?`
+// "wtf", once, when LAUGH_TERM runs out; a tap types the key, or with Shift its
+// pair (custom_shift_keys, a module, runs first; `-` has QMK's own `_`). Shift
+// held with the hold gives capitals. The release is taken too, so the unused
+// layer is never touched.
 static bool process_laugh(uint16_t keycode, keyrecord_t *record) {
     if (record->tap.count) {
-        if (keycode != ROFL_DQ) {
+        if (keycode != ROFL_DQ && keycode != WTF_QM) {
             return true;  // a tap: QMK sends the key
         }
         if (record->event.pressed) {
-            tap_code16(KC_DQUO);  // QMK would send its `'`
+            if (keycode == ROFL_DQ) {
+                tap_code16(KC_DQUO);  // QMK would send its `'`
+            } else {
+                tap_question();
+            }
         }
         return false;
     }
     if (record->event.pressed) {
         caps_word_off();  // it never sees a key handled here
-        send_string(keycode == LMFAO_Q ? "lmfao" : keycode == ROFL_DQ ? "rofl" : keycode == LMAO_CM ? "lmao" : "lol");
+        send_string(laugh_word(keycode));
     }
     return false;
 }
@@ -295,6 +335,8 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         case ROFL_DQ:
         case LMAO_CM:
         case LOL_DOT:
+        case OOF_MIN:
+        case WTF_QM:
             return LAUGH_TERM;
     }
     return TAPPING_TERM;
@@ -354,6 +396,8 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
         case ROFL_DQ:
         case LMAO_CM:
         case LOL_DOT:
+        case OOF_MIN:
+        case WTF_QM:
             return process_laugh(keycode, record);
     }
     return true;
