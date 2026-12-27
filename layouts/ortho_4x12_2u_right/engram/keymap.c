@@ -288,19 +288,19 @@ static const char *laugh_word(uint16_t keycode) {
     return "wtf";
 }
 
-// A tap of `?`: QMK would send its `/`. Neither the Leader nor Caps Word sees a
-// key handled here, so this does what they did with the plain key: a Leader
-// sequence takes it, which keeps Leader, x, c, ? as xcase with `?` between the
-// words, and anywhere else it ends Caps Word and is typed.
-static void tap_question(void) {
+// A tap of `"` or `?`: QMK would send its `'` or `/`. Neither the Leader nor
+// Caps Word sees a key handled here, so this does what they do with a plain
+// key: a Leader sequence takes it, which keeps Leader, x, c, ? as xcase with `?`
+// between the words, and anywhere else it ends Caps Word and is typed.
+static void tap_shifted(uint16_t keycode) {
     if (leader_sequence_active() && !leader_sequence_timed_out()) {
-        if (!leader_sequence_add(KC_QUES)) {
+        if (!leader_sequence_add(keycode)) {
             leader_end();  // sequence full: end it, as the leader does
         }
         return;
     }
     caps_word_off();
-    tap_code16(KC_QUES);
+    tap_code16(keycode);
 }
 
 // `'` held types "lmfao", `"` "rofl", `,` "lmao", `.` "lol", `-` "oof" and `?`
@@ -314,11 +314,7 @@ static bool process_laugh(uint16_t keycode, keyrecord_t *record) {
             return true;  // a tap: QMK sends the key
         }
         if (record->event.pressed) {
-            if (keycode == ROFL_DQ) {
-                tap_code16(KC_DQUO);  // QMK would send its `'`
-            } else {
-                tap_question();
-            }
+            tap_shifted(keycode == ROFL_DQ ? KC_DQUO : KC_QUES);
         }
         return false;
     }
